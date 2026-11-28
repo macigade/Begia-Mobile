@@ -20,6 +20,19 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-11-28 — a trial's strings shown or not (shared `ui/`; install with the next payload)
+
+- js/240 `trialStringsShown(d, sigs)` and `setTrialStrings(d, sigs, on)`: the
+  strings a trial's strips show, kept in this browser under
+  `trial_strings_off:<file>` (by node, or the recorded id), as
+  `trial_colors:` and `trial_order:` are. js/185 `mountCombinedSteps`,
+  `buildTrialSteps`, `trialStepRowsAt` and `trialStepMarks` draw only those;
+  none, and a chart's strip is not drawn (a strings chart keeps its header).
+- Analyse's list ends with a Strings group for a trial (js/220
+  `palStringsGroup`); a string's name in a trial chart's header (js/240
+  `trialSigHead`) and in a strings chart's header (js/185 `stepsHead`) is a
+  tap each way. Nothing to do on the phone: the same page.
+
 ## 2026-11-28 — "Caps Lock is on" under a password box (shared `ui/`; install with the next payload)
 
 - js/050 `capsWatch(document)`: keydown, keyup and mousedown read
