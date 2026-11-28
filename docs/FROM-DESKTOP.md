@@ -20,18 +20,21 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
-## 2026-11-28 — a trial's strings shown or not (shared `ui/`; install with the next payload)
+## 2026-11-28 — shared Y axes, step 1: the model (shared `app/` and `ui/`; install with the next payload; nothing to do on the phone)
 
-- js/240 `trialStringsShown(d, sigs)` and `setTrialStrings(d, sigs, on)`: the
-  strings a trial's strips show, kept in this browser under
-  `trial_strings_off:<file>` (by node, or the recorded id), as
-  `trial_colors:` and `trial_order:` are. js/185 `mountCombinedSteps`,
-  `buildTrialSteps`, `trialStepRowsAt` and `trialStepMarks` draw only those;
-  none, and a chart's strip is not drawn (a strings chart keeps its header).
-- Analyse's list ends with a Strings group for a trial (js/220
-  `palStringsGroup`); a string's name in a trial chart's header (js/240
-  `trialSigHead`) and in a strings chart's header (js/185 `stepsHead`) is a
-  tap each way. Nothing to do on the phone: the same page.
+- js/070: `axisGroupsOf(paneSigs)` -> `[{ id, lead, members, name, label,
+  unit, side, ymin, ymax, auto }]`, `axisGroupOf(sig, paneSigs)`,
+  `axisGroupWhyNot(sig)`, `axisGroupJoin(sigs, onto)`,
+  `axisGroupSeparate(sigs)`, `axisGroupSet(group, patch)`,
+  `AXIS_GROUP_WORDS`. A group is a share (`monLink`, the project's
+  `axis_links`) of two or more of a chart's numeric signals; its settings are
+  the chart's: `panes["<pane>"].axis_groups` = `{ <first node id>: { id,
+  name, unit, side, ymin, ymax } }`, written with PUT /api/pane (js/180
+  `savePane` sends `axis_groups`), checked by the server (side left/right,
+  lowest below highest, finite, names up to 80 characters). The `panes`
+  frame carries it. Drawn in List (js/070 `monPlan` the side, js/180 the
+  range and the unit under the axis) once a group's settings are set; nothing
+  sets them on screen yet.
 
 ## 2026-11-28 — "Caps Lock is on" under a password box (shared `ui/`; install with the next payload)
 
