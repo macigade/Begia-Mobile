@@ -34,22 +34,6 @@ as the change. Entries say what to *do*, not just what happened.
   "Sharing" and "BEGIAs on this network" are gone. The PC's own page only, as
   before: a phone or tablet does not show it.
 
-## 2026-11-28 — shared Y axes, step 1: the model (shared `app/` and `ui/`; install with the next payload; nothing to do on the phone)
-
-- js/070: `axisGroupsOf(paneSigs)` -> `[{ id, lead, members, name, label,
-  unit, side, ymin, ymax, auto }]`, `axisGroupOf(sig, paneSigs)`,
-  `axisGroupWhyNot(sig)`, `axisGroupJoin(sigs, onto)`,
-  `axisGroupSeparate(sigs)`, `axisGroupSet(group, patch)`,
-  `AXIS_GROUP_WORDS`. A group is a share (`monLink`, the project's
-  `axis_links`) of two or more of a chart's numeric signals; its settings are
-  the chart's: `panes["<pane>"].axis_groups` = `{ <first node id>: { id,
-  name, unit, side, ymin, ymax } }`, written with PUT /api/pane (js/180
-  `savePane` sends `axis_groups`), checked by the server (side left/right,
-  lowest below highest, finite, names up to 80 characters). The `panes`
-  frame carries it. Drawn in List (js/070 `monPlan` the side, js/180 the
-  range and the unit under the axis) once a group's settings are set; nothing
-  sets them on screen yet.
-
 ## 2026-11-28 — a trial's strings shown or not (shared `ui/`; install with the next payload)
 
 - js/240 `trialStringsShown(d, sigs)` and `setTrialStrings(d, sigs, on)`: the
