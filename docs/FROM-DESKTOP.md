@@ -20,6 +20,18 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-11-29 — the phone at its largest text; the one switch button plain (shared `ui/`: css/120, js/180, js/185; install with the next payload)
+
+- js/185 `fitTag(ctx, text, w)`: a lane's tag cut in the middle, keeping its
+  end (`fitTagDrawn`, a WeakMap per canvas, for the check); js/180's strip
+  look uses it.
+- js/180: the phone's ruler `space` a function of the width left; its owner
+  gutter at most a fifth of the width; a phone's chart's plot at least 140 px
+  asked (120 drawn).
+- css/120: `#topbar #suite` plain, its `::before` pill gone; at
+  `data-bigtext` a readout's name and value on one line, its rate line hidden.
+- tools/phone_check.py: kinds tags, ruler, plot.
+
 ## 2026-11-29 — the tablet's touch as the phone's (shared `ui/`: css/130; install with the next payload)
 
 - css/130-tablet.css, at its end: `:root[data-device="tablet"]` gets the
