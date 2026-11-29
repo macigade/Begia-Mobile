@@ -20,18 +20,19 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
-## 2026-11-28 — a trial's strings shown or not (shared `ui/`; install with the next payload)
+## 2026-11-29 — one sharing part in Options; the payload refusal names it (shared `app/` and `ui/`; install with the next payload)
 
-- js/240 `trialStringsShown(d, sigs)` and `setTrialStrings(d, sigs, on)`: the
-  strings a trial's strips show, kept in this browser under
-  `trial_strings_off:<file>` (by node, or the recorded id), as
-  `trial_colors:` and `trial_order:` are. js/185 `mountCombinedSteps`,
-  `buildTrialSteps`, `trialStepRowsAt` and `trialStepMarks` draw only those;
-  none, and a chart's strip is not drawn (a strings chart keeps its header).
-- Analyse's list ends with a Strings group for a trial (js/220
-  `palStringsGroup`); a string's name in a trial chart's header (js/240
-  `trialSigHead`) and in a strings chart's header (js/185 `stepsHead`) is a
-  tap each way. Nothing to do on the phone: the same page.
+- GET /api/payload/file refused while the PC is not sharing (403) now says
+  "the laptop is not sharing its payload right now - on the laptop, Options
+  > Share on the network > Update the phone app > Share" (was "... Options >
+  Phones on the WiFi > Share"). Where the app shows that text, it shows the
+  new place; nothing else changes - the code, the window and the share work
+  as before.
+- Options > Access and sharing: "Share on the network" is one part with
+  three rows - Open BEGIA on another device (#ov-pages), Update the phone
+  app (#ov-payload, #btn-share-payload), Signal sets (#ov-net) - the parts
+  "Sharing" and "BEGIAs on this network" are gone. The PC's own page only, as
+  before: a phone or tablet does not show it.
 
 ## 2026-11-28 — shared Y axes, step 1: the model (shared `app/` and `ui/`; install with the next payload; nothing to do on the phone)
 
@@ -48,6 +49,19 @@ as the change. Entries say what to *do*, not just what happened.
   frame carries it. Drawn in List (js/070 `monPlan` the side, js/180 the
   range and the unit under the axis) once a group's settings are set; nothing
   sets them on screen yet.
+
+## 2026-11-28 — a trial's strings shown or not (shared `ui/`; install with the next payload)
+
+- js/240 `trialStringsShown(d, sigs)` and `setTrialStrings(d, sigs, on)`: the
+  strings a trial's strips show, kept in this browser under
+  `trial_strings_off:<file>` (by node, or the recorded id), as
+  `trial_colors:` and `trial_order:` are. js/185 `mountCombinedSteps`,
+  `buildTrialSteps`, `trialStepRowsAt` and `trialStepMarks` draw only those;
+  none, and a chart's strip is not drawn (a strings chart keeps its header).
+- Analyse's list ends with a Strings group for a trial (js/220
+  `palStringsGroup`); a string's name in a trial chart's header (js/240
+  `trialSigHead`) and in a strings chart's header (js/185 `stepsHead`) is a
+  tap each way. Nothing to do on the phone: the same page.
 
 ## 2026-11-28 — "Caps Lock is on" under a password box (shared `ui/`; install with the next payload)
 
