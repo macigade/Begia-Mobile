@@ -35,7 +35,8 @@ as the change. Entries say what to *do*, not just what happened.
 - js/030 `setStatus`: on a phone `#conn-text` names the PLC (or the error)
   beside the chip's word, never the state twice.
 - tools/phone_check.py (and tests/py/test_phone_check.py): every place at
-  384 x 832, 115% and 200% text. Nothing for the shell; the page only.
+  384 x 832, 115% and 200% text, and the menus, dialogs and sheets over them
+  (`--theme` for the light one). Nothing for the shell; the page only.
 
 ## 2026-11-29 — shared Y axes on screen (shared `ui/`; install with the next payload)
 
