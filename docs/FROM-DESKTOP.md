@@ -20,6 +20,23 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-11-29 — the phone's page on one size scale (shared `ui/`: css/120, js/030, js/100; install with the next payload)
+
+- css/120-phone.css: the scale on `:root` - `--ph-1`..`--ph-6` (gaps, x Density),
+  `--ph-tap` 44 px (a finger's least), `--ph-tap-bar` 40 px (the top bar's
+  controls), `--ph-tick` 22 px, `--ph-row` 48, `--ph-bar` 56, `--ph-rail` 64,
+  `--ph-r`, `--ph-t1`..`--ph-t5` (text, x Text size), `--ph-bar-t` and
+  `--ph-icon` (the bars' words and icons, up to a cap). Compact:
+  `:root[data-density="compact"] { --ph-d: .75 }`. Every phone rule uses
+  them; buttons, selects and fields are 44 px at least (`!important` over the
+  modules' own sheets), the top bar's 40.
+- js/100 `applyScale` sets `data-bigtext` on `<html>` from 150% text: the top
+  bar wraps to a second row then (and always under 370 px wide).
+- js/030 `setStatus`: on a phone `#conn-text` names the PLC (or the error)
+  beside the chip's word, never the state twice.
+- tools/phone_check.py (and tests/py/test_phone_check.py): every place at
+  384 x 832, 115% and 200% text. Nothing for the shell; the page only.
+
 ## 2026-11-29 — shared Y axes on screen (shared `ui/`; install with the next payload)
 
 - js/170 `axisDragPlugin(opts)` on Live's charts (js/180) and on Analyse's
