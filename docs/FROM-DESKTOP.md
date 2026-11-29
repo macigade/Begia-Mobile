@@ -20,6 +20,16 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-11-29 — the tablet's touch as the phone's (shared `ui/`: css/130; install with the next payload)
+
+- css/130-tablet.css, at its end: `:root[data-device="tablet"]` gets the
+  phone's 44 px minimum (`--ph-tap`, `!important`) for buttons, selects,
+  fields, tabs and the switch (not `.mod-caret`), ticks `--ph-tick` on 44 px
+  rows, `#sig-table input[type=color].swatch` a tick's box, `#picker .tnode`
+  and `.ctx-menu` items 44 px, `.pane-head .pane-more` one look.
+- tools/phone_check.py `--dpr` (1.65 the SM-X406B); tests/py/test_phone_check.py
+  runs it upright (800 x 1280). The phone's words check is the phone's alone.
+
 ## 2026-11-29 — the phone's top bar one row of 44 px; the ruler one line (shared `ui/`: css/120, js/015, js/140, js/180; install with the next payload)
 
 - js/140: `.suite-btn` click on a phone's top bar, on the active one, goes to
