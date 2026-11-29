@@ -39,6 +39,21 @@ as the change. Entries say what to *do*, not just what happened.
 - A trial's regrouping is kept in this browser (`trial_axes:<file>`, js/240
   `trialAxisLinks`), never in the file. Nothing to do on the phone.
 
+## 2026-11-29 — shared Y axes, the Engineering look's part (shared `ui/`: js/105, css/115; install with the next payload; nothing to do on the phone)
+
+- The Engineering look is the PC's; on the phone this code is there and
+  idle. What it does, for the record: the Project tree shows a chart's
+  shared Y axes (two or more signals on one, js/070 `axisGroupsOf`) as an
+  axis row with its signals under it; a signal's row takes a drop in its
+  middle half onto its axis (`axisGroupJoin`), an axis row onto its, a
+  chart's row gives its grouped signals their own axes back
+  (`axisGroupSeparate`); an axis row selected shows its settings in
+  Properties (`axisGroupSet`); the Signals menu and a signal's right-click
+  in the tree have Share an axis with… and Own axis. Every write goes
+  through BEGIA-Local's js/070 helpers - the same PUT /api/axis-links and
+  PUT /api/pane the phone's own form will use; no endpoint or payload of
+  its own.
+
 ## 2026-11-28 — shared Y axes, step 1: the model (shared `app/` and `ui/`; install with the next payload; nothing to do on the phone)
 
 - js/070: `axisGroupsOf(paneSigs)` -> `[{ id, lead, members, name, label,
