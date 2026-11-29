@@ -20,6 +20,17 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-11-29 — the phone's top bar one row of 44 px; the ruler one line (shared `ui/`: css/120, js/015, js/140, js/180; install with the next payload)
+
+- js/140: `.suite-btn` click on a phone's top bar, on the active one, goes to
+  the other suite; css/120 hides the inactive one there (`#topbar #suite
+  .suite-btn:not(.active)`); the active one's `aria-label` names where a tap
+  goes. `--ph-tap-bar` is 44 px; the bar's controls have the 44 px width too.
+- js/180 `rulerH()`: `RULER_H_PHONE` (34) on a phone; js/015 `rulerLabels(...,
+  phone)`: the top line alone.
+- tools/phone_check.py: the top bar is checked as everything else (44 px both
+  ways); a state "switch-tapped"; a button may wrap when alone on its line.
+
 ## 2026-11-29 — the phone's page, the misses of the first pass (shared `ui/`: css/120, js/220, js/260; install with the next payload)
 
 - css/120: `.mod-caret` (Live's ▾) out of the 44 px rules - the tab is the
