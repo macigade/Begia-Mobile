@@ -20,20 +20,6 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
-## 2026-11-29 — one sharing part in Options; the payload refusal names it (shared `app/` and `ui/`; install with the next payload)
-
-- GET /api/payload/file refused while the PC is not sharing (403) now says
-  "the laptop is not sharing its payload right now - on the laptop, Options
-  > Share on the network > Update the phone app > Share" (was "... Options >
-  Phones on the WiFi > Share"). Where the app shows that text, it shows the
-  new place; nothing else changes - the code, the window and the share work
-  as before.
-- Options > Access and sharing: "Share on the network" is one part with
-  three rows - Open BEGIA on another device (#ov-pages), Update the phone
-  app (#ov-payload, #btn-share-payload), Signal sets (#ov-net) - the parts
-  "Sharing" and "BEGIAs on this network" are gone. The PC's own page only, as
-  before: a phone or tablet does not show it.
-
 ## 2026-11-29 — shared Y axes on screen (shared `ui/`; install with the next payload)
 
 - js/170 `axisDragPlugin(opts)` on Live's charts (js/180) and on Analyse's
@@ -68,6 +54,20 @@ as the change. Entries say what to *do*, not just what happened.
   frame carries it. Drawn in List (js/070 `monPlan` the side, js/180 the
   range and the unit under the axis) once a group's settings are set; nothing
   sets them on screen yet.
+
+## 2026-11-29 — one sharing part in Options; the payload refusal names it (shared `app/` and `ui/`; install with the next payload)
+
+- GET /api/payload/file refused while the PC is not sharing (403) now says
+  "the laptop is not sharing its payload right now - on the laptop, Options
+  > Share on the network > Update the phone app > Share" (was "... Options >
+  Phones on the WiFi > Share"). Where the app shows that text, it shows the
+  new place; nothing else changes - the code, the window and the share work
+  as before.
+- Options > Access and sharing: "Share on the network" is one part with
+  three rows - Open BEGIA on another device (#ov-pages), Update the phone
+  app (#ov-payload, #btn-share-payload), Signal sets (#ov-net) - the parts
+  "Sharing" and "BEGIAs on this network" are gone. The PC's own page only, as
+  before: a phone or tablet does not show it.
 ## 2026-11-28 — a trial's strings shown or not (shared `ui/`; install with the next payload)
 
 - js/240 `trialStringsShown(d, sigs)` and `setTrialStrings(d, sigs, on)`: the
