@@ -20,6 +20,18 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-11-29 — the phone's page, the misses of the first pass (shared `ui/`: css/120, js/220, js/260; install with the next payload)
+
+- css/120: `.mod-caret` (Live's ▾) out of the 44 px rules - the tab is the
+  target (js/266 opens the menu on a second tap); `#chip-conn .sc-label`
+  never shrinks, `#conn-text` gives way; on Live and in an open trial
+  (portrait) the chip is its lamp; Trials' filter row wraps rather than its
+  button; `.ov-theme-now .nm` on one line.
+- js/260 `renderTrialList`: the empty line names where this look records -
+  "Live" on a phone. js/220: Analyse's empty chart on a phone, "Tap a signal
+  in the list to put it on the chart".
+- tools/phone_check.py: new kinds tabs, row, wrapped, edges, word, words.
+
 ## 2026-11-29 — the phone's page on one size scale (shared `ui/`: css/120, js/030, js/100; install with the next payload)
 
 - css/120-phone.css: the scale on `:root` - `--ph-1`..`--ph-6` (gaps, x Density),
