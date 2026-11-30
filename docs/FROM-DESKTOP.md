@@ -20,6 +20,25 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-11-30 — the tablet's chart header (shared `ui/`: css/130, js/180; install with the next payload)
+
+- css/130-tablet.css, at its end: an unfolded chart's `.pane-head` wraps;
+  its `.ph-sigs` one line (`flex-wrap: nowrap`, `overflow: hidden`) - upright
+  (`orientation: portrait`) on a row of its own (`order: 99; flex: 1 0
+  100%`), sideways in the chart's row (`flex: 1 1 0`); `.ph-row2` hidden;
+  `.ph-sig.cut` hidden and `.ph-over` ("+N") shown; `.pane-live.on` outlined
+  (no fill); `.pane-tools` gap `--ph-4`; on every device but the desktop,
+  `.ph-addr.same` hidden.
+- js/180: `tabletReadouts(el)` - fitReadouts hands a tablet's unfolded strip
+  to `engFitStrip` with `data-rows="1"`; a tap on a tablet's readout opens its
+  signal menu (Hide, Highlight, Y axis, Shown as) instead of hiding it;
+  `.ph-addr` gets `.same` when the address reads as the name;
+  `tabletUpright()` - fitPanes asks 180 px of plot (160 drawn) upright.
+- tools/phone_check.py: kinds `readout` (a readout past its clipping box's
+  edge - a scrolling strip's too - or under its chart's buttons) and `twice`
+  (a readout's address the same as its name); `plot` on the tablet too
+  (under 160 px while the header takes more than one line).
+
 ## 2026-11-29 — the phone at its largest text; the one switch button plain (shared `ui/`: css/120, js/180, js/185; install with the next payload)
 
 - js/185 `fitTag(ctx, text, w)`: a lane's tag cut in the middle, keeping its
