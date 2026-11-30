@@ -33,11 +33,14 @@ as the change. Entries say what to *do*, not just what happened.
   to `engFitStrip` with `data-rows="1"`; a tap on a tablet's readout opens its
   signal menu (Hide, Highlight, Y axis, Shown as) instead of hiding it;
   `.ph-addr` gets `.same` when the address reads as the name;
-  `tabletUpright()` - fitPanes asks 180 px of plot (160 drawn) upright.
+  `tabletUpright()` - fitPanes asks 180 px of plot (160 drawn) upright, 160
+  (140 drawn) sideways; `panesOnPage` counts the Strings chart as one of a
+  tablet's N charts a page (a PC keeps it besides its N).
 - tools/phone_check.py: kinds `readout` (a readout past its clipping box's
   edge - a scrolling strip's too - or under its chart's buttons) and `twice`
   (a readout's address the same as its name); `plot` on the tablet too
-  (under 160 px while the header takes more than one line).
+  (under 160 px while the header takes more than one line, under 140 px
+  whatever the header).
 
 ## 2026-11-29 — the phone at its largest text; the one switch button plain (shared `ui/`: css/120, js/180, js/185; install with the next payload)
 
