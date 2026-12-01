@@ -20,6 +20,42 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-01 — a trial's marks added, edited, removed; mark names on fixed keys (shared `app/`, `ui/`: install with the next payload)
+
+- The trial file has a new table, `marks (event INTEGER)`: the rowids in
+  `events` of the operator's own marks (POST /api/trial/mark only, i.e.
+  `Recorder.mark(text, own=True)`). Every other writer is BEGIA's. A reader
+  that names its tables sees nothing new. An older file has no such table:
+  app/recording/marks.py tells its marks by BEGIA's own words (`begia_wrote`).
+- After the stop the file is never written: marks added, edited (words, time)
+  and removed go into `<trials>/marks/<sha256>.json` (by the file's hash,
+  `marks.layer_path`); the backup copies it beside the .db as
+  `<file>.marks.json`; a deleted trial's goes with it.
+- Endpoints: GET `/api/trials/{f}/marks`, POST `/api/trials/{f}/marks`
+  `{t_ms, text}`, PATCH `/api/trials/{f}/marks/{key}` `{text?, t_ms?}`,
+  DELETE `/api/trials/{f}/marks/{key}`, POST `/api/trials/{f}/marks/{key}/restore`,
+  DELETE `/api/trials/{f}/marks` (all as recorded) - each answers the marks
+  as shown: `{events, marks, removed, recorded, edited, told}`. 403 for
+  BEGIA's own event, 404 no such mark, 409 the trial still recording, 422 an
+  empty mark or a time outside the trial. While recording: PATCH
+  `/api/trial/marks/{key}` `{text}`, DELETE `/api/trial/marks/{key}`.
+  PUT `/api/trial/mark-names` `{names: [...]}` (at most 9, index i = key
+  i+1, "" none; 422 past 9).
+- `/api/trials/{f}/data`: `events` is the marks AS SHOWN now; new
+  `marks` ([{key, t_ms, text, own, added, was}] in the same order),
+  `marks_removed`, `events_recorded` (the file's own), `marks_edited`
+  ({added, edited, removed, at_ms} or null), `marks_told`. The list's
+  `n_events` counts them as shown.
+- Frames: `event` carries `key` and `own`; the init frame's
+  `recording_events` too, and `mark_names`; new `mark_edit` {key, text},
+  `mark_remove` {key}, `mark_names` {names}.
+- ui/: js/241-trial-marks.js (new, its script tag after 240's), js/230 (quick
+  marks = `markNames`, chips by `data-key`; a page's localStorage `marks`
+  moves to the project's names once and is removed), js/080 (keys 1-9 by
+  `data-key`), js/020, 055, 185, 210, 240, 250; css/140 `.marks-win` (a phone
+  stacks a mark's buttons under it at <= 560 px), css/060 `.qm-edit`. The
+  phone's trial bar still hides `#quick-marks` (css/120).
+
 ## 2026-12-01 — the I/O check's setup is five steps (shared `ui/`: index.html #ioc-steps, js/280, js/286, css/150; install with the next payload)
 
 - The I/O check's Check setup (the same page on the phone) is five steps with
