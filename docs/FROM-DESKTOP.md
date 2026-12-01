@@ -20,6 +20,16 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-01 — the I/O check's search leaves out plain static members (shared `app/` and `ui/`: js/280, js/286; install with the next payload)
+
+- The I/O check's search (the same server on the phone) leaves out the plain
+  static members of instance data; `/api/iocheck`'s search and the scope's
+  area / every figures carry `static` (left out) and `unknown` (not said by the
+  PLC, searched) counts; the phone's search line shows both. Nothing to do on
+  the phone.
+
+---
+
 ## 2026-11-30 — the tablet's chart header (shared `ui/`: css/130, js/180; install with the next payload)
 
 - css/130-tablet.css, at its end: an unfolded chart's `.pane-head` wraps;
