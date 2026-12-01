@@ -20,6 +20,14 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-01 — the I/O check's setup is five steps (shared `ui/`: index.html #ioc-steps, js/280, js/286, css/150; install with the next payload)
+
+- The I/O check's Check setup (the same page on the phone) is five steps with
+  Next / Skip; step 2 is radios whose words wrap. No API change. Nothing to do
+  on the phone.
+
+---
+
 ## 2026-12-01 — the I/O check's search leaves out plain static members (shared `app/` and `ui/`: js/280, js/286; install with the next payload)
 
 - The I/O check's search (the same server on the phone) leaves out the plain
