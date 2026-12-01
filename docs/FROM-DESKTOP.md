@@ -20,6 +20,24 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-01 — a signal set carries its charts' axes (shared `app/`, `ui/`: install with the next payload)
+
+- A .signalSet (`app/signalset_file.py`, still `v: 1`) may carry
+  `axis_links` (a trace's node id -> the one it shares a Y axis with, both
+  the set's own rows), and each chart under `charts` may carry `axis_mode`
+  (`unit`, `norm`, `list`; none = Selected), `axis_groups` (by the group's
+  first node id: `{id, name, unit, side, ymin, ymax}`) and `order`. A file
+  without `axis_links` is one from before (`knows_axes` false): its load
+  leaves the project's axes as they were.
+- POST /api/signalsets/load: with such a set the project's `panes` of the
+  same numbers lose `axis_mode`, `axis_groups` and `order` before the set's
+  charts go over them, and `axis_links` becomes the set's. The answer may
+  carry `note` (what it did with the charts). Every page gets a `panes` and
+  an `axis_links` frame before the `signals` frame.
+- ui/js/070: the load's toast says the note.
+
+---
+
 ## 2026-12-01 — a trial's marks added, edited, removed; mark names on fixed keys (shared `app/`, `ui/`: install with the next payload)
 
 - The trial file has a new table, `marks (event INTEGER)`: the rowids in
@@ -55,6 +73,8 @@ as the change. Entries say what to *do*, not just what happened.
   `data-key`), js/020, 055, 185, 210, 240, 250; css/140 `.marks-win` (a phone
   stacks a mark's buttons under it at <= 560 px), css/060 `.qm-edit`. The
   phone's trial bar still hides `#quick-marks` (css/120).
+
+---
 
 ## 2026-12-01 — the I/O check's setup is five steps (shared `ui/`: index.html #ioc-steps, js/280, js/286, css/150; install with the next payload)
 
@@ -96,6 +116,8 @@ as the change. Entries say what to *do*, not just what happened.
   (under 160 px while the header takes more than one line, under 140 px
   whatever the header).
 
+---
+
 ## 2026-11-29 — the phone at its largest text; the one switch button plain (shared `ui/`: css/120, js/180, js/185; install with the next payload)
 
 - js/185 `fitTag(ctx, text, w)`: a lane's tag cut in the middle, keeping its
@@ -108,6 +130,8 @@ as the change. Entries say what to *do*, not just what happened.
   `data-bigtext` a readout's name and value on one line, its rate line hidden.
 - tools/phone_check.py: kinds tags, ruler, plot.
 
+---
+
 ## 2026-11-29 — the tablet's touch as the phone's (shared `ui/`: css/130; install with the next payload)
 
 - css/130-tablet.css, at its end: `:root[data-device="tablet"]` gets the
@@ -117,6 +141,8 @@ as the change. Entries say what to *do*, not just what happened.
   and `.ctx-menu` items 44 px, `.pane-head .pane-more` one look.
 - tools/phone_check.py `--dpr` (1.65 the SM-X406B); tests/py/test_phone_check.py
   runs it upright (800 x 1280). The phone's words check is the phone's alone.
+
+---
 
 ## 2026-11-29 — the phone's top bar one row of 44 px; the ruler one line (shared `ui/`: css/120, js/015, js/140, js/180; install with the next payload)
 
@@ -129,6 +155,8 @@ as the change. Entries say what to *do*, not just what happened.
 - tools/phone_check.py: the top bar is checked as everything else (44 px both
   ways); a state "switch-tapped"; a button may wrap when alone on its line.
 
+---
+
 ## 2026-11-29 — the phone's page, the misses of the first pass (shared `ui/`: css/120, js/220, js/260; install with the next payload)
 
 - css/120: `.mod-caret` (Live's ▾) out of the 44 px rules - the tab is the
@@ -140,6 +168,8 @@ as the change. Entries say what to *do*, not just what happened.
   "Live" on a phone. js/220: Analyse's empty chart on a phone, "Tap a signal
   in the list to put it on the chart".
 - tools/phone_check.py: new kinds tabs, row, wrapped, edges, word, words.
+
+---
 
 ## 2026-11-29 — the phone's page on one size scale (shared `ui/`: css/120, js/030, js/100; install with the next payload)
 
@@ -158,6 +188,8 @@ as the change. Entries say what to *do*, not just what happened.
 - tools/phone_check.py (and tests/py/test_phone_check.py): every place at
   384 x 832, 115% and 200% text, and the menus, dialogs and sheets over them
   (`--theme` for the light one). Nothing for the shell; the page only.
+
+---
 
 ## 2026-11-29 — shared Y axes on screen (shared `ui/`; install with the next payload)
 
@@ -178,6 +210,8 @@ as the change. Entries say what to *do*, not just what happened.
 - A trial's regrouping is kept in this browser (`trial_axes:<file>`, js/240
   `trialAxisLinks`), never in the file. Nothing to do on the phone.
 
+---
+
 ## 2026-11-29 — shared Y axes, the Engineering look's part (shared `ui/`: js/105, css/115; install with the next payload; nothing to do on the phone)
 
 - The Engineering look is the PC's; on the phone this code is there and
@@ -192,6 +226,8 @@ as the change. Entries say what to *do*, not just what happened.
   through BEGIA-Local's js/070 helpers - the same PUT /api/axis-links and
   PUT /api/pane the phone's own form will use; no endpoint or payload of
   its own.
+
+---
 
 ## 2026-11-28 — shared Y axes, step 1: the model (shared `app/` and `ui/`; install with the next payload; nothing to do on the phone)
 
@@ -209,6 +245,8 @@ as the change. Entries say what to *do*, not just what happened.
   range and the unit under the axis) once a group's settings are set; nothing
   sets them on screen yet.
 
+---
+
 ## 2026-11-29 — one sharing part in Options; the payload refusal names it (shared `app/` and `ui/`; install with the next payload)
 
 - GET /api/payload/file refused while the PC is not sharing (403) now says
@@ -222,6 +260,8 @@ as the change. Entries say what to *do*, not just what happened.
   app (#ov-payload, #btn-share-payload), Signal sets (#ov-net) - the parts
   "Sharing" and "BEGIAs on this network" are gone. The PC's own page only, as
   before: a phone or tablet does not show it.
+---
+
 ## 2026-11-28 — a trial's strings shown or not (shared `ui/`; install with the next payload)
 
 - js/240 `trialStringsShown(d, sigs)` and `setTrialStrings(d, sigs, on)`: the
@@ -235,6 +275,8 @@ as the change. Entries say what to *do*, not just what happened.
   `trialSigHead`) and in a strings chart's header (js/185 `stepsHead`) is a
   tap each way. Nothing to do on the phone: the same page.
 
+---
+
 ## 2026-11-28 — "Caps Lock is on" under a password box (shared `ui/`; install with the next payload)
 
 - js/050 `capsWatch(document)`: keydown, keyup and mousedown read
@@ -245,6 +287,8 @@ as the change. Entries say what to *do*, not just what happened.
   keyboard reports no Caps Lock, so there it shows only with a hardware
   keyboard; nothing to do.
 
+---
+
 ## 2026-11-28 — Shown as for all the selected signals (shared `ui/`; install with the next payload)
 
 - js/070 `fmtMenuChoices(ref, after, group)`: with `group` (the selected
@@ -253,6 +297,8 @@ as the change. Entries say what to *do*, not just what happened.
   the 3 selected" (or "Shown as HEX: none of the 3 selected changes"). js/055's
   signal menu passes the selection. The phone's long-press menu gets it with
   the shared `ui/`; nothing to do unless it builds its own Shown as.
+
+---
 
 ## 2026-11-28 — the next trial's file name (shared `app/` and `ui/`; install with the next payload)
 
@@ -267,11 +313,15 @@ as the change. Entries say what to *do*, not just what happened.
   `#eng-slot-trial`) the line is hidden (css/140) and the title alone says
   it. The phone gets it with the shared `ui/`.
 
+---
+
 ## 2026-11-27 — "Not in a chart" asks before it is recorded or not (shared `ui/`; install with the next payload)
 
 - js/070 `setChartRec(NO_CHART, on)` asks first (`askConfirm`: the count and
   what it means; Cancel resolves false, nothing sent). A chart is not asked.
   The phone gets it with the shared `ui/`.
+
+---
 
 ## 2026-11-27 — the Engineering look's Parameter and chart-recording parts (shared `ui/`; install with the next payload; nothing to do on the phone)
 
@@ -284,6 +334,8 @@ as the change. Entries say what to *do*, not just what happened.
   `mountChartStrip(paneEl, before, paneNo, sigs, au, rows)` take an optional
   `rows`; left out, they are as before. Every other look, the phone and a
   trial's strip draw as they did.
+
+---
 
 ## 2026-11-27 — record a whole chart, or none of it (shared `ui/`; install with the next payload)
 
@@ -304,6 +356,8 @@ as the change. Entries say what to *do*, not just what happened.
 - The phone gets it with the shared `ui/`: the long press on a chart and the
   drawer's tiles.
 
+---
+
 ## 2026-11-27 — a parameter's held value inside one late batch is still an event (shared `app/`; install with the next payload)
 
 - app/recording/params.py: `ParamWatch.owed` keeps a value that held
@@ -313,12 +367,16 @@ as the change. Entries say what to *do*, not just what happened.
   offer once (a second call does nothing). `ParamWatches.due` flattens
   them. Nothing to do on the phone.
 
+---
+
 ## 2026-11-27 — the simulator's PID tuning can be written (shared `app/`; install with the next payload)
 
 - app/sim/plant.py `_pid_block`: `"<block>"."Gain"`, `"TI"`, `"TD"` and the
   DataHMI's `Gain`, `TI`, `TD` are writable (`set_writable`), as an HMI
   tunes a CPU's; the model never writes them back. Nothing to do on the
   phone unless it runs the simulator: then a client can tune it there too.
+
+---
 
 ## 2026-11-27 — a signal marked Parameter in a trial and its report (shared `app/` and `ui/`; install with the next payload)
 
@@ -341,6 +399,8 @@ as the change. Entries say what to *do*, not just what happened.
   (`Recorder.area_of`, set in app/state.py), as the page is told.
 - For the phone: a trial opened there draws the same strip and ticks; its
   report has the same section.
+
+---
 
 ## 2026-11-27 — a signal marked Parameter in Live (shared `ui/`; install with the next payload)
 
@@ -373,6 +433,8 @@ as the change. Entries say what to *do*, not just what happened.
   parameter's value with `paramReading(sig)` and its time with
   `paramChangedText(paramChanged(sig))`.
 
+---
+
 ## 2026-11-27 — a signal marked Parameter, the server's part (shared `app/`; install with the next payload)
 
 - `SignalCfg.parameter` (bool, default False; `UdpSignalCfg.parameter` too,
@@ -395,6 +457,8 @@ as the change. Entries say what to *do*, not just what happened.
   with the shared `ui/` in the next steps; a list of the phone's own can
   show the mark from `parameter` in the signals frame.
 
+---
+
 ## 2026-11-27 — the trigger's form follows the rule after a reconnect too (shared `ui/`; install with the next payload)
 
 - js/060 `trigCfgFresh()` forgets the rev the form held (`trigCfgRev`) and a
@@ -405,6 +469,8 @@ as the change. Entries say what to *do*, not just what happened.
   filled with at the reconnect.
 - A first-frame handler of the phone's own calls `trigCfgFresh()` the same
   way, right after it fills the form.
+
+---
 
 ## 2026-11-27 — one hover box at a time; a string's line ends not shown (shared `ui/`; install with the next payload)
 
@@ -425,6 +491,8 @@ as the change. Entries say what to *do*, not just what happened.
   it so. Recorded values are untouched. The phone's own views of a string
   should show it the same way.
 
+---
+
 ## 2026-11-27 — the trigger's form follows the rule (shared `app/` and `ui/`; install with the next payload)
 
 - The trigger frame gains `cfg_rev`: a digest of the rule as stored
@@ -434,6 +502,8 @@ as the change. Entries say what to *do*, not just what happened.
 - js/060 `takeTriggerCfg(frame)` (from `setTrigger`): the first frame's rev
   is the form's; a newer one with its `cfg` fills the form - unless the focus
   is in it (`trigFormBusy`): then it waits for the focus to leave the form.
+
+---
 
 ## 2026-11-27 — what a trial records, said one way (shared `app/` and `ui/`; install with the next payload)
 
@@ -456,6 +526,8 @@ as the change. Entries say what to *do*, not just what happened.
   `unrecordedTile` at the end of the left list (folded; localStorage
   `unrec_open`), the list's header counting every signal.
 - The phone: the same; nothing to do beyond the next payload.
+
+---
 
 ## 2026-11-27 — a start trigger of several conditions (shared `app/` and `ui/`; install with the next payload)
 
@@ -521,6 +593,8 @@ as the change. Entries say what to *do*, not just what happened.
 - The phone: nothing to do beyond the next payload. The trigger tests pass on
   the phone's stack (pydantic 1.10.26, Python 3.11.9).
 
+---
+
 ## 2026-11-27 — "time from" shows the clock the next trial uses (shared `ui/`; install with the next payload)
 
 - ui/js/060 `trialClockShown(c, protocol)` (new): the Trial card's select
@@ -533,6 +607,8 @@ as the change. Entries say what to *do*, not just what happened.
   select now shows).
 - Nothing is sent: `trial_clock` in the config stays as chosen. Nothing to do
   on the phone beyond the next payload.
+
+---
 
 ## 2026-11-26 — strings are in their charts (shared `app/` and `ui/`; install with the next payload)
 
@@ -1194,6 +1270,8 @@ as the change. Entries say what to *do*, not just what happened.
 - What to do: nothing, unless a phone test reads one of these lines: it
   says ", " (or "; ", or " at ") where it said " · ".
 
+---
+
 ## 2026-11-08 — a trial's signals take a colour (shared `ui/`; install with the next payload)
 
 - js/240: a trial chart's swatch is a colour picker (PATCH /api/signals
@@ -1205,6 +1283,8 @@ as the change. Entries say what to *do*, not just what happened.
   header at tablet and phone size, and a WORD or INT's views are in the
   signal's long-press menu ("Shown as"). Nothing changed for it.
 - What to do: nothing.
+
+---
 
 ## 2026-11-08 — the I/O check selects and clears, never ticks (server + shared `ui/`; install with the next payload)
 
@@ -1313,6 +1393,8 @@ as the change. Entries say what to *do*, not just what happened.
   colours (the splash, the status bar colour): then add the two - their
   page colours (`THEME_META`) are `#20201e` and `#201f23`.
 
+---
+
 ## 2026-11-06 — shown or hidden is an eye, a tick is Read (shared `ui/`; install with the next payload)
 
 - The phone sees it: Live's signal list (js/070) draws its show/hide boxes
@@ -1323,6 +1405,8 @@ as the change. Entries say what to *do*, not just what happened.
   changed. Live's tree view is no longer capped at 300 px.
 - What to do: nothing.
 
+---
+
 ## 2026-11-06 — a trial records only the selected signals (server + shared `ui/`; install with the next payload)
 
 - The phone records the same way: `POST /api/trial/start` and the trigger's
@@ -1332,6 +1416,8 @@ as the change. Entries say what to *do*, not just what happened.
 - js/220 + css/080 (shared): Analyse's min / max / Auto sit on the signal's
   own line.
 - What to do: nothing.
+
+---
 
 ## 2026-11-06 — standard words on buttons, menus and dialogs (shared `ui/` + one route; install with the next payload)
 
@@ -1392,6 +1478,8 @@ as the change. Entries say what to *do*, not just what happened.
   `project` frame (a rename) and the `project_job` frame are taken too.
 - What to do: nothing. The phone's pages never show the card.
 
+---
+
 ## 2026-11-05 — a project saved as, packed, unpacked: the PC's jobs (server; install with the next payload)
 
 - New routes, the PC's own (403 from another device and on the phone):
@@ -1404,6 +1492,8 @@ as the change. Entries say what to *do*, not just what happened.
   `{"type": "project_job", "job": {...}}` frame goes out twice a second at
   most while one runs. A phone following the PC may show it; it starts none.
 - What to do: nothing.
+
+---
 
 ## 2026-11-05 — projects opened and made: the PC's routes, and `ask_first` (server and page; install with the next payload)
 
@@ -1422,6 +1512,8 @@ as the change. Entries say what to *do*, not just what happened.
 - `projects.json` in the data folder lists the projects opened: on the
   phone, only its first project.
 - What to do: nothing.
+
+---
 
 ## 2026-11-05 — the open project's name on screen, Show in folder (shared `ui/` + one route; install with the next payload)
 
@@ -1457,6 +1549,8 @@ as the change. Entries say what to *do*, not just what happened.
   it replaces into `Signal sets/Set aside/<date time>/`, never deletes them.
 - What to do: nothing required.
 
+---
+
 ## 2026-11-05 — the configuration in two parts, and linked Y axes in the project (server and page; install with the next payload)
 
 - Every save writes three files in the data folder: config.json, whole and
@@ -1478,6 +1572,8 @@ as the change. Entries say what to *do*, not just what happened.
 - `POST /api/project/save` writes it all now (the PC's Save project,
   Ctrl+S): 403 from another device.
 - What to do: nothing; the page's side is in the shared ui/ files.
+
+---
 
 ## 2026-11-05 — CSV exports as jobs, with a popup (shared `ui/` + new routes; install with the next payload)
 
@@ -1530,6 +1626,8 @@ as the change. Entries say what to *do*, not just what happened.
   them (design section 6).
 - What to do: nothing now. The shell may show the project's name later.
 
+---
+
 ## 2026-11-05 — a search finds a tag by its TIA comment (server; install with the next payload)
 
 - `GET /api/search` adds, after the hits found by name or address and
@@ -1565,6 +1663,8 @@ as the change. Entries say what to *do*, not just what happened.
   and make_handout.ps1 refuse it (and `share-log.json`), and .gitignore
   keeps both out of the repo.
 - **To do on the phone:** nothing.
+
+---
 
 ## 2026-11-05 — Add signals redesigned (shared `ui/` + one server field; install with the next payload)
 
@@ -1651,6 +1751,8 @@ as the change. Entries say what to *do*, not just what happened.
   Unset, the one port, as before.
 - **To do on the phone:** nothing now. Later (design section 6): load the
   sets a laptop shares, through `POST /api/share/fetch`.
+
+---
 
 ## 2026-11-04 — a signal set as a file (.signalSet) (server + shared `ui/`; install with the next payload)
 
@@ -1859,6 +1961,8 @@ as the change. Entries say what to *do*, not just what happened.
   keeps its name, its node id is `ns=3;s="DI_11"`. Pressing by the old
   names still works.
 
+---
+
 ## 2026-11-02 — the Engineering window's I/O check tools (shared `ui/`; nothing shows on the phone)
 
 - New js/290-iocheck-frame.js (after js/289): the Engineering frame's I/O
@@ -1873,6 +1977,8 @@ as the change. Entries say what to *do*, not just what happened.
   `inputs` (the Inputs list's rows, js/288) and `find` (the search's words).
   js/286 `paintRow` keeps the row's `eng-picked` / `eng-miss` classes. On
   the phone a click only sets `picked`; nothing reads it there.
+
+---
 
 ## 2026-11-02 — the I/O check: each input's TIA comment and the operator's own (server + shared `ui/`; install with the next payload)
 
@@ -1896,6 +2002,8 @@ as the change. Entries say what to *do*, not just what happened.
   ("Comment..." in `iocItemMenu`) and the popup's comment lines; js/286
   `.ioc-cmt` under a row's name; js/288 the list rows' `.cmt` and
   "Comment..." in their menu; css/150 and css/155.
+
+---
 
 ## 2026-11-02 — the I/O check's CSV in new columns; a tag's TIA comment kept (`/api/iocheck/export.csv`, `/api/iocheck/import`; install with the next payload)
 
@@ -2151,6 +2259,8 @@ as the change. Entries say what to *do*, not just what happened.
   checks the door has none.
 - **To do on the phone:** nothing; try the door on its side at 360 px.
 
+---
+
 ## 2026-10-28 — signal sets live in the configuration (server side; install with the next payload)
 
 - The sets are no longer files in `signalsets/` shared by every
@@ -2170,6 +2280,8 @@ as the change. Entries say what to *do*, not just what happened.
   file at that load. The files are left on disk.
 - Nothing to do in the phone's UI; check that Signals' set row lists, saves
   and loads as before.
+
+---
 
 ## 2026-10-28 — Options, one page in one order (shared `ui/`; install with the next payload)
 
@@ -2193,6 +2305,8 @@ as the change. Entries say what to *do*, not just what happened.
   `.ov-card` or by its old `<h3>`, find the group by its id instead
   (`#ov-display`, `#ov-lu` …). Tests: tests/js/test_options_design.js.
 
+---
+
 ## 2026-10-28 — signal sets can be renamed; the Rate select's code shared (server + shared `ui/`; install with the next payload)
 
 - New endpoint `POST /api/signalsets/rename` `{ "name": "<set>", "to": "<new name>" }`
@@ -2206,6 +2320,8 @@ as the change. Entries say what to *do*, not just what happened.
 - js/105: the desktop's Signal sets window, and `localStorage`
   `eng_set_current` (the set last loaded or saved on that PC). Desktop only.
 - Nothing to do on the phone.
+
+---
 
 ## 2026-10-28 — the desktop's chart slots and its table's height (shared `ui/`; install with the next payload)
 
@@ -2221,6 +2337,8 @@ as the change. Entries say what to *do*, not just what happened.
   phone. The signal table's fold and height are kept in localStorage
   `eng_table`; the table is desktop-only.
 - Nothing to do on the phone; check that Live scrolls and folds as before.
+
+---
 
 ## 2026-10-28 — the tiles: the browser version's way round, the phone's too (shared `ui/`; install with the next payload)
 
@@ -2251,6 +2369,8 @@ as the change. Entries say what to *do*, not just what happened.
   no room for it). Tests: tests/js/test_tiles_home.js; the start in
   test_touch_rail.js.
 
+---
+
 ## 2026-10-28 — a page of charts counts charts, not the Strings strip; chart groups (shared `ui/`; install with the next payload)
 
 - js/180: new `panesOnPage(open, n)` - the first `n` charts, plus the
@@ -2266,6 +2386,8 @@ as the change. Entries say what to *do*, not just what happened.
 - js/105: the desktop's chart groups, kept in localStorage
   `eng_chart_groups` and `eng_chart_view`. The phone never shows them.
 - Nothing to do on the phone; check that the Live page looks as before.
+
+---
 
 ## 2026-10-28 — BEGIA's clock follows a slew of the wall clock (server side; install with the next payload)
 
@@ -2286,6 +2408,8 @@ as the change. Entries say what to *do*, not just what happened.
 - Nothing to do on the phone; the change is in the server it runs. Tests:
   tests/py/test_trial_clock.py, tests/py/test_push_cursor.py.
 
+---
+
 ## 2026-10-28 — the desktop app's menu bar (shared `ui/`; install with the next payload)
 
 - js/090 `quitBegia(quit)`: an optional `quit` function runs in place of
@@ -2304,6 +2428,8 @@ as the change. Entries say what to *do*, not just what happened.
   through its shell.
 - Nothing to do on the phone.
 
+---
+
 ## 2026-10-28 — the I/O check's "late" is measured on one time base (server side; install with the next payload)
 
 - app/drivers/opcua.py `_on_member`: the members' delay window
@@ -2318,6 +2444,8 @@ as the change. Entries say what to *do*, not just what happened.
   with the next payload. The boot test still searches for `Presion_Linea`,
   which the simulator no longer has (its names are plant-neutral: the line
   pressure is `"DB_Header"."Pressure_bar"`).
+
+---
 
 ## 2026-10-27 — Analyse draws its window, not the session (shared `ui/`; install with the next payload)
 
@@ -2334,6 +2462,8 @@ as the change. Entries say what to *do*, not just what happened.
   backs off as Live does.
 - What to do: nothing in the shell. A phone in Analyse during a long
   recording no longer stalls.
+
+---
 
 ## 2026-10-27 — Report a bug (server + shared `ui/`; install with the next payload)
 
@@ -2373,6 +2503,8 @@ as the change. Entries say what to *do*, not just what happened.
   is hidden (`shellHas("fileChooser")`) and the report goes without
   pictures.
 
+---
+
 ## 2026-10-27 — the ◎ highlight easier to catch (shared `ui/`; install with the next payload)
 
 - js/170 `FLASH_MS` = 2000 (was 1300), for Live's flashTrace and Analyse's
@@ -2381,6 +2513,8 @@ as the change. Entries say what to *do*, not just what happened.
   after `FLASH_SCROLL_MS` (450). A maximized chart that isn't the signal's
   own is swapped for it.
 - What to do: nothing in the shell.
+
+---
 
 ## 2026-10-26 — the Signals table organises the charts (shared `ui/`; install with the next payload)
 
@@ -2391,6 +2525,8 @@ as the change. Entries say what to *do*, not just what happened.
 - js/120 puts a `.pane-org` ⋯ button beside each row's chart select.
 - What to do: nothing in the shell.
 
+---
+
 ## 2026-10-26 — a new chart is named as it is made (shared `ui/`; install with the next payload)
 
 - js/070 `nameNewPane(paneNo)`: `askPrompt("Name", "Pane N")`, saved through
@@ -2398,6 +2534,8 @@ as the change. Entries say what to *do*, not just what happened.
   js/040 bulkAdd (one new pane), js/055 moveToNewPane, js/070 addPaneShown,
   js/120 the table's "new pane".
 - What to do: nothing in the shell; a phone's add asks the same.
+
+---
 
 ## 2026-10-26 — Analyse's and the trial viewer's hover box as Live's (shared `ui/`; install with the next payload)
 
@@ -2409,6 +2547,8 @@ as the change. Entries say what to *do*, not just what happened.
   scrolls, no longer `#chart-scroll` alone, so it stays inside Analyse's
   and the viewer's own views.
 - What to do: nothing in the shell.
+
+---
 
 ## 2026-10-25 — Live's hover box: off the plot, one signal, a tap for all (shared `ui/`; install with the next payload)
 
@@ -2430,6 +2570,8 @@ as the change. Entries say what to *do*, not just what happened.
 - What to do: nothing in the shell. Phones used to show every signal at the
   top of the plot; now they show one, and a tap shows all.
 
+---
+
 ## 2026-10-25 — the fourteen forwarding modules are gone from `app/` (payload; install with the next payload)
 
 - Deleted: `app/auth.py`, `discover.py`, `driver.py`, `ibadat.py`, `iocorr.py`,
@@ -2443,6 +2585,8 @@ as the change. Entries say what to *do*, not just what happened.
   (`app.recorder`, `app.licence`, ...): import the package module instead,
   e.g. `app.access.licence`, `app.recording.store`. BEGIA-Master runs
   BEGIA-Android's boot_test on a payload from this branch before the merge.
+
+---
 
 ## 2026-10-25 — Add signals asks first when another BEGIA on this PLC tracks some (server + shared `ui/`; install with the next payload)
 
@@ -2462,6 +2606,8 @@ as the change. Entries say what to *do*, not just what happened.
   `ioiOverlapLabel` (js/280) names each row.
 - What to do: nothing, once the payload is in. The phone's Add signals asks
   too, and its answer goes back with `leave`.
+
+---
 
 ## 2026-10-25 — text contrast 4.5:1 in every classic theme (shared `ui/`; install with the next payload)
 
@@ -2487,6 +2633,8 @@ as the change. Entries say what to *do*, not just what happened.
     `text-transform: uppercase` (their text already was).
 - What to do: nothing. A shell that copied any of these colours into its own
   CSS should take the new values.
+
+---
 
 ## 2026-10-25 — who else on this PLC tracks what; the I/O check asks before adding what another tracks (server + shared `ui/`; install with the next payload)
 
@@ -2521,6 +2669,8 @@ as the change. Entries say what to *do*, not just what happened.
   addresses on the network, the phone's the laptop's address - they match,
   so the two warn each other. Different simulators never do.
 
+---
+
 ## 2026-10-25 — a side panel's width is its stylesheet's until it is dragged (shared `ui/`; install with the next payload)
 
 - js/200-side-panels.js `makeResizable`: with no stored width (`sidebar_w`,
@@ -2532,6 +2682,8 @@ as the change. Entries say what to *do*, not just what happened.
   before.
 - What to do: nothing. A shell that styled the sidebar's width in its own CSS
   now sees that width until the panel is dragged.
+
+---
 
 ## 2026-10-25 — a phone's chart headers: the readings on a line of their own (shared `ui/`; install with the next payload)
 
@@ -2550,6 +2702,8 @@ as the change. Entries say what to *do*, not just what happened.
   `title`.
 - What to do: nothing in the shell. Check a two-signal chart upright with the
   rail on (Options > Layout > Rail) and sideways.
+
+---
 
 ## 2026-10-24 — the trial backup: each trial copied to a stick or a share (shared `ui/` and `app/`; install with the next payload)
 
@@ -2570,6 +2724,8 @@ as the change. Entries say what to *do*, not just what happened.
   (the phone's own server); a "Copy to…" item in a trial's menu (disabled
   there); `.tcopied` marks; js/020 dispatches the frame to `backupFrame`.
 - A guide step, "Backup" (#backup-row), after "Find a trial".
+
+---
 
 ## 2026-10-24 — each Live chart its own time, and a Joined/Free switch (shared `ui/`; install with the next payload)
 
@@ -2603,6 +2759,8 @@ as the change. Entries say what to *do*, not just what happened.
   ruler's left gutter `.ruler-owner` names it. Nothing on the server; a
   phone with the new payload starts Free.
 
+---
+
 ## 2026-10-26 — BEGIA Local's window: /?app=local (shared `ui/` and `app/`; nothing for the phone to do)
 
 - js/105: a page opened with `?app=local` sets its title to "BEGIA Local —
@@ -2612,6 +2770,8 @@ as the change. Entries say what to *do*, not just what happened.
 - app/window.py: a `kind` ("window" | "local") through its functions -
   its own profile folder (window-local), page, title and taskbar id. Inert
   on Android.
+
+---
 
 ## 2026-10-25 — the PC app window's defaults: engineering + "system" (shared `ui/` and `app/`; nothing changes on yours)
 
@@ -2624,6 +2784,8 @@ as the change. Entries say what to *do*, not just what happened.
   `engDesktopDefaults` reads it once for a loopback page without the
   query. A phone's server says false.
 
+---
+
 ## 2026-10-25 — app/serve.py: a time limit on the servers' shutdown; a Quit watchdog (shared `app/`; nothing for the phone to do)
 
 - Both uvicorn.Config get `timeout_graceful_shutdown=GRACEFUL_S` (5 s):
@@ -2634,12 +2796,16 @@ as the change. Entries say what to *do*, not just what happened.
   ends the process 30 s after (120 s while a trial is being closed). Not
   reached on Android unless the shell calls request_stop.
 
+---
+
 ## 2026-10-25 — routes/ws.py notes a loopback socket before the door (shared `app/`; nothing for the phone to do)
 
 - `S.loopback_seen_ms` (app/state.py) is set in the socket route for a
   socket from 127.0.0.1 / ::1 before the licence and sign-in refusals;
   only app/serve.py's window opener reads it (to-do 20, a PC's restart).
   On the phone it is set and read by nobody.
+
+---
 
 ## 2026-10-25 — the page's title carries its port off 8080; BEGIA_PORT (shared `ui/` and `app/`; install with the next payload)
 
@@ -2655,6 +2821,8 @@ as the change. Entries say what to *do*, not just what happened.
   variable is read at import, the assignment after).
 - app/window.py `brand_window` (the taskbar identity through the window's
   property store) runs only in a frozen exe on win32: nothing on Android.
+
+---
 
 ## 2026-10-24 — a third layout, Engineering, and the themes eng-light / eng-dark / "system" (shared `ui/`; install with the next payload)
 
@@ -2701,6 +2869,8 @@ as the change. Entries say what to *do*, not just what happened.
   `data-mod="monitor"` and `viewMode !== "trial"`; `.eng-table-wrap` is a
   size container (Address/Type hidden under 760 px of its own width).
 
+---
+
 ## 2026-10-24 — the PC's exe is windowed, with a tray icon (shared `app/`; nothing for the phone to do)
 
 - New app/tray.py (win32 only; serve.run starts it only on win32 with a
@@ -2713,6 +2883,8 @@ as the change. Entries say what to *do*, not just what happened.
   uvicorn.Server for the HTTP listener too (no `uvicorn.run`) and exposes
   `request_stop()`; a shell that calls `serve.run()` sees the same two
   listeners as before.
+
+---
 
 ## 2026-10-24 — the init frame names its build; a page on another build reloads (shared `ui/` and `app/`; install with the next payload)
 
@@ -2730,6 +2902,8 @@ as the change. Entries say what to *do*, not just what happened.
   for the shell to do. app/window.py is a no-op off Windows (`find_window`
   0, `app_path` None); nothing in it is reached on Android.
 
+---
+
 ## 2026-10-23 — the rail is a PC's default; the layout choice has a key of its own (shared `ui/`; install with the next payload)
 
 - js/100: a layout chosen in Options is kept as localStorage `layout_choice`
@@ -2743,6 +2917,8 @@ as the change. Entries say what to *do*, not just what happened.
 - The ruler (js/015 `rulerLabels(splits, incr, phone, at)`, `at.x(i)` /
   `at.w(text)` in canvas pixels; `rulerTop` / `rulerUnder`): the whole date
   also moves to the next tick when it would run into that tick's clock.
+
+---
 
 ## 2026-10-23 — the time and the date as chosen in Options (shared `ui/`; install with the next payload)
 
@@ -2764,12 +2940,16 @@ as the change. Entries say what to *do*, not just what happened.
 - js/170 `clockTicks` says its hours as chosen; `clockSpace()` spaces a
   12-hour axis wider (js/180, js/185).
 
+---
+
 ## 2026-10-23 — a folded chart maximized shows its plot (shared `ui/`; install with the next payload)
 
 - js/180 `isFolded(paneNo)` is false for `maximizedPane` (the redraw, the
   build and the sizing all read it); `foldKept(paneNo)` is the fold as
   saved, which js/055's pane menu offers to undo. The phone's landscape
   auto-maximize shows a folded first chart too.
+
+---
 
 ## 2026-10-23 — live charts: thinned to the pane's pixels, not drawn while hidden (shared `ui/`; install with the next payload)
 
@@ -2787,6 +2967,8 @@ as the change. Entries say what to *do*, not just what happened.
   10 ms on a 10-minute window. A phone with many fast signals is helped the
   same way.
 
+---
+
 ## 2026-10-22 — the website's licence key is trusted (shared `app/`; install with the next payload; the shell's own list is yours)
 
 - app/access/licence.py `LICENCE_KEYS` gains `"1da9b85ebee83fdf":
@@ -2799,6 +2981,8 @@ as the change. Entries say what to *do*, not just what happened.
   `test_the_licence_key_is_the_managers` the second entry, when that branch
   goes in; then an APK. Until then a phone's payload accepts a web-signed
   licence and the shell's own check does not.
+
+---
 
 ## 2026-10-22 — the I/O check holds "nothing found" until the DB could answer (shared `app/` + `ui/`; install with the next payload)
 
@@ -2815,6 +2999,8 @@ as the change. Entries say what to *do*, not just what happened.
   the same words. `iocStrip` and `iocPopFound` too: "both edges seen -
   reading the DB members, one moment", and no "release it" asked.
 
+---
+
 ## 2026-10-22 — the guide (shared `ui/`; install with the next payload)
 
 - js/268-guide.js (new, before 270-boot) + css/145-guide.css (after
@@ -2827,6 +3013,8 @@ as the change. Entries say what to *do*, not just what happened.
   shortcuts wait (Space), Escape ends it; it hides while `modal-open`,
   `pn-open`, the picker, a dialog, the report or a body-level menu is up.
   On the phone its targets are the bottom tabs (`.mod[data-mod=…]`).
+
+---
 
 ## 2026-10-22 — a PC's code with its board; the internet's date (shared `app/`; install with the next payload)
 
@@ -2846,6 +3034,8 @@ as the change. Entries say what to *do*, not just what happened.
   licence naming any of the codes and picks up online by each in turn.
 - Nothing for the shell: its own `code_of` on the phone's id is unchanged,
   and the vectors are the same.
+
+---
 
 ## 2026-10-21 — a list of names added at once, as a TIA tag table (shared `app/` + `ui/`; install with the next payload)
 
@@ -2869,6 +3059,8 @@ as the change. Entries say what to *do*, not just what happened.
   in the Signals toolbar. js/135 `sigNewRow`: a paste of several rows opens
   it with them; one tabbed row gives its first cell. css/080.
 
+---
+
 ## 2026-10-21 — the percent views: 0..100 % and -100..100 % (shared `app/` + `ui/`; install with the next payload)
 
 - `SignalCfg.fmt` takes "pct" (0..100 %, 0 % at 0 counts / 4 mA) and "pctc"
@@ -2884,6 +3076,8 @@ as the change. Entries say what to *do*, not just what happened.
   `signalMenu`.
 - js/055 `openCtxMenu`: a choice with `again` acts when it is the lit one.
 
+---
+
 ## 2026-10-21 — a signal added by its exact name (shared `app/` + `ui/`; install with the next payload)
 
 - `POST /api/signals/by-name {name}` (routes/signals.py `add_by_name`):
@@ -2898,12 +3092,16 @@ as the change. Entries say what to *do*, not just what happened.
   its header (js/130 `renderSigTable`), an input `#sig-new-name` whose text
   (`sigNewText`) and caret survive a rebuild. css/080.
 
+---
+
 ## 2026-10-21 — TIA's quotes off a search (shared `app/` + `ui/`; install with the next payload)
 
 - `GET /api/search` takes every `"` off `q` before the driver sees it
   (routes/signals.py `tia_query`), so a name copied from TIA finds its tag
   whichever page asks. js/040 `runSearch` takes them off the box too and
   writes the cleaned text back into it.
+
+---
 
 ## 2026-10-21 — the format by place: I/O WORD/INT mA, a DB's WORD binary, its INT decimal (shared `app/` + `ui/`; install with the next payload)
 
@@ -2916,6 +3114,8 @@ as the change. Entries say what to *do*, not just what happened.
   (`ioArea`: `area`, a %I/%Q `abs_address`, or IArea./QArea.) -> "ma"; any
   other WORD/UInt16, and a DWORD -> "bin" (unscaled); else "dec".
 
+---
+
 ## 2026-10-21 — a format by type: WORD/INT mA, DWORD binary (shared `app/` + `ui/`; install with the next payload)
 
 - `SignalCfg.fmt` "" is now the type's own (js/070 `fmtNow`: WORD, INT,
@@ -2925,6 +3125,8 @@ as the change. Entries say what to *do*, not just what happened.
   returns one of them. `bitsText`, `maOn`, the axis tag and the sidebar's
   `.bits-row` read `fmtNow`, never `sig.fmt`.
 - js/180: a binary reading's `.val` gets `.bits` (css/060: 13 px, breaks).
+
+---
 
 ## 2026-10-21 — mA in Analyse; Add signals shows and finds the address (shared `app/` + `ui/`; install with the next payload)
 
@@ -2945,6 +3147,8 @@ as the change. Entries say what to *do*, not just what happened.
 - app/drivers/s7plus/driver.py `address_query(q)`: IW4430, I3600.2, IX12.3,
   MD100 (no %) are addresses; `search()` then gives the tags at that address
   first and still the names; with % an address only, as before.
+
+---
 
 ## 2026-10-21 — Live: a WORD's format on its chart; an analog word in mA (shared `app/` + `ui/`; install with the next payload)
 
@@ -2967,6 +3171,8 @@ as the change. Entries say what to *do*, not just what happened.
 - js/170 `fmtTick(v, dec, incr)`: k/M/G only where one decimal of it tells
   the ticks apart, else the whole number.
 
+---
+
 ## 2026-10-21 — the I/O check project: the hardware's channels with the project's signals (shared `app/` + `ui/`; install with the next payload)
 
 - app/iocheck/hardware.py `place()`: an output module's (DQ/DO/AQ/AO) input
@@ -2982,6 +3188,8 @@ as the change. Entries say what to *do*, not just what happened.
 - css/159: on `data-layout="phone"` the address goes under the name and the
   table's padding shrinks - it fits 375 px with no sideways scroll.
 
+---
+
 ## 2026-10-21 — the I/O check project: Show the hardware; its menus close (shared `ui/`; install with the next payload)
 
 - js/289: the hardware line gets a `.iop-hw-toggle` button; `iopHwPaint(hw)`
@@ -2990,6 +3198,8 @@ as the change. Entries say what to *do*, not just what happened.
   hardware changes. css/159 `.iop-hw-*`.
 - The toolbar's `details.iop-dd` menus: one open at a time; closed by a
   pointerdown outside, Esc, an item clicked or a file picked.
+
+---
 
 ## 2026-10-20 — the I/O check's hardware read from a real export (shared `app/` + `ui/`; install with the next payload)
 
@@ -3001,6 +3211,8 @@ as the change. Entries say what to *do*, not just what happened.
 - js/289: `iopChannel(hw, words)` for the Ch column and the tooltip; a
   station header shows `pn_name`, its tooltip TIA name / folder / IP.
   Reports: `project._channel_text` ("QI n").
+
+---
 
 ## 2026-10-20 — the phone shows its hidden four; shell 3.3 has googleIdToken (shared `ui/`; Begia-Mobile branch `shell/google-signin`)
 
@@ -3020,6 +3232,8 @@ as the change. Entries say what to *do*, not just what happened.
   owner adds the Android OAuth client; the real sign-in is theirs to try.
   Merge the branch into your line when you are next on it.
 
+---
+
 ## 2026-10-20 — the project map's menu is openCtxMenu (shared `ui/`; install with the next payload)
 
 - js/289: `iopMenu` opens `openCtxMenu(x, y, iopMenuItems(id))`; the old
@@ -3029,6 +3243,8 @@ as the change. Entries say what to *do*, not just what happened.
   verdict dots for `.ctx-item.st-*` (`st-unchecked` a ring), over the touch
   padding of css/140.
 
+---
+
 ## 2026-10-20 — Live: the scrollbar's room kept; a count on every chart (shared `ui/`; install with the next payload)
 
 - `#sidebar` and `#chart-scroll` (css/030) have `scrollbar-gutter:
@@ -3037,6 +3253,8 @@ as the change. Entries say what to *do*, not just what happened.
   (js/180) beside a chart's name, `.pane-count` (css/060), in Live's panes
   and the Strings chart (js/185). On a phone the tile keeps the number
   alone, the chart header keeps the word (`.pane-count .pt-count-w`).
+
+---
 
 ## 2026-10-20 — Live's tree fixed: the list again at link-up; sections as levels (shared `app/` and `ui/`; install with the next payload)
 
@@ -3051,6 +3269,8 @@ as the change. Entries say what to *do*, not just what happened.
   `1YPH907.areaLocal`). `sigTreePlan` takes it as a 6th argument
   `levelsOf` (default sigLevels; the Signals table unchanged).
 
+---
+
 ## 2026-10-20 — Live's tree of blocks and members; the dialog's long label (shared `ui/`; install with the next payload)
 
 - `#btn-sig-tree` in the Signals card header and *Show as a tree* in
@@ -3064,6 +3284,8 @@ as the change. Entries say what to *do*, not just what happened.
   On the phone the Tree button wraps under Rate - checked at 375 px.
 - js/050: a field label longer than `DLG_LABEL_CH` (11) gets `.dlg-stack`
   (above its box); `.dlg-field`'s first column is `11ch`, nowrap.
+
+---
 
 ## 2026-10-20 — A trial's time: `app/clock.py`, the PLC's clock, bad readings (shared `app/` and `ui/`; install with the next payload)
 
@@ -3096,6 +3318,8 @@ as the change. Entries say what to *do*, not just what happened.
   the Time zone line says "in the time zone of the PC" now.
 - `SimCfg.clock_skew_s`; PlantSim writes its CurrentTime every tick.
 
+---
+
 ## 2026-10-19 — Analyse: one digital column; the empty chart said (shared `ui/`; install with the next payload)
 
 - `buildAnalysisChart` (js/220): the first digital group gets
@@ -3106,12 +3330,16 @@ as the change. Entries say what to *do*, not just what happened.
 - `anNoData(u, src)` / `anNoDataText(data, src, connected)`: a `.an-nodata`
   line in the plot while no series has a sample. No route changes.
 
+---
+
 ## 2026-10-19 — Analyse's tree: a branch's tick (shared `ui/`; install with the next payload)
 
 - `renderPalTree` (js/220) puts a `.pal-tick` checkbox on every
   `.an-pal-branch`: `palSetBranch(keys, on, label)` -> `anSetMany`; asks
   (`askConfirm`) before adding more than `PAL_ASK_OVER` (100). Tri-state
   (indeterminate when some are on). No route changes.
+
+---
 
 ## 2026-10-19 — I/O check: a tolerance for analog signals (shared `app/` + `ui/`; install with the next payload)
 
@@ -3145,6 +3373,8 @@ as the change. Entries say what to *do*, not just what happened.
   popup, no `#ioc-last` line, no vibrate. `POST /api/iocheck/reset` (Again)
   is the way back, as before. No route changes.
 
+---
+
 ## 2026-10-19 — the P&ID reader marks what is on the check list (shared `ui/`; install with the next payload)
 
 - `pn.listed` (js/295) holds the node ids of the Inputs tab's left list:
@@ -3152,6 +3382,8 @@ as the change. Entries say what to *do*, not just what happened.
   `begia-iocheck-inputs` event (the `iocheck_inputs` frames). A hit on it
   gets `.pn-sig.listed` and a `.pn-listed` "to check" badge; its tag a
   `.pn-listed-n` count. No route changes.
+
+---
 
 ## 2026-10-19 — the P&ID reader: outputs found, the find box in the PLC's names; .A / .B names kept (shared `app/` + `ui/`; install with the next payload)
 
@@ -3164,12 +3396,16 @@ as the change. Entries say what to *do*, not just what happened.
 - `iocShort` (js/280) keeps `1PIT972.B-Fbk` whole: a last element of one
   letter or digit (with an optional -suffix) belongs to the tag before it.
 
+---
+
 ## 2026-10-18 — the group header's tick fixed; + New group asks a name (shared `ui/`; install with the next payload)
 
 - `.sig-group .gtick` gets `width: auto` - the table's inputs are 100% wide,
   so the tick spanned the header (v0.9-379/380), hid `.gname` past the edge
   and caught every tap on the header. Take this payload over 379/380.
 - `#btn-new-group` asks the name (`askPrompt`) before `POST /api/groups`.
+
+---
 
 ## 2026-10-18 — grips on the signals, dragged by finger (shared `ui/`; install with the next payload)
 
@@ -3188,6 +3424,8 @@ as the change. Entries say what to *do*, not just what happened.
   (`sigTableGrip`); it drops the selection (or the row) on a
   `tr.sig-group`, which now carries `data-group`. No route changes.
 
+---
+
 ## 2026-10-18 — the signal search: own-name hits first, block totals, 1000 in the picker (shared `app/` + `ui/`; install with the next payload)
 
 - `GET /api/search` (S7 driver): tag hits whose own name (after the block)
@@ -3198,6 +3436,8 @@ as the change. Entries say what to *do*, not just what happened.
 - The picker asks `limit=1000` (`PICK_HITS`, js/040); `drawHits` puts a
   `.tree-more` line above a list cut short, and `hitTree(node, q, ctx,
   totals)` shows a top-level block as "36 of 1200".
+
+---
 
 ## 2026-10-18 — the Signals table's groups: from a selection, dragged whole, one tick, folding (shared `ui/`; install with the next payload)
 
@@ -3212,6 +3452,8 @@ as the change. Entries say what to *do*, not just what happened.
   selects that row alone on the way down; it does so on the button up
   without a drag (`sigPressUp` / `sigPressSettled`). Touch is unchanged.
 
+---
+
 ## 2026-10-18 — the hover box marks the signal under the pointer (shared `ui/`; install with the next payload)
 
 - `tooltipPlugin` (js/170) rows may carry `series` (the trace's index in
@@ -3219,6 +3461,8 @@ as the change. Entries say what to *do*, not just what happened.
   whose line is nearest the pointer's height (within `TT_NEAR_PX` = 24 px),
   and that row gets `.u-tt-on`. Live's and Analyse's rows set it. On a phone
   the finger's height counts the same way. No route changes.
+
+---
 
 ## 2026-10-18 — the P&ID reader: .A / .B tags, a page at a time (shared `app/` + `ui/`; install with the next payload)
 
@@ -3266,6 +3510,8 @@ as the change. Entries say what to *do*, not just what happened.
   (second screen, the laptop's build, This phone) should now say *Options ›
   Laptop & updates*.
 
+---
+
 ## 2026-10-18 — the P&ID reader: no switch, a button on each I/O check tab (shared `ui/`, `app/`; install with the next payload)
 
 - **`POST /api/pnid/switch` is gone**, and with it `pnid/settings.json`'s
@@ -3276,6 +3522,8 @@ as the change. Entries say what to *do*, not just what happened.
   before `#iop-more`), `#pn-open-check` (the Check tab, after `#ioc-csv`) -
   all *P&ID drawings…* - and `#pn-open-import` (*A P&ID drawing…*, the
   project's Import menu). None is hidden any more; all call `pnOpen()`.
+
+---
 
 ## 2026-10-17 — the same menus on every device: Options and Analyse on the phone, the licence in Options only, the app's Setup block on a tablet (shared `ui/`; install with the next payload)
 
@@ -3304,6 +3552,8 @@ as the change. Entries say what to *do*, not just what happened.
   once this payload is on it.
 - The P&ID reader's Options card (`#pn-card`, js/295) has a second note
   saying where the reader opens. No route changes.
+
+---
 
 ## 2026-10-17 — I/O check and P&ID reader: sweeps, step 2's ticks, row menus (shared `ui/`; install with the next payload)
 
@@ -3556,6 +3806,8 @@ linear in its pane (`monPlan`). Nothing for the shell to do.
 - **Do:** nothing for the boot test. If the phone should not offer reading,
   switch it off there (Options; kept per install in `pnid/settings.json`), or
   leave it - without pypdfium2 it says why when used.
+---
+
 ## 2026-10-15 — I/O check Inputs: two steps, each a browser beside its list (shared `ui/`, `app/routes/ioinputs.py`, `app/iocheck/rules.py`; install with the next payload)
 
 - **The layout:** `#ioi-sides` is no longer phone-only: its two buttons are
@@ -5422,6 +5674,8 @@ with the next one. What it can see:
   `tools/make_payload.py` walks the folders); if anything of yours names
   `280-iocheck.js`, name the five.
 
+---
+
 ## 2026-10-03 — stopping a trial runs off the event loop (shared `app/` and `ui/`; nothing to do)
 
 The phone runs the same recorder from the payload, so this reaches it with
@@ -5444,6 +5698,8 @@ the next one. What changed at the edges:
   open for the whole wait) is stopped but left unsealed, and the stop
   record says why in `seal_error`.
 
+---
+
 ## 2026-10-03 — `ui/style.css` is `ui/css/*.css` (shared `ui/`; nothing to do unless you name the file)
 
 - The stylesheet is 15 files, `ui/css/010-base.css` … `150-iocheck.css` (the
@@ -5458,6 +5714,8 @@ the next one. What changed at the edges:
   `require("./lib/ui").cssSource()` (joined in `index.html`'s order).
 - A rule you add goes in the file it belongs to, but never before a rule it
   must beat: `100-ui-pass` and `140-late` are late on purpose.
+
+---
 
 ## 2026-10-01 — the I/O check tab (on main since 2026-10-03; shared `ui/`, new routes)
 
@@ -5488,6 +5746,8 @@ reaches you with the next payload:
 - On a change the page calls `navigator.vibrate(120)`, guarded: without the
   VIBRATE permission in the shell nothing happens. Add it if you want the
   buzz in the field end's hand.
+---
+
 ## 2026-10-03 — the restructure: `app/` is packages, `ui/app.js` is `ui/js/*.js` (shared `app/` and `ui/`; one thing to do)
 
 - `ui/app.js` is gone. The page's code is `ui/js/010-core.js` … `270-boot.js`,
@@ -5515,6 +5775,8 @@ reaches you with the next payload:
   writes, so the phone's `app.main` boot and anything that patches through
   an old name keep working. The payload ships the packages as bytecode as
   before; `app/main.pyc` is still the entry. The map: `docs/ARCHITECTURE.md`.
+
+---
 
 ## 2026-10-03 — protocol badges and protocol-specific login fields (shared `ui/`; nothing to do)
 
