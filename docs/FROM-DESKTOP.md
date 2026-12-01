@@ -20,6 +20,34 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-01 — a parameter drawn as a line; a line type per signal (shared `app/`, `ui/`: install with the next payload)
+
+- `SignalCfg.line`: "" (the default: solid, a numeric parameter dashed),
+  "solid", "dash", "dot", "dashdot". PATCH /api/signals and
+  /api/signals/bulk take `line` (422 for anything else); not refused while a
+  trial records (a way of looking, like the colour). A set's rows carry it.
+- js/070: `inPlot(sig)` - what a chart's plot draws: every signal but a string
+  and a BOOL marked Parameter; `paramLine(sig)` - a numeric parameter, drawn
+  in its strip AND as a stepped line (`pathFor(true)`); `LINES`,
+  `LINE_DASH` {dash [8,4], dot [2,3], dashdot [9,3,2,3]}, `lineOf(sig)`,
+  `dashOf(sig)`, `lineSwatch(dot, kind, color)` (the swatch a 16x3 px line,
+  css/060 `.dot.ln`), `setSigLine(sigs, kind)`, `lineMenuItem`.
+- js/180 buildCharts: the plot's signals are `inPlot` (a numeric parameter
+  among them, with a readout of a trace's; the strip still `inStrip`, the
+  header's strip chips only strings and BOOLs marked); series get `dash`.
+  `stringsOnlyChart`: a chart with nothing `inPlot`. js/240: a trial's
+  `trialLineOf` (today's signal's own line, else localStorage
+  `trial_lines:<file>`, else the default), `setTrialLine`; trialSource
+  `lineOf`. js/220 anChartBuild: `anLineOf(src, sig)` for `dash`, a
+  parameter stepped. js/120: a `line` column after `colour`.
+## 2026-12-01 — the I/O check's step 1 is radios; a tablet's rows stack (shared `ui/`: js/280, js/286, css/150; install with the next payload)
+
+- Step 1's signal choice is radios on the phone too (the select behind them
+  carries the choice); under 1300 px the check's list is the phone's rows with
+  was / now on the name's line. No API change. Nothing to do on the phone.
+
+---
+
 ## 2026-12-01 — a signal set carries its charts' axes (shared `app/`, `ui/`: install with the next payload)
 
 - A .signalSet (`app/signalset_file.py`, still `v: 1`) may carry
