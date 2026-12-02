@@ -58,6 +58,22 @@ drawn in that chart and, when the chart has signals picked (held out, the others
 - tools/hover_check.py + tests/py/test_hover_check.py (a real browser, Ctrl+Shift held over each chart);
   tests/js/test_hover_shown.js. Nothing to do on the phone but take the payload.
 
+## 2026-12-02 — the History fields are greyed while a trial records (shared `ui/` and the server: install with the next payload)
+
+The owner: "the pretrigger period that i set shouldnt be possible to change after a recording has started".
+
+- js/060 `paintPretriggerLocks()`, called from js/230 `setRecording` beside the Recorded boxes' `paintRecordedLocks`:
+  `#pretrigger` (the trial bar) and `#trig-pre` (the Start trigger, in the Record drawer) are disabled while
+  `recordedLocked()` (a trial records, also while it stops); tooltip and label title "Fixed while a trial records -
+  its history was taken at its start". On the phone the trial bar's own History is not shown while it records (the
+  bar changes shape); the trigger's, in the Record drawer, is greyed.
+- `PUT /api/trigger` refuses a changed `pretrigger_s` while a trial records: 409, "the pre-trigger is fixed at the
+  trial's start - stop the trial to change it"; the form toasts it and puts the server's number back (js/060
+  `pushTriggerCfg`, `trigPreServer`).
+- app/recording/trigger.py `reset(start_changed, stop_changed)`: a save of the trigger form no longer drops the edge
+  baselines it did not change (a stop that rose between a save and the next tick used to be swallowed).
+- Nothing to do on the phone but take the payload.
+
 ## 2026-12-02 — calculated signals in a trial: added, edited and removed for ONE trial (shared `app/`, `ui/`: install with the next payload)
 
 The owner: "add/remove/edit calculated curves in trials". A trial's own calculated signals are kept
