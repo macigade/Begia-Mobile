@@ -51,6 +51,29 @@ as the change. Entries say what to *do*, not just what happened.
   ancestors); a trial's chart is not asked for the tablet's 160 px of plot
   under a long header (its height is its own, js/240 `trialChartH`; the 140
   floor still holds). Nothing to do on the phone but install the payload.
+- css/010 `:root { color-scheme: dark }` and css/110 `color-scheme: light`
+  for `daylight`, `eng-light`, `hmi`: the browser's own controls (unchecked
+  boxes and radios, `<select>` lists, scrollbars) follow the theme - they were
+  white on every dark theme (the Signals tab's Parameter boxes, Analyse's
+  palette, Setup, Options). A WebView in the app draws them the same way.
+  tests/js/test_color_scheme.js holds the light themes against THEME_META.
+- **The open trial's card on the phone is one line** (`data-layout="phone"`
+  only; the app's WebView is that layout): ui/index.html `#vb-len`, `#vb-fold`
+  and `.vb-keep` on `#vb-title`, `#vb-len`, `#vb-fold`, `#vb-close`; js/240
+  `vbFoldSet(on)` (the class `folded` on `#viewer-bar`, the chevron's
+  `aria-expanded`, label and title) and one click handler on the bar - the
+  folded line opens on a tap anywhere but `#vb-close`; an open card folds on a
+  tap on any of its buttons, and `#vb-overlay` on `change`; `openTrial` folds
+  it as a trial begins to open, `settleViewerBar(note)` opens it so a note is
+  read, a Cancel puts it back (js/245 `topenBefore` / `topenUndo`);
+  `paintTrialSeal` paints `#vb-len` ("21.9s" or "⚠ TRUNCATED"). css/120 hides
+  all but `.vb-keep` under `.viewer-bar.folded` (`!important`: `#vb-sub` is
+  shown by an id's rule). 60 px on the A17, was 256. **If the shell reads the
+  card (`#vb-marks`, `#vb-report`, `#vb-seal`, `#vb-overlay`), they are in the
+  DOM but `display: none` until it is opened - nothing was renamed.**
+- tools/phone_check.py: the kind `native` (a checkbox, radio or select drawn
+  with the browser's light scheme on a dark page) and, on a phone, the state
+  `trial-card` (the card opened, besides `trial-open`, which is the line).
 
 ## 2026-12-02 — calculated signals polished (shared `ui/`: install with the next payload)
 
