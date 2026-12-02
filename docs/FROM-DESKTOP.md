@@ -20,6 +20,33 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-02 — calculated signals polished (shared `ui/`: install with the next payload)
+
+- js/070 `readSig(s)`: read from the PLC (and so recorded) - active and not
+  `src: "calc"`. `recordedCount` leaves a calculated signal out of both
+  numbers; js/030 the chip's rates, js/267 the home tile's "read", js/130
+  the Signals tab's "reading" and js/120 a group's Read tick use it.
+- js/075 `calcInfix(node)`: the editor's "Reads as" in bracketed infix
+  (× ≤ ≥ ≠, and / or / not); `calcShow` stays the vectors' prefix form.
+- css/140: the formula's box the theme's field (panel2, line, ink, mono).
+- js/076 `calcNameCut(el, name)`: the editor's list keeps a name's last part
+  whole and cuts the rest at its end (`.cut`, `.cut-head`, `.cut-tail`);
+  `calcFindWords` / `calcFound`: Find by every word; a long press (finger,
+  pen) toasts the whole name and puts nothing in.
+- js/076 `calcGapText(sig, v, t, src)`: "none: why" for a calculated signal
+  with no value at the cursor - a trial's from `calc_gaps` (t seconds from
+  its start), Live's from `calcWhyAt`; the hover boxes of js/180 and js/220
+  ask it (a tablet's hover box too).
+- css/140 `#dlg.calc-ed`: no part shrinks (`> * { flex-shrink: 0 }`), the
+  dialog scrolls and its `.dlg-btns` sticks to its foot on the panel - on the
+  phone at 200% the title was cut, the Formula box a line, the lists under
+  the buttons. tools/phone_check.py opens the editor (state `calc-editor`)
+  and has a rule `squeezed`: a dialog part shorter than what it holds.
+- js/240 `calcGapsWord(sig)`: a calculated signal's left-out steps are "with
+  no value"; js/250 `L.noValue` ("no value" / "sin valor") in its Samples.
+
+---
+
 ## 2026-12-02 — calculated signals in the report, the exports and the AI payload (shared `app/`, `ui/`: install with the next payload)
 
 - js/070 renderSignalList (the left list, a tablet's signal cards too): a
