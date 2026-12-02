@@ -20,6 +20,27 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-02 — Y axes: a shared axis in every mode, an axis can be left undrawn (shared `ui/` and `app/`: install with the next payload)
+
+The owner, on 929: a pressure axis set to the right did not show (Selected), and "allow me to
+select/deselect axes". Shared code, so the phone's charts get it:
+
+- js/070 `axisLeaders`, `monPlan`: a group (signals sharing one axis) is drawn on its own scale at
+  its side and range in EVERY Y axes mode (it was List only); the mode is the rule for the signals in
+  no group, Normalized's 0-100 % included. `axisGroupJoin` no longer turns the chart to List; the
+  toast words `toList`, `toListUnits`, `notDrawn` are gone from `AXIS_GROUP_WORDS`. The L/R buttons
+  of a grouped signal set the group's side (`axisGroupSet`), in the header and the Live list.
+- A scale can be left undrawn, its traces stay: `axis_groups[<its first or a signal alone>].off`
+  (true only; PUT /api/pane's `axis_groups`, `AxisGroupBody.off`; a signal set carries it with its
+  charts). Older clients ignore the key. js/070 `axisScales`, `axisScaleSet`, `axisOffIds`.
+- js/180 `openAxesShown` (a tick list), the chart's menu item "Axes shown…" (js/055) and, on a
+  right-click or long press on a Y axis, "Hide this scale".
+- js/170 `axisFoldPlugin`, css/060 `.axis-fold`: a "+N" chip at a plot's top right for the axes with
+  no room. A phone's budget is two columns, so it shows with three axes there: its tap opens Axes
+  shown…. Look at it at large text, and give it a finger-sized box in css/120 if it is too small.
+- Nothing to change in the phone's own layout files; tests/js/test_axes_every_mode.js and
+  test_axes_shown_ui.js hold the plan, the word and the menus.
+
 ## 2026-12-02 — phone and tablet: the tablet on the phone's scale, a trial's header, a tag clear of its axis (shared `ui/`: install with the next payload)
 
 - css/130-tablet.css: every size is a `--ph-*` variable now (css/120 defines
