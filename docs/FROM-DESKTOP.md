@@ -20,26 +20,17 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
-## 2026-12-02 — Y axes: a shared axis in every mode, an axis can be left undrawn (shared `ui/` and `app/`: install with the next payload)
+## 2026-12-02 — live commentary on Analyse (shared `ui/`: install with the next payload; the phone never opens it)
 
-The owner, on 929: a pressure axis set to the right did not show (Selected), and "allow me to
-select/deselect axes". Shared code, so the phone's charts get it:
-
-- js/070 `axisLeaders`, `monPlan`: a group (signals sharing one axis) is drawn on its own scale at
-  its side and range in EVERY Y axes mode (it was List only); the mode is the rule for the signals in
-  no group, Normalized's 0-100 % included. `axisGroupJoin` no longer turns the chart to List; the
-  toast words `toList`, `toListUnits`, `notDrawn` are gone from `AXIS_GROUP_WORDS`. The L/R buttons
-  of a grouped signal set the group's side (`axisGroupSet`), in the header and the Live list.
-- A scale can be left undrawn, its traces stay: `axis_groups[<its first or a signal alone>].off`
-  (true only; PUT /api/pane's `axis_groups`, `AxisGroupBody.off`; a signal set carries it with its
-  charts). Older clients ignore the key. js/070 `axisScales`, `axisScaleSet`, `axisOffIds`.
-- js/180 `openAxesShown` (a tick list), the chart's menu item "Axes shown…" (js/055) and, on a
-  right-click or long press on a Y axis, "Hide this scale".
-- js/170 `axisFoldPlugin`, css/060 `.axis-fold`: a "+N" chip at a plot's top right for the axes with
-  no room. A phone's budget is two columns, so it shows with three axes there: its tap opens Axes
-  shown…. Look at it at large text, and give it a finger-sized box in css/120 if it is too small.
-- Nothing to change in the phone's own layout files; tests/js/test_axes_every_mode.js and
-  test_axes_shown_ui.js hold the plan, the word and the menus.
+- ui/js/116-commentary.js is new, loaded by index.html right after js/114; css/140
+  `.ai-com*`, `.ai-seg`; js/114 `aiNotice` (a button), `aiMoment` (a comment card's scope holds
+  what it read) and `aiAnalyseRebuild` (Analyse's chart drawn again keeps its window - a held live
+  chart came back with no traces after a moment's focus). The assistant is the PC's own on every
+  route (`/api/assistant/*`: loopback, Windows, the beta unlocked), so the phone's page loads the
+  file and never runs it: nothing to do but install the payload.
+- Server: app/assistant/commentary.py and `/api/assistant/commentary/{preview,start,comment,more,stop}`
+  (app/routes/assistant.py); `conversation.answer` and the connectors' `talk` take a `system`, a
+  token cap and `one_off` (a live comment: its data not cached, its system text cached).
 
 ## 2026-12-02 — phone and tablet: the tablet on the phone's scale, a trial's header, a tag clear of its axis (shared `ui/`: install with the next payload)
 
