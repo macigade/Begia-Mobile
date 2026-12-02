@@ -20,6 +20,38 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-02 — phone and tablet: the tablet on the phone's scale, a trial's header, a tag clear of its axis (shared `ui/`: install with the next payload)
+
+- css/130-tablet.css: every size is a `--ph-*` variable now (css/120 defines
+  them; tests/py/test_phone_scale.py holds the tablet's sheet too - five
+  pixel sizes stay, named there). Nothing for the phone's own layout, which
+  already was; a tablet's bars follow `--ph-bar-t` / `--ph-icon` (capped).
+- css/100 `.cv-form { min-width: 0 }`, `.cv-row` / `.cv-two` columns
+  `minmax(0, 1fr)`, `.cv-actions` wrap: Setup's connection form stays on a
+  narrow screen at large text (the phone's stacked form was fine).
+- css/120, css/130, js/240 `trialSigHead`: a trial's readout chip on a touch
+  screen - the name in `.ph-trial-nm` (a left-to-right `.nm-run` inside, cut
+  at its start with an ellipsis), its colour swatch (a tick's box, a tap
+  opens the picker - it was 8x8) and ƒx on the chip's first line, a finger
+  high; its figures on the next line on the phone (css/120), beside the name
+  where a tablet's chip is wide (css/130). Before, the phone drew the name
+  over its figures.
+- css/120 `.trial-row`: no side padding on the phone, so a trial's last
+  button ends where the card's own buttons do.
+- css/120: `.ph-sigs.ph-2rows` columns `minmax(min-content, max-content)`,
+  readouts `min-width: 7em` (was 8em): a third column that missed the strip
+  by pixels gave its unit's last glyph to the edge.
+- js/170 `tagClearOfEnds` / `axisNumberRows`: a value tag (`.axis-tag`) steps
+  clear of the highest and lowest number of its axis. It reads uPlot's
+  `axis._splits` and `_values` (the same internals the plugins already use).
+- js/240 `sigStats`: "1 edge drawn" (a count of one).
+- tools/phone_check.py: a recorded trial opened in Review (state
+  `trial-open`), and the kind `over` (text drawn over other text in a
+  chart's header - only the part that is drawn, inside its clipping
+  ancestors); a trial's chart is not asked for the tablet's 160 px of plot
+  under a long header (its height is its own, js/240 `trialChartH`; the 140
+  floor still holds). Nothing to do on the phone but install the payload.
+
 ## 2026-12-02 — calculated signals polished (shared `ui/`: install with the next payload)
 
 - js/070 `readSig(s)`: read from the PLC (and so recorded) - active and not
