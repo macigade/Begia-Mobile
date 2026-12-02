@@ -20,6 +20,22 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-02 — the addresses BEGIA gives a phone are the PC's as they are now (the server, `app/`: install with the next payload)
+
+The owner's bug report 5 (S23): "I found Belgia on physical adapter address but I'm on wifi that's in another range". The
+`https` list in the answer to "BEGIA?" (and Options' list) was made once, when the PC started.
+
+- The answer now lists the PC's addresses as they are WHEN ASKED: an adapter with a default gateway first (lowest interface
+  metric first - where a phone's WiFi most likely is), then those without one, link-local (169.254.x.x) last, loopback never;
+  no adapter name is used. `GET /api/sharing` has `addresses` and `address_rows` ([{url, ip, network: "192.168.7.x", gateway,
+  first, linklocal}]); `/api/hosting` has `lan` and `lan_rows`.
+- The shell needs no change: it already picks the address on the phone's own subnet ("best", js/160); with the fresh list one
+  of them is. Two things to keep doing: try the answer's other addresses in order if its pick does not answer, and ask
+  "BEGIA?" again after the phone's network changes instead of reusing an address from an earlier answer.
+- The HTTPS certificate follows the PC's addresses: when one appears after start the leaf is reissued from the SAME CA and
+  loaded into the running server within ~10 s (app/net/certfollow.py). The CA never changes - a phone that trusts it needs
+  nothing new; a phone that checks the host name against the leaf will accept the new address once it is named.
+
 ## 2026-12-02 — a trial's timeline and marks: the pinned ruler follows the chart on screen, the marks are named (shared `ui/`: install with the next payload)
 
 The owner (Engineering look, 940): "in trials i don't see the created marks. i also can't see trial's timeline". Found
@@ -57,22 +73,6 @@ drawn in that chart and, when the chart has signals picked (held out, the others
   strings in every chart, and a numeric parameter twice.
 - tools/hover_check.py + tests/py/test_hover_check.py (a real browser, Ctrl+Shift held over each chart);
   tests/js/test_hover_shown.js. Nothing to do on the phone but take the payload.
-
-## 2026-12-02 — the History fields are greyed while a trial records (shared `ui/` and the server: install with the next payload)
-
-The owner: "the pretrigger period that i set shouldnt be possible to change after a recording has started".
-
-- js/060 `paintPretriggerLocks()`, called from js/230 `setRecording` beside the Recorded boxes' `paintRecordedLocks`:
-  `#pretrigger` (the trial bar) and `#trig-pre` (the Start trigger, in the Record drawer) are disabled while
-  `recordedLocked()` (a trial records, also while it stops); tooltip and label title "Fixed while a trial records -
-  its history was taken at its start". On the phone the trial bar's own History is not shown while it records (the
-  bar changes shape); the trigger's, in the Record drawer, is greyed.
-- `PUT /api/trigger` refuses a changed `pretrigger_s` while a trial records: 409, "the pre-trigger is fixed at the
-  trial's start - stop the trial to change it"; the form toasts it and puts the server's number back (js/060
-  `pushTriggerCfg`, `trigPreServer`).
-- app/recording/trigger.py `reset(start_changed, stop_changed)`: a save of the trigger form no longer drops the edge
-  baselines it did not change (a stop that rose between a save and the next tick used to be swallowed).
-- Nothing to do on the phone but take the payload.
 
 ## 2026-12-02 — calculated signals in a trial: added, edited and removed for ONE trial (shared `app/`, `ui/`: install with the next payload)
 
