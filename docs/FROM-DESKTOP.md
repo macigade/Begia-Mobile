@@ -20,6 +20,39 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-02 — calculated signals in a trial: added, edited and removed for ONE trial (shared `app/`, `ui/`: install with the next payload)
+
+The owner: "add/remove/edit calculated curves in trials". A trial's own calculated signals are kept
+beside the trial in a layer by the file's hash (as the marks' are) - the trial file never changes.
+What the phone's page and its server see:
+
+- Trial data (`GET /api/trials/{file}/data`) - a calculated signal has `calc_scope`: `"project"`
+  (as it is), `"changed"` (a project's changed for this trial: its copy takes its place), `"trial"`
+  (this trial's own, id `calc:t1`, `calc:t2`... never a project's `calc:N`); and `between`. The
+  payload adds `calc_layer` (`{own, changed: [ids], hidden: [{node_id, name}], at_ms}`, null: none)
+  and `calc_edit` (false for the trial still recording: its calculated signals are changed on Live).
+- New routes (routes/calc.py): `GET /api/trials/{file}/calc-data` (only the calculated part: signals,
+  series, stats, calc_gaps, calc_layer), `POST .../calcs/check` (`{text, key, t_ms}`: the formula
+  read by THIS trial's names, and its value at t_ms), `POST .../calcs` (add), `PATCH .../calcs/{key}`
+  (a trial's own, or a project's changed for this trial), `DELETE .../calcs/{key}` (an own goes; a
+  project's is hidden), `POST .../calcs/{key}/show`, `POST .../calcs/{key}/project` (back to the
+  project's), `DELETE .../calcs` (every change undone). Each change answers the calculated part.
+- Page: js/242-trial-calc.js (new, loaded after js/241): `openTrialCalcEditor(sig|null, pane)`,
+  `trialCalcEditAsk(sig)`, `trialCalcRemoveAsk(sig)` - one call each - and `trialCalcChartItems(d,
+  pane)` / `trialCalcSigItems(d, sig)` (menu rows); the bar's `#vb-calc` (ƒx Calculated…) is in the
+  trial's card, so a folded phone card shows it when opened. js/076: `openCalcEditor(sig, pane, ctx)`
+  takes a context (the signals, the check, the preview, extra rows, the save) - none: Live's own;
+  `calcCheck(text, list)`, `calcText(sig, nameOf)`, `calcPool(sig)`, `calcBetweenWords(inputs, pool)`.
+  The trial's chip menu (a hold on a name on a touch screen) has Edit formula…, Remove calculated
+  signal… and Add calculated signal…; Analyse's list and chart menu too. `charts[i].group` is the
+  trial chart's key (js/240).
+- Exports: the CSV says `| this trial only` in a calculated signal's `# calculated:` line and one
+  `# calculated signals of this trial only (...)` line; the .dat channel's comment2 likewise; a
+  signal hidden in the trial is not exported. The report's formula list says it too.
+- tools/phone_check.py: the states `trial-calc-editor` and `trial-calc-list` (A17 and tablet sizes).
+- The layer is in the project's `trials\views\<sha256>.json` on the machine that serves the page: the
+  backup copies it as `<file>.view.json`. Nothing to do on the phone but take the payload.
+
 ## 2026-12-02 — Y axes: a shared axis in every mode, an axis can be left undrawn (shared `ui/` and `app/`: install with the next payload)
 
 The owner, on 929: a pressure axis set to the right did not show (Selected), and "allow me to
