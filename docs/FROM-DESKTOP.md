@@ -35,6 +35,22 @@ The owner's bug report 5 (S23): "I found Belgia on physical adapter address but 
 - The HTTPS certificate follows the PC's addresses: when one appears after start the leaf is reissued from the SAME CA and
   loaded into the running server within ~10 s (app/net/certfollow.py). The CA never changes - a phone that trusts it needs
   nothing new; a phone that checks the host name against the leaf will accept the new address once it is named.
+## 2026-12-03 — the charts box says what the centre shows; a chart alone or held open has no fold to click (shared `ui/`: install with the next payload)
+
+The owner (Engineering look, 948): "the number of panes has to be consistent with number of panes seen. selected axes dont
+show correctly." The charts' files are the phone's too, so what the page now does:
+
+- js/180 `panesNow()` is the number of charts the centre draws - 1 for a chart alone (`maximizedPane`), as many as the
+  charts the Engineering look's selection is in (js/105 `engSelNow`, desktop Live only: no phone), else the operator's
+  number. A phone answers the operator's number as before (its own count is the chip, `phonePanes`); `paintPanesN()`
+  repaints the desktop's `#panes-n` after every Live build (hidden on the phone). `setPanesPerPage` leaves a chart shown
+  alone before it builds (the box did nothing then).
+- js/180 `foldCaret(paneNo, folded)` is the one fold caret - a chart's header, and the strings chart's (js/185
+  `stepsHead`). A chart shown alone - on a phone, the sideways screen's chart (js/190 maximizes one there) - or held open
+  by the selection gets a quiet caret (`.pane-fold.held`, `aria-disabled`, a tooltip that says why) and `setFolded` saves
+  nothing for it: it saved a fold that showed nothing, and the chart came back folded later. The chart's menu greys
+  Collapse chart for it. The tap target (css/120, css/130) is unchanged.
+- Nothing for the phone to do: no route, no payload.
 
 ## 2026-12-02 — a trial's timeline and marks: the pinned ruler follows the chart on screen, the marks are named (shared `ui/`: install with the next payload)
 
@@ -73,6 +89,22 @@ drawn in that chart and, when the chart has signals picked (held out, the others
   strings in every chart, and a numeric parameter twice.
 - tools/hover_check.py + tests/py/test_hover_check.py (a real browser, Ctrl+Shift held over each chart);
   tests/js/test_hover_shown.js. Nothing to do on the phone but take the payload.
+
+## 2026-12-02 — the History fields are greyed while a trial records (shared `ui/` and the server: install with the next payload)
+
+The owner: "the pretrigger period that i set shouldnt be possible to change after a recording has started".
+
+- js/060 `paintPretriggerLocks()`, called from js/230 `setRecording` beside the Recorded boxes' `paintRecordedLocks`:
+  `#pretrigger` (the trial bar) and `#trig-pre` (the Start trigger, in the Record drawer) are disabled while
+  `recordedLocked()` (a trial records, also while it stops); tooltip and label title "Fixed while a trial records -
+  its history was taken at its start". On the phone the trial bar's own History is not shown while it records (the
+  bar changes shape); the trigger's, in the Record drawer, is greyed.
+- `PUT /api/trigger` refuses a changed `pretrigger_s` while a trial records: 409, "the pre-trigger is fixed at the
+  trial's start - stop the trial to change it"; the form toasts it and puts the server's number back (js/060
+  `pushTriggerCfg`, `trigPreServer`).
+- app/recording/trigger.py `reset(start_changed, stop_changed)`: a save of the trigger form no longer drops the edge
+  baselines it did not change (a stop that rose between a save and the next tick used to be swallowed).
+- Nothing to do on the phone but take the payload.
 
 ## 2026-12-02 — calculated signals in a trial: added, edited and removed for ONE trial (shared `app/`, `ui/`: install with the next payload)
 
