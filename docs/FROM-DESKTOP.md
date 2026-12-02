@@ -20,6 +20,24 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-02 — a trial's timeline and marks: the pinned ruler follows the chart on screen, the marks are named (shared `ui/`: install with the next payload)
+
+The owner (Engineering look, 940): "in trials i don't see the created marks. i also can't see trial's timeline". Found
+with a 262 s trial in both desktop looks; the viewer's files are the phone's too, so what the page now does:
+
+- The pinned ruler (js/180) is the time axis of every trial chart. It kept the whole trial's window while the Combined
+  chart showed a minute of it (a programmatic zoom - a time link of an AI answer - was never carried to it): the Combined
+  chart's setScale hook (js/220 anChartBuild, option `rulerSync`) now syncs it while Combined or Analyse is on screen, and
+  `applyXRange` leaves it alone while they are (Panes' charts are built but hidden then). A trial's ruler labels
+  (`rulerTrial`, `trialRulerValues`) are seconds from its start, the pre-trigger negative, with the clock under them - a
+  phone's stays one line, the seconds, as it was.
+- The operator's marks are named on their lines (js/170 `eventPlugin` takes `{ t, text }` as well as a time; js/241
+  `trialMarkList`; the viewer's and Combined's `marks()` return them). Combined's `marks()` (js/210) is the operator's
+  events ONLY: it also returned every string change - 160 in one trial - drawn as the same red dashed lines, so a trial's
+  three marks drowned; the changes stay the faint step guides, as in Panes. The event plugin is always there for a source
+  with `marks` (a mark added to a trial that had none is drawn).
+- Nothing for the phone to do: no route, no payload. The same fix would be needed in a page of its own that draws trial
+  charts by other code.
 ## 2026-12-02 — the Ctrl+Shift box lists what its chart draws (shared `ui/`: install with the next payload)
 
 The owner: "the ctrl+shift window showing all signals should only show the ones that are selected for the
