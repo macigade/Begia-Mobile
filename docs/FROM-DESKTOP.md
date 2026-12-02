@@ -20,6 +20,26 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-02 — the Ctrl+Shift box lists what its chart draws (shared `ui/`: install with the next payload)
+
+The owner: "the ctrl+shift window showing all signals should only show the ones that are selected for the
+view" (the phone's tap on the hover box opens the same list), and, asked which: "live when only 2 signals are
+SELECTED, not eye on/off". One rule: a signal is listed if and only if its trace - or its lane in the strip - is
+drawn in that chart and, when the chart has signals picked (held out, the others drawn faded), it is one of them.
+
+- js/170 `ttDrawn(rows, series, held, picked)` (new, pure): `tooltipPlugin` and `outsideTooltipPlugin` drop a
+  row that names a series (`row.series`, its index in `u.series`) the chart does not show; and with traces held
+  out in the chart (`u._held`, set by js/180 `holdLiveSignals` from the Live list's and the tree's picks) they
+  list only those and the strings picked. js/185 `stepTooltipRows` rows carry `sig`, their signal's node id.
+  The phone picks no signals in Live (a pick needs Ctrl or Shift), so there the box is as before.
+- A trial's chart (js/240 trialChartSteps) carries `st.rowTexts` - the strings its own strip draws - beside
+  `st.texts` (the guides, an older trial's loose strings too); js/220's rows read `st.rowTexts || st.texts`;
+  js/185 `trialStepRowsAt` leaves a numeric parameter out of the step rows (it is listed once, as its trace,
+  as Live's box does, js/180 `!paramLine`). Before: a trial from before trials kept their charts listed its
+  strings in every chart, and a numeric parameter twice.
+- tools/hover_check.py + tests/py/test_hover_check.py (a real browser, Ctrl+Shift held over each chart);
+  tests/js/test_hover_shown.js. Nothing to do on the phone but take the payload.
+
 ## 2026-12-02 — calculated signals in a trial: added, edited and removed for ONE trial (shared `app/`, `ui/`: install with the next payload)
 
 The owner: "add/remove/edit calculated curves in trials". A trial's own calculated signals are kept
