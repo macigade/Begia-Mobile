@@ -20,6 +20,116 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-02 — calculated signals in the report, the exports and the AI payload (shared `app/`, `ui/`: install with the next payload)
+
+- js/070 renderSignalList (the left list, a tablet's signal cards too): a
+  calculated signal's row carries `calcTag(sig)` after its name and "= " +
+  `calcText(sig)` where a read signal's address is.
+- js/250: a calculated row of the statistics marked "fx", each one's
+  formula under them (`calcNote`, `calcLine` in both languages).
+- CSV (export_csv.py): a column per calculated signal after the recorded
+  ones, `# calculated: Name = formula | unit= | step_ms= - ...` above;
+  .dat (export_dat.py): a channel each, `comment2` "calculated in BEGIA as
+  ..., every N ms - not in the trial file". The same grid rules: last step
+  held, a gap empty/NaN, blank in an outage a recorded input went quiet in.
+  Both read the project's formulas through `calc_trial.project()` (set by
+  routes/trials.py) - an export at stop or from a job included.
+- GET /api/trials/{file}/data and /stats read them the same way now - the
+  route's call to the recorder is as it was.
+- AI payload (app/assistant/analysis.py `Signal.formula`): "calculated in
+  BEGIA as [A] * [B] (never read from the PLC)" in its line, its gaps "steps
+  it could not work out"; a trial's `calc:N` ids (viewer.calc_points), and
+  Live's from the hub's histories of its inputs (copied on the loop, worked
+  out in the payload's thread).
+
+---
+
+## 2026-12-02 — calculated signals in a trial (shared `app/`, `ui/`: install with the next payload)
+
+- GET /api/trials/{file}/data: after the recorded signals, the project's
+  calculated signals whose inputs the trial recorded (app/recording/
+  calc_trial.py) - `{id: "calc:N", node_id, name, unit, rate_ms (its step),
+  src: "calc", calc: {formula, inputs}, calc_why ("" or why it was not
+  worked out), pane, group}`; `series["calc:N"]` (the same min/max envelope),
+  `stats["calc:N"]` from every step (the average time-weighted: even steps),
+  `calc_gaps["calc:N"]`: `[[first_ms, last_ms, why]]`. Worked out from every
+  reading over the inputs' data, each input's between by today's choice
+  while in the list; at most 2,000,000 steps (else `calc_why`). Never
+  written into the file.
+- GET /api/trials/{file}/stats: `ids` takes `calc:N` too (from the steps the
+  view worked out, kept for a few trials).
+- js/076: `calcTag(sig)` carries `data-id`; `calcTagsNow()` after each Live
+  run says on each mark why it has no value now (`calcWhyNow(id)`); a
+  calculated signal's store entry gets `at` - its inputs' newest arrival -
+  so js/070 readingAge no longer calls it stale on S7/UDP. js/220 and js/240
+  mark a trial's calculated signals (Analyse's list, a trial chart's header);
+  js/240 trialColor picks by place where an id is no number.
+
+---
+
+## 2026-12-02 — between samples per signal (shared `app/`, `ui/`: install with the next payload)
+
+- `SignalCfg.between`: "" (the default: a number a line, a BOOL and a
+  Parameter in steps), "line", "steps"; a BOOL is always in steps. PATCH
+  /api/signals and /api/signals/bulk take `between` (422 for anything else;
+  422 "a BOOL is always in steps" for a BOOL's line; a selection's BOOLs
+  keep their steps); not refused while a trial records. A set's rows carry it.
+- js/070: `BETWEEN`, `BETWEEN_TITLES`, `betweenOf(sig)` ("line" | "steps" in
+  force), `pathOf(sig)` (uPlot's path: steps stepped; a line chosen straight,
+  or smooth where Options draws smooth; the default as `drawMode` says),
+  `drawnAsLine(sig)`, `setSigBetween(sigs, kind)`, `betweenMenuItem(sig,
+  group)`. Live (js/180), Analyse and a trial's charts (js/220
+  `anBetweenSig`: today's choice while in the list) draw by `pathOf`; js/190
+  holds a long silence where `drawnAsLine`.
+- The evaluators (app/calc.py `held`, js/075 `calcHeld`): an input with
+  `between: "line"` is the straight line between two good readings at most
+  max(250 ms, 3 x its rate) apart; held past its last reading, next to a bad
+  one, and across a longer silence. `calcLiveInputs` hands each input's
+  `between`; `calcBetweenWords(inputs)` says it in the editor and the tooltip.
+- The signal menu's row (Between samples: Line / Steps) and the Signals
+  table's column come with ui/.
+
+---
+
+## 2026-12-02 — calculated signals: Live works out only what came (shared `ui/`: install with the next payload)
+
+- js/076: each data frame works a calculated signal out only after its last
+  final step - `calcLive` per node_id holds the formula read once, its step
+  and history, `done` (ms) and the integrals' carry; the window starts at
+  `done` less the formula's history, never before its first step. All of it
+  again the first time, when its formula, its inputs, their rates or a
+  calculated input's own whole run changed, or when Live's memory starts
+  again. A step is final once every input's readings are in up to it; an
+  input quiet for `CALC_LIVE.quietMs` (30 s, or ten of its periods) holds
+  the others back no further. The calculated store is trimmed as js/020
+  trims a read one (`CALC_LIVE.keep` 250,000, `cut` 60,000).
+- js/075: `calcEvaluate(node, inputs, t0, t1, stepMs, carry)` - `carry` lets
+  an integral carry on from its value and total at each step up to
+  `carry.upTo` (an error with `calcNoCarry` when one is missing: all of it
+  again). `calcLiveInputs(sig, fromMs)`: from fromMs on with the reading
+  before it; each input says `last` (ms), up to when its readings are in.
+- Measured in Edge 158: three calculated signals over 250,000 steps, 0.2 ms
+  a frame (median; 0.7 ms the worst); all of it at once 330-460 ms.
+
+---
+
+## 2026-12-01 — calculated signals, step 1 and 2 (shared `app/`, `ui/`: install with the next payload)
+
+- New: `app/calc.py` and `ui/js/075-calc.js` - one grammar, two evaluators,
+  tested on one vector file (tests/vectors/calc.json); `ui/js/076-calc-ui.js`
+  - Live's working out (`calcLiveRefresh` from each data frame), the editor
+  (`openCalcEditor(sig or null, pane)`), `calcCheck(text)`, `calcTag(sig)`.
+- A calculated signal is a row of the signal list: `src: "calc"`,
+  `node_id: "calc:N"`, `calc: {formula: "#1 * #2", inputs: [{id, name}]}`,
+  `rate_ms` its step. `cfg.polled()` and `recorded_signals` leave it out: the
+  driver never subscribes it, a trial never records it. POST /api/calc
+  `{node_id ("" new), name, unit, text, pane}` - the editor's text with
+  [Name]s; 422 `{detail, at}` where it does not read or reads itself. Removed
+  with DELETE /api/signals. The phone gets it in the signals frame; its
+  readout's tag is `.calc-tag`.
+
+---
+
 ## 2026-12-01 — a parameter drawn as a line; a line type per signal (shared `app/`, `ui/`: install with the next payload)
 
 - `SignalCfg.line`: "" (the default: solid, a numeric parameter dashed),
@@ -40,6 +150,9 @@ as the change. Entries say what to *do*, not just what happened.
   `trial_lines:<file>`, else the default), `setTrialLine`; trialSource
   `lineOf`. js/220 anChartBuild: `anLineOf(src, sig)` for `dash`, a
   parameter stepped. js/120: a `line` column after `colour`.
+
+---
+
 ## 2026-12-01 — the I/O check's step 1 is radios; a tablet's rows stack (shared `ui/`: js/280, js/286, css/150; install with the next payload)
 
 - Step 1's signal choice is radios on the phone too (the select behind them
