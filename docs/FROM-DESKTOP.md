@@ -20,6 +20,19 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-03 — the One chart: the axes selected in several charts drawn as one (shared `ui/`: install with the next payload; the phone never shows it)
+
+The Engineering look's desktop Live only (js/105 `engOneChart` asks for it where the tree's selection spans charts - `engSelNow`
+is null on a phone, so a phone never builds it). What the shared files now do:
+
+- js/070: `ONE_CHART` (-3) is a chart number no chart has; `axisGroupsCfgOf(list)` is the settings of every chart a list of signals
+  is in - a chart's own list answers its chart's, as `axisGroupsCfg(pane)` did; `axisModeOf` answers List for a list that spans
+  charts; `monPlan` asks the unit rule per chart for such a list; `paneLabel(ONE_CHART)` is "3+4". Nothing changes for a chart's own list.
+- js/180: `savePane(ONE_CHART)` writes nothing; `buildCharts` makes ONE entry of the selected charts' signals when the switch is on
+  (the signals keep their chart); `panesNow()` is 1 for it; `foldHeld(ONE_CHART)` is true; `oneAxisTexts` tells two axes that read the
+  same apart by their chart. The group's range and unit are read from `axisGroupsCfgOf(sigs)` now (the same object for a chart's own).
+- Nothing for the phone to do: no route, no payload.
+
 ## 2026-12-02 — the addresses BEGIA gives a phone are the PC's as they are now (the server, `app/`: install with the next payload)
 
 The owner's bug report 5 (S23): "I found Belgia on physical adapter address but I'm on wifi that's in another range". The
