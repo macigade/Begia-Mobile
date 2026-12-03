@@ -20,6 +20,18 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-03 — combining axes in a trial: a signal's menu lists the axes to share with (shared `ui/`: install with the next payload; the phone gets it by a hold)
+
+The owner: "allow me to combine axes in trials". Dragging an axis onto another already worked on a PC (the join kept with the trial in
+`localStorage` `trial_axes:<file>`), but a phone does not drag axes, and the menu had one entry that opened a box. What the shared files now do:
+
+- js/243 `trialAxisMenuItems(st, sig, redraw)`: a trial chip's menu (a hold, on the phone) lists each other axis of the chart - up to six - as
+  "Same axis as <the signals on it>", one tap (`anRegroupMove`, js/220); with more, Share an axis with… (the box) as before; Own axis for a
+  shared one. js/240 calls it in place of `anAxisMenuItems`; Analyse's chart menu is unchanged. A digital signal and a string have none.
+- js/070 `AXIS_GROUP_WORDS.same` / `.dragHint`; js/170 `axisNamePlugin` draws a row `{hint: true}` as a line of words, js/220 adds it under an
+  axis's names - only where an axis can be dragged and a mouse can drag it (`(pointer: fine)`), so a phone never shows the hint.
+- Nothing for the phone to do but install: no route, no payload.
+
 ## 2026-12-03 — a trial's pane header: the signals as chips on one line, "+N" for the rest, the figures on a tap (shared `ui/`: install with the next payload; the phone and the tablet show it)
 
 The owner, 975 (a trial open in Panes): a pane of five signals had a header of five lines - each signal's whole name, all starting with the
