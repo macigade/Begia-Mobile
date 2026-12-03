@@ -20,6 +20,27 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-03 — a trial's pane header: the signals as chips on one line, "+N" for the rest, the figures on a tap (shared `ui/`: install with the next payload; the phone and the tablet show it)
+
+The owner, 975 (a trial open in Panes): a pane of five signals had a header of five lines - each signal's whole name, all starting with the
+same device prefix, and "min, max, avg" after it - about 150 px over a plot of 165. A trial's pane header is now the chart's title and its
+signals as chips (a swatch and the name), and what the phone and the tablet do with it:
+
+- js/243 (new) fits the chips: `trialFitHeads()` after the charts are built (js/240) and on every resize (js/190 `resizeCharts`). One line
+  while they fit; a second at the most; past that the chips that did not fit are cut and said as "+N" - a tap lists them, one to a row
+  (a finger's height; `.th-over-list`, closed by a tap elsewhere, Esc or a scroll). A chip's least is the swatch, a numeric parameter's DEC
+  button (a finger's width here) and five em of name - so the name of a parameter is not left a few pixels. A name is cut at its START
+  (`…Instance.DataHMI.PV`), as before; the whole name, its unit and min, max, average are one TAP on the name away (`trialTipShow`: a box
+  under the chip, gone on a tap elsewhere), and in the chip's hold menu (its head carries them). Strings and parameters have no figures.
+- css/130 gives a chip ONE line on every touch screen (`flex-wrap: nowrap`: it wrapped a parameter's DEC button under the name and the chip
+  was 90 px tall) and css/120 sets no `display` on it (it outranked `.cut`, so every chip the fit had cut was drawn again: a 16-signal
+  pane's header was 724 px tall on the A17 until `tools/phone_check.py` was taught to look - states `trial-many`, `trial-many-list`, kind
+  `header`). Measured on the A17's size (384 x 832) at 115% and 200% text and on the tablet's 800 x 1280: every header 48-100 px (phone),
+  50-96 px (tablet), the lists inside the screen.
+- A new bar button, Numbers (`#vb-numbers`, off at first, kept in `localStorage` `trial_numbers`): each pane's min, max and average as a
+  table under its header, for all panes; a pane of hundreds of signals scrolls its table (11.5 em), it does not push the chart away.
+- Nothing for the phone to do but install: no route, no payload (a trial's chip has no `.stats` element any more - its figures are the tip's).
+
 ## 2026-12-03 — the One chart: the axes selected in several charts drawn as one (shared `ui/`: install with the next payload; the phone never shows it)
 
 The Engineering look's desktop Live only (js/105 `engOneChart` asks for it where the tree's selection spans charts - `engSelNow`
