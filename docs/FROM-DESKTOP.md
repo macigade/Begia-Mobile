@@ -20,6 +20,45 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-04 — the Live list draws the charts' folders as headings; ordering the charts goes through the tree (shared `ui/` and `app/`: install with the next payload)
+
+The owner: "i need folders inside folders". The classic look's Live list - the phone's and the tablet's too, they share it - shows them now:
+
+- Before the tiles of each folder a heading button: the folder's name and the number of charts with a tile in it. A tap folds or unfolds it - the project's
+  fold (`open` in `chart_tree`), the one the Engineering tree has, so it holds on every device. A folded folder has no tile and no rows in the list (the charts
+  keep their plot). On the desktop a tile is a step in for each folder it is in (10 px a level, four at most). On a phone and a tablet it is NOT moved in - its
+  header's 44 px buttons fill the drawer to the pixel, and moved in the buttons were cut at the tile's edge (`tools/phone_check.py`, state `list-folders`) - a rule
+  down its left side shows the levels (3 px each, two at most), and the heading moves in 6 px a level; a heading is a finger high (`--ph-tap`). With no
+  folder in the project nothing changes. `js/070` `listFolderHead`, `listTiles`; `js/104` `cfListPlan`; `css/040`, `css/130`.
+- Move up / Move down in a chart's menu (a long press on a tile's header, the chart's `#n` menu): with folders in the project, one place among the things in the
+  chart's own folder (`js/105` `engChartStep`; none past either end); with none, one place in the line as before. A chart dragged by its grip (not on a phone) or by
+  its `#n` goes next to the chart it is dropped on, in that chart's folder. All of it is a move in the tree now (`engChartTreeBeside`), so `PUT /api/chart-tree` writes
+  the order; before, these wrote each chart's `order` alone (`PUT /api/pane`) and left the tree behind. A client that orders charts on its own should change the
+  tree, not `order`: the next change of the tree derives `order` back from it.
+- Loading a signal set saved before folders (`POST /api/signalsets/load`, no `folders` in it): with folders in the project the tree keeps the charts' order - the set's
+  own `order` is not applied, and the answer's `note` says "the charts keep the order of the project's folders" when the set says its axes; with none, the tree is
+  rebuilt from the set's order. Every page then gets a `chart_tree` frame `{ chart_tree, panes }` after the `panes` frame.
+
+## 2026-12-04 — signal sets and trial files carry the charts' folders (`app/`: install with the next payload)
+
+The folders of the Project tree (the entry below) reach two files; nothing to do on the phone:
+
+- A signal set (`.signalSet`, format version stays 1): the document has `"folders": true` and each chart in `charts` may have `"path": ["Hydraulics", "Axes"]` (the
+  folder names from the top). A build before drops both (its chart check keeps what it knows); a set from before has neither, and its load leaves the folders as they are.
+- A trial file: `charts` has a LAST column `folder TEXT` - the same names as a JSON list, `''` at the top level. A reader that names its columns (every build before,
+  the phone's payload) never sees it; `trial_data`'s `charts` are `{pane, name, ord}` as before - the folders are recorded now and shown later.
+
+## 2026-12-04 — the charts' folders, in the project (shared `ui/` and `app/`: install with the next payload)
+
+The owner: "i need folders inside folders". The Engineering look's Project tree has them; nothing on the phone changes but the order of its charts:
+
+- `config.json` has a new top-level key `chart_tree` (`app/chart_tree.py`): `{ "v": 1, "items": [ { "folder", "name", "open", "items": [...] }, { "chart": n } ] }`,
+  nested, in the tree's order; a build before keeps it (AppConfig is extra=allow) and ignores it. `PUT /api/chart-tree { items, note }` checks it against the
+  charts that exist (unknown or doubled charts dropped, ids and names made, twenty levels at most) and answers `{ chart_tree, panes }`.
+- Every change rewrites the charts' `panes[n].order` from the tree's order - what the phone, a trial's charts table and a signal set already read - and tells every
+  page with a `chart_tree` frame `{ chart_tree, panes }`; the init frame has `chart_tree` too. A page that does not know the frame ignores it (handleMsg has no else).
+- js/104-chart-folders.js (new, pure) and js/105 (the tree, the menus, the drag). The classic look's Live list, the phone's too, draws them as headings (the entry above).
+
 ## 2026-12-03 — a chart can be saved as a picture: "Save picture (PNG)" in the chart's menu (shared `js/170`, `js/055`, `js/220`, `js/241`)
 
 `chartPictureCanvas(u, meta)` (js/170) puts a band - title, what it is of and when, each signal's swatch, name and unit - over a chart's own canvas;
@@ -106,6 +145,19 @@ signals as chips (a swatch and the name), and what the phone and the tablet do w
 - A new bar button, Numbers (`#vb-numbers`, off at first, kept in `localStorage` `trial_numbers`): each pane's min, max and average as a
   table under its header, for all panes; a pane of hundreds of signals scrolls its table (11.5 em), it does not push the chart away.
 - Nothing for the phone to do but install: no route, no payload (a trial's chip has no `.stats` element any more - its figures are the tip's).
+## 2026-12-03 — Trials is a module of its own: Analyzer / I/O check / Trials (shared `ui/`: install with the next payload)
+
+The module's name stays `review` (the Trials tab, `#/trials`, the phone's `[data-mod="review"]` rules, the shell's `noteModule`), so the
+shell, the watch and the phone's pages see nothing renamed. What the phone gets with the shared files:
+
+- The top bar's ONE suite button goes round three: AN, I/O, TR (a tap goes to the next; its `aria-label` says which). The rail and the
+  tablet's switch have three buttons, the pill in thirds.
+- Trials is its own suite (`data-suite="trials"`): no Setup tab there (a trial is read with no PLC; the `c` key and the connection chip go to
+  the analyzer's Setup), and no link banner on its page. A phone still opens no trial file of its own (the PC's Open box); it follows the PC's
+  project and its list. The front door's Open trial file… and Recent files are the PC's page only.
+- The Close cross of a trial goes back to the Trials list - on a phone it always did; every device does now. `markModule` keeps the suite with
+  the module (a trial opened from Live takes the page to Trials).
+- Nothing for the shell to do: no route the phone calls changed (`GET /api/trials/opened` has a `recent` list, empty off the PC).
 
 ## 2026-12-03 — the One chart: the axes selected in several charts drawn as one (shared `ui/`: install with the next payload; the phone never shows it)
 
@@ -119,6 +171,19 @@ is null on a phone, so a phone never builds it). What the shared files now do:
   (the signals keep their chart); `panesNow()` is 1 for it; `foldHeld(ONE_CHART)` is true; `oneAxisTexts` tells two axes that read the
   same apart by their chart. The group's range and unit are read from `axisGroupsCfgOf(sigs)` now (the same object for a chart's own).
 - Nothing for the phone to do: no route, no payload.
+
+## 2026-12-04 — an L / R for a signal alone on its Y axis (shared `ui/`: install with the next payload)
+
+The owner: "i need L/R selector for single signals if they use own axis". Shared files, nothing on a route or in a payload:
+
+- js/070: `axisSideRows(paneSigs)` - { side, own } by signal for a chart (own: the only trace on its scale); `axisSideSet(sig, paneSigs, side)` -
+  the one write (a group's side to the group, else on the first trace of its scale: what the Live list's L and R write).
+- js/105 (the Engineering look: tree rows, the Signals table's Axis cell, Properties' Y axis); js/180: a chart of ONE signal has the
+  header's L / R too (`ph-side`, it was only where a chart held more than one - the phone's and the classic look's header shows it now).
+- js/210 `anAxisSide / anAxisSideSet / anAxisOwn` and js/220's list: a signal on a shared axis says the axis's side (the leader's), one
+  letter for all, a move takes them all; js/240: a trial's header has the L / R for a signal alone, kept per trial and chart in the
+  browser's storage (`trial_axis_sides:<file>`).
+- Nothing for the phone to do but install: a chart of one signal now shows the L or R in its header on the phone as in a chart of several.
 
 ## 2026-12-02 — the addresses BEGIA gives a phone are the PC's as they are now (the server, `app/`: install with the next payload)
 
