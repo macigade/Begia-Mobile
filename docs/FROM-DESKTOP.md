@@ -20,6 +20,40 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-03 — a chart can be saved as a picture: "Save picture (PNG)" in the chart's menu (shared `js/170`, `js/055`, `js/220`, `js/241`)
+
+`chartPictureCanvas(u, meta)` (js/170) puts a band - title, what it is of and when, each signal's swatch, name and unit - over a chart's own canvas;
+Live's pane menu, a trial pane's menu and the Combined chart's menu offer it (a long press on a phone opens them). It saves through an `<a download>`
+click, as the Engineering toolbar's button did: NOT checked in the Android shell's WebView - if the shell does not take a download from a page,
+this item does nothing there (the toast says the picture could not be saved only when the canvas fails).
+
+## 2026-12-03 — a trial's charts write their own time axis; the pinned strip is gone while a trial is open (shared `js/170`, `js/180`, `js/220`, `js/240`: install with the next payload)
+
+The phone shows trials, so it gets this: each chart (Panes) and the Combined chart draws its time under its plot (`trialTimeAxis`, js/170),
+on its own x scale - on a phone ONE line (the seconds; the clock was never room there), ticks as the plot's width lets them. The pinned
+`#time-ruler` is hidden for a trial (`showRuler(false)`); Live and Analyse's Live view are as they were. A chart is made 46 px taller
+(`trialChartH`) for the axis. No route, no payload field.
+
+## 2026-12-04 — the page lets go of a chart that has left it (shared `ui/`: install with the next payload)
+
+Memory, not looks: every Panes -> Combined -> Panes trip in a trial (and Combined on the phone, which is the same code) left the
+Combined chart alive for the life of the page - its canvases, palette and the data joined for it - held by `scaledPanels` (js/100: the
+panels that follow the text size) and by the torn-down `analysis` object. Changed in the shared files:
+
+- js/100: `scaledPanels` entries carry their panel (`apply.panel`); `dropScaledPanels()` takes out those whose panel is off the page.
+- js/200 `makeResizable` calls it before it registers a scaled panel; js/210 `teardownCombined` calls it after the page is cleared
+  and sets `analysis.chartDiv` and `analysis.tableEl` to null (both are checked for null where they are read).
+- js/170 `clearCharts` empties `readRateEls` (js/180) - Live's header rates held the dead Live charts while a trial was open.
+- Nothing for the phone to do: no route, no payload, nothing on screen. `tools/page_memory_check.py` (a dev copy and Edge on a PC)
+  counts it; a phone WebView would show the same growth by what it keeps, now flat.
+
+## 2026-12-04 — Analyse opened while Live is held draws its window (shared `ui/`: install with the next payload; the phone shows Analyse)
+
+The owner's bug on a PC ("i have analyze open but it doesnt show anything"), the same on a phone: with Live held (the Live button off), a new
+Analyse chart had no x window - a new uPlot's x scale is empty, js/220 `updateAnalysis` only set one while Live followed - so it drew no curve
+and its Y axes ranged on single values. `updateAnalysis` now gives a chart of a following source that is held and has no window the last
+`analysisWin || windowSec` seconds up to the newest reading (`anNewest`). Nothing for the phone to do but install: no route, no payload.
+
 ## 2026-12-03 — combining axes in a trial: a signal's menu lists the axes to share with (shared `ui/`: install with the next payload; the phone gets it by a hold)
 
 The owner: "allow me to combine axes in trials". Dragging an axis onto another already worked on a PC (the join kept with the trial in
@@ -30,6 +64,23 @@ The owner: "allow me to combine axes in trials". Dragging an axis onto another a
   shared one. js/240 calls it in place of `anAxisMenuItems`; Analyse's chart menu is unchanged. A digital signal and a string have none.
 - js/070 `AXIS_GROUP_WORDS.same` / `.dragHint`; js/170 `axisNamePlugin` draws a row `{hint: true}` as a line of words, js/220 adds it under an
   axis's names - only where an axis can be dragged and a mouse can drag it (`(pointer: fine)`), so a phone never shows the hint.
+
+## 2026-12-03 — a signal's colour dot is its colour picker in a chart's readouts (shared `js/070`, `js/180`: nothing for the phone)
+
+`dotPicker(host, sig)` (js/070) puts an invisible colour input over a dot; the Engineering look's tree and Signal table use it and so does
+a chart's readout and Analyse's signal list (js/220 anSetColor) - on a desktop only (`data-device="desktop"`): a phone's or tablet's rows and readouts keep their own taps and 44 px
+targets (tools/phone_check.py found the picker's 16 px wide). Nothing the phone or tablet shows changes.
+
+## 2026-12-04 — a signal moved to another chart in a trial, for viewing (shared `ui/`: install with the next payload; the phone does it by a hold)
+
+The owner: "allow me to move signals between panes". What the shared files now do - nothing is written to the trial file, nothing on the server:
+
+- js/243 `trialMoveMenuItems(d, sig, every)`: any signal's menu in a trial (a hold, on the phone; every chip has one now - a digital signal, a string and
+  a parameter too) has Move to chart - a row of choices: the other charts by title (cut at 18 characters), New chart (named Chart N) - and, once
+  something is moved, Charts as recorded. A mouse can also drag a signal's name onto another chart (`trialMoveWirePane`; a finger has the menu).
+- The moves are kept with the trial in this browser: `localStorage` `trial_moves:<file>` = `{moves: {signal id: chart key}, news: {"n:<N>": title}}`,
+  next to `trial_axes:<file>`, `trial_order:<file>`. They are applied in js/240 `trialChartGroups(d, today, recorded)` - the one place the charts are
+  read from - so the hover box, Combined's groups (js/220 palTrialGroups), the AI's scope and its report, and the compare trial follow.
 - Nothing for the phone to do but install: no route, no payload.
 
 ## 2026-12-03 — a trial's pane header: the signals as chips on one line, "+N" for the rest, the figures on a tap (shared `ui/`: install with the next payload; the phone and the tablet show it)
@@ -49,6 +100,9 @@ signals as chips (a swatch and the name), and what the phone and the tablet do w
   pane's header was 724 px tall on the A17 until `tools/phone_check.py` was taught to look - states `trial-many`, `trial-many-list`, kind
   `header`). Measured on the A17's size (384 x 832) at 115% and 200% text and on the tablet's 800 x 1280: every header 48-100 px (phone),
   50-96 px (tablet), the lists inside the screen.
+- The "+N" list is placed inside the window (js/243 `openTrialHeadList`: under its button, over it when there is more room there, else as tall as
+  the room and scrolling): at 200% text on the A17 an 18-signal list ran off the bottom of the screen - found once `tools/phone_check.py`
+  waited for a trial's opening before it clicked "+N" (below).
 - A new bar button, Numbers (`#vb-numbers`, off at first, kept in `localStorage` `trial_numbers`): each pane's min, max and average as a
   table under its header, for all panes; a pane of hundreds of signals scrolls its table (11.5 em), it does not push the chart away.
 - Nothing for the phone to do but install: no route, no payload (a trial's chip has no `.stats` element any more - its figures are the tip's).
@@ -81,6 +135,7 @@ The owner's bug report 5 (S23): "I found Belgia on physical adapter address but 
 - The HTTPS certificate follows the PC's addresses: when one appears after start the leaf is reissued from the SAME CA and
   loaded into the running server within ~10 s (app/net/certfollow.py). The CA never changes - a phone that trusts it needs
   nothing new; a phone that checks the host name against the leaf will accept the new address once it is named.
+
 ## 2026-12-03 — the charts box says what the centre shows; a chart alone or held open has no fold to click (shared `ui/`: install with the next payload)
 
 The owner (Engineering look, 948): "the number of panes has to be consistent with number of panes seen. selected axes dont
@@ -116,6 +171,7 @@ with a 262 s trial in both desktop looks; the viewer's files are the phone's too
   with `marks` (a mark added to a trial that had none is drawn).
 - Nothing for the phone to do: no route, no payload. The same fix would be needed in a page of its own that draws trial
   charts by other code.
+
 ## 2026-12-02 — the Ctrl+Shift box lists what its chart draws (shared `ui/`: install with the next payload)
 
 The owner: "the ctrl+shift window showing all signals should only show the ones that are selected for the
@@ -1355,6 +1411,7 @@ select/deselect axes". Shared code, so the phone's charts get it:
   still holds.
 
 ---
+
 ## 2026-11-11 — the I/O check and I/O project, the engine review (shared `app/` and `ui/`; install with the next payload)
 
 - `/api/ioproject/share` is three steps now (hello, swap, give, each with a
