@@ -20,6 +20,19 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-05 — the I/O check goes by the first PLC alone when another is joined beside it (shared `ui/js/287-iocheck-tree.js`, `ui/js/288-iocheck-inputs.js`, `app/routes/iocheck.py`: install with the next payload)
+
+Nothing to do but install the payload: with one PLC nothing changes on screen, and no frame changes. With a PLC joined beside the first (only the join route does that so far,
+nothing on the phone) the Inputs tab's two browsers read the FIRST link's own state - the `status.links` entry with `primary: true` - instead of `status.state`, which is the
+worst of every link on air (`ioiFirstLinkState(status)` in js/287; a server that sends no `links` has the one state), and the I/O check's search limit over S7 is planned from the
+first link's signals alone, no longer counting the keys that start `@<id>:`. A page of your own that asks "is the PLC connected?" for a tree or a picker should ask the same way.
+
+## 2026-12-05 — the S7 poll reaches 10 ms: a finer Windows timer, several sessions, a request of 64 items (`app/drivers/s7plus/`, `app/wintimer.py`, `app/config.py`, `app/state.py`: PC side only)
+
+The owner's target (10 ms now, 1 ms later, about 300 signals; `tools/acq_bench.py`, docs/ACQUISITION-RATES.md). Nothing for the phone to do: the S7 driver, the timer call (Windows only; off Windows `app/wintimer.py` does
+nothing) and the sessions run on the PC. What the phone can see: two new keys in the configuration payload, `s7_sessions` on the app (default 2) and on each saved connection (`0` = the app's), which an older page ignores;
+`State._s7_sessions` and the new driver arguments are internal. A signal key without the `@` prefix now skips the pattern in `app/signalkey.py` (same answers, `tests/vectors/signalkey.json` unchanged).
+
 ## 2026-12-05 — the Signals table's views come back as they were left (shared `ui/js/120-sigtable.js`, `ui/js/130-tree.js`, `ui/js/105-engineering.js`: install with the next payload)
 
 The owner's bug, build 1067 ("when i switch between group/chart/list i lose the group view"): after a trip to another view and back to One list the folders were gone, a flat list of
