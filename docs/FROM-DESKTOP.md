@@ -20,6 +20,12 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-05 — the chart's right-click / long-press menu has "Its axes list…" (shared `ui/js/055-ctxmenu.js`: install with the next payload)
+
+W7 of the owner's later list: a standing way back to a chart's axes list. `paneMenu` (js/055: a chart's right-click or long-press menu, a chart header's) gets an item "Its axes list…" -
+`openChartAxes(paneNo)` (js/180: List chosen first where another way is, the list opened) - after the Y axes items and before "Axes shown…", for a chart that draws numbers. Nothing else
+changes; the item is in the long-press menu of a phone's chart as well.
+
 ## 2026-12-05 — the Line choice has a fourth state, "Each signal's own", and overrides each signal's own Between samples (shared `ui/`: `js/070`, `js/100`, `js/110`, `index.html`: install with the next payload)
 
 The owner's later list (W3). `drawMode` (js/100, kept as `draw_mode`) is `"own"` (new, the start state), `"linear"`, `"stepped"` or `"smooth"`; Options' `#draw-sel`
@@ -89,6 +95,16 @@ The owner: "i need folders inside folders". The classic look's Live list - the p
 - Loading a signal set saved before folders (`POST /api/signalsets/load`, no `folders` in it): with folders in the project the tree keeps the charts' order - the set's
   own `order` is not applied, and the answer's `note` says "the charts keep the order of the project's folders" when the set says its axes; with none, the tree is
   rebuilt from the set's order. Every page then gets a `chart_tree` frame `{ chart_tree, panes }` after the `panes` frame.
+
+## 2026-12-05 — a scrolled column or list keeps its place when it is drawn again (shared `ui/`: install with the next payload; the phone's columns are the same code)
+
+js/010 has `scrollMark(root)` (where `root` and the places in it that are scrolled stand, found again by id or by tag and first class), `scrollBack(root,
+marks)` (puts them back at once and as the page settles - the next frame, the drawing's own timers, a tenth of a second on - with the browser's scroll
+anchoring off meanwhile and a place the user moves left alone) and `scrollKept(root, draw)`. Used by js/180 `buildCharts` (Live's column; not under the
+Engineering look's slots), js/240 `buildTrialCharts` (the same trial drawn again; `chartsEl._drawn` says what the column holds, js/170 `clearCharts`
+empties it), js/220 `buildAnalysisChart` and js/210 `showReviewSub("combined")` (Analyse's and Combined's view, drawn whole), the axes list
+(`renderAxesList`) and a trial's marks and calculated signals windows. A phone or a tablet keeps its Live column and its palettes where they were when
+a chart is joined, folded or redrawn. Nothing for the phone to do but install: no route, no payload. tools/scroll_check.py (in the suite) is the check.
 
 ## 2026-12-04 — signal sets and trial files carry the charts' folders (`app/`: install with the next payload)
 
