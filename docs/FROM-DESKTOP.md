@@ -20,6 +20,30 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-05 — a following chart is drawn when it has moved a pixel, with its data, from the pixels of its plot (shared `ui/js/190-scrub.js`: install with the next payload)
+
+Nothing to do but install the payload. `smoothTick` set every following chart's window on each animation frame (60 a second) and `redraw` drew again for each data frame; a trace is drawn on whole pixels, so the window is set (`smoothSet`) when it
+has moved a device pixel - 25 times a second for a minute over 1,500 pixels, 2 to 3 for ten minutes - and a data frame sets it with its data (one draw). The traces are thinned to the plot's pixels (`plotCols`), not the chart's whole width. On a phone,
+where the plot is narrow and the CPU slow, that is the larger saving; the picture is the same.
+
+## 2026-12-05 — a status frame rebuilds the sidebar's signal list only when the link's state or its missing signals changed (shared `ui/js/030-status.js`, `ui/js/010-core.js`: install with the next payload)
+
+Nothing to do but install the payload; no frame changes. `setStatus` built the signal list on every status frame - the server sends one for each hundred blocks of a PLC index, for a rate, a subscription - and the phone's page paid
+for each (97 ms with 245 signals on a laptop; more on a phone). The list is built again when `status.state` or `status.missing` changed (`statusListKey`); the readings are painted on their own. A page of your own that builds
+rows from a status frame should do the same.
+
+## 2026-12-05 — the page keeps every sample only of the signals something draws or works from (shared `ui/js/010-core.js`, `ui/js/020-api.js`, `ui/js/180-panes.js`: install with the next payload)
+
+Nothing to do but install the payload; no frame, endpoint or key changes. The page's sample store (`store`, node id -> `{t, v}`) kept every sample of every signal, up to 250,000 each; on the phone that is
+the page's memory (the A17 and the tablet are tighter than a laptop). A signal in no chart (`pane === NO_CHART`) keeps one sample a second and its newest now (`appendThin`); a chart's signals, Analyse's on live
+data, a calculated signal's inputs and a parameter's keep every sample (`storeKeeps`, `storeFullIds`). A page of your own that reads `store` for a signal in no chart gets a sample a second, and its newest last.
+
+## 2026-12-05 — the value tags on a chart's axes are said once a draw, not once for every scale (shared `ui/js/170-plugins.js`: install with the next payload)
+
+Nothing to do but install the payload. `axisTagPlugin` (the coloured last-value tag at each trace's axis) listened to uPlot's setScale and setData hooks, which uPlot fires once for each scale that moved - a chart
+of thirty traces, thirty scales - and wrote every tag's text, display and place each time, reading its size back in between (a layout for each tag). It listens to `draw` (once a draw) and `setCursor` (only when the pointer
+is on another sample) now, and writes only what changed; a page of your own that draws tags the same way should do likewise. On the phone's chart the tags look and stand as before.
+
 ## 2026-12-05 — the I/O check goes by the first PLC alone when another is joined beside it (shared `ui/js/287-iocheck-tree.js`, `ui/js/288-iocheck-inputs.js`, `app/routes/iocheck.py`: install with the next payload)
 
 Nothing to do but install the payload: with one PLC nothing changes on screen, and no frame changes. With a PLC joined beside the first (only the join route does that so far,
