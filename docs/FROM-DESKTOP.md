@@ -20,6 +20,25 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-05 — the Signals table's views come back as they were left (shared `ui/js/120-sigtable.js`, `ui/js/130-tree.js`, `ui/js/105-engineering.js`: install with the next payload)
+
+The owner's bug, build 1067 ("when i switch between group/chart/list i lose the group view"): after a trip to another view and back to One list the folders were gone, a flat list of
+numbered rows. The Engineering bar's One list called `sigGrouped(false)` (the folders off, `sig_grouped` in localStorage) every time it was pressed; no view touches the folders now -
+only `sigGrouped`, from More > Folders in One list. The three views have ONE setter, `sigViewSet("chart" | "list" | "tree")` in js/120 (`sigByChart(on)` and the page's own
+`#sig-view .sview` buttons call it, `sigViewNow()` says which is in force), which also keeps the table's scroll per view while it is away (`sigViewScroll`, this page's memory,
+not stored) and puts it back on return. The keys are as they were (`sig_by_chart`, `sig_tree`). Nothing for the phone to do but install the payload; a browser that pressed the old
+button keeps `sig_grouped` = "0": More > Folders in One list > On, once.
+
+## 2026-12-05 — groundwork for several PLCs at once: a key can name its PLC, the frames gain keys, nothing changes on screen (shared `app/signalkey.py`, `app/links.py`, `app/state.py`, `app/clock.py`, `ui/js/016-sigkey.js`: install with the next payload)
+
+Nothing to do but install the payload: BEGIA still reads one PLC at a time and no screen changes (docs/MULTI-PLC-DESIGN.md; the owner said go on its steps 0 to 5). What the
+phone's page and its own copy of the app can now meet, all additive: the `status` frame has `links` (an entry for each link on air - one while the first is the only one; its
+other keys are the first link's, as before, `state` the worst of the links); the `connections` frame's rows have `id` (made once for every saved connection) and `on_air`;
+a signal's key may start `@<id>:` (only when a PLC is joined beside the first - nothing on the phone does that yet - and then every key the page keeps, `series`, `backfill`,
+`missing`, `unsubscribed`, is that key); a new script `js/016-sigkey.js` (`sigKeySplit`, `sigKeyConn`, `sigKeyNative`, `sigKeyJoin`; no page calls them yet). The payload gains
+two modules, `app/signalkey.py` and `app/links.py` - the builder walks `app/`, nothing to list. A trial start and the trigger's Arm answer 409 with "recording and triggering from
+more than one PLC at once is not built yet - disconnect the extra PLC first" while two PLCs are joined, which only the join route can do.
+
 ## 2026-12-05 — the start and the stop conditions are rows, an AND or OR on every row (shared `ui/js/060-setup.js`, `ui/index.html`, `ui/css/040`, `ui/js/070`; `app/config.py`, `app/recording/trigger.py`, `app/state.py`: install with the next payload)
 
 The owner's later list (L7). `PUT /api/trigger` and the trigger frame carry new keys; everything an older page sends still works. Start: `group` (the first condition's, beside
