@@ -20,6 +20,33 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-05 — the Live list's drawer holds its shape on a phone and a tablet (shared `ui/`: install with the next payload)
+
+tools/phone_check.py opens the drawer now (state "drawer"). Fixed in css/130-tablet.css: a tablet's tile header has the phone's shape (`.pt-head
+.pt-shade` and `.pt-head .pt-count-w` hidden on `data-device="tablet"`: the fill switch is in the tile's menu, the count the number alone); under a
+finger the header has no right padding (the ✕ ends at the tile's edge) and its buttons and name field are one height (`align-self: stretch`); a tablet's
+card heading wraps (`.card h2`), and a string reading's minimum width is capped at its row (`min(var(--wide), 100%)`). ui/index.html: the Live list's
+Tree and menu buttons are inside one `<span class="h2-tools">` (their ids are the same; `display: contents` on a desktop, a pair at the right under a
+finger). Nothing for the phone to do but install: no route, no payload.
+
+## 2026-12-05 — a Combined chart made again keeps its joined axes (shared `ui/`: install with the next payload; the phone's Combined is the same code)
+
+js/210 `anStash()` kept a Combined chart's keys, hidden, markers, side and yZoom - not `link`, the map of who shares whose axis - and `openCombined()`
+read `prev.link` all the same: `undefined`. So every time Analyse's chart or a trial's Combined chart was made again - a calculated signal added,
+changed or removed (js/242 `trialCalcRedraw`), Panes and back, Analyse left and entered, the next trial - it came up with no map: every join
+gone, and a join made afterwards threw (`analysis.link.set`) or did nothing (`anRegroupJoin`: no map). `anStash` holds `link` now, and
+`openCombined` gives the new chart `anLinkKept(prev.link, the keys on it)` (js/220): the joins between the signals that are on it, a chain followed
+to its end, a group whose lead was taken out kept together under the first of its members, never `undefined`. Live's charts (`monLink`, the
+project's) and a trial's Panes (`trial_axes:<file>`) keep their joins elsewhere and were not affected. Nothing for the phone to do but install: no
+route, no payload.
+
+## 2026-12-05 — a flat signal is centred on its axis (shared `ui/`: install with the next payload; the phone draws it the same)
+
+js/170 `easedRange(key, lo, hi)`, the one place Live's panes (js/180 rangeFor), Analyse's chart and a trial's charts (js/220 anChartBuild) take their
+automatic Y range from: a zero range (every value equal, or one reading in view) was made `[v, v + 1]` - the line on the bottom of its axis - and is
+`[v - 0.5, v + 0.5]` now (then the 0.4%-of-size floor widens it, still centred). A typed or zoomed range is returned before it is asked. Nothing for
+the phone to do but install: no route, no payload.
+
 ## 2026-12-04 — the Live list draws the charts' folders as headings; ordering the charts goes through the tree (shared `ui/` and `app/`: install with the next payload)
 
 The owner: "i need folders inside folders". The classic look's Live list - the phone's and the tablet's too, they share it - shows them now:
