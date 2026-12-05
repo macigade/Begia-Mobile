@@ -20,6 +20,18 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-05 — the start and the stop conditions are rows, an AND or OR on every row (shared `ui/js/060-setup.js`, `ui/index.html`, `ui/css/040`, `ui/js/070`; `app/config.py`, `app/recording/trigger.py`, `app/state.py`: install with the next payload)
+
+The owner's later list (L7). `PUT /api/trigger` and the trigger frame carry new keys; everything an older page sends still works. Start: `group` (the first condition's, beside
+`signal` / `op` / `value`) and `group` on each of `more` - 0 for a rule `join` can say (all AND: `join: "all"`, all OR: `join: "any"`, as always), 1, 2, ... on EVERY row for AND and OR
+mixed (the rule is any of the groups, each all of its own; an older build reserved the key and refuses to arm it). Stop: `stop_text`, `stop_part`, `stop_group`, `stop_join`
+(`all` / `any`) and `stop_more` [{signal, op, value, text, part, group}] beside `stop_signal` / `stop_op` / `stop_value`; the stop of "when" is stored `stop_mode: "rule"` once it
+has several rows or groups (the server writes it: send "signal"; an older build refuses the unknown word), up to 8 rows, strings allowed. The trigger frame has `groups`
+(places in `now`), `stop_join`, `stop_conditions`, `stop_now`, `stop_now_of`. In the page: the rows of `#trig-conds` and `#trig-stopconds` are the same markup (`.trig-cond`, its
+joiner `.trig-cond-join`), `#trig-join` and its words are gone, the comparison's list shows signs for a number or a BOOL and words for a string (the values sent are the six ops and
+"contains" as `==` with `part`, as before). Nothing else for the phone to do but install the payload: the Setup card is the same markup and takes the same classes. The
+Engineering look's rules for the rows are in `css/140-late.css` (the grid's own, css/115, still has the "and" / "or" it drew between rows: BEGIA-Windows to move them).
+
 ## 2026-12-05 — the chart's right-click / long-press menu has "Its axes list…" (shared `ui/js/055-ctxmenu.js`: install with the next payload)
 
 W7 of the owner's later list: a standing way back to a chart's axes list. `paneMenu` (js/055: a chart's right-click or long-press menu, a chart header's) gets an item "Its axes list…" -
