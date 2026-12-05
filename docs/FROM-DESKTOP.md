@@ -20,6 +20,14 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-05 — a new trial's samples are in `blocks`, one module reads them, the RAM rings are typed arrays (shared `app/hub.py`, `app/recording/samples.py`, `app/recording/blocks.py`, `app/recording/store.py`, `app/recording/opened.py`, the readers in `app/recording/`: install with the next payload)
+
+Nothing changes on screen. What the phone has to know: (1) a trial recorded by this build has a `blocks` table (a row per signal per flush: stamps as steps, deflated; values float32 when exact; flags only where bad; a header of
+figures) instead of `samples`; a trial recorded before keeps its `samples` table and is read as it was; **a build before this cannot open a trial this one recorded**, so the phone and the PC must carry the same payload. Whatever
+reads a trial's samples - the viewer, the exports, the AI's range, the calculated signals worked out over a trial, the rate measured at the stop - asks `app/recording/samples.py` (create, insert, stamps, readings, range_rows,
+totals, range_stats, bounds, ...), never the table; `store.SCHEMA` is unchanged text (the rows layout), `samples.schema()` swaps in the blocks for a new trial, `opened.check` accepts either. `BEGIA_TRIAL_LAYOUT=rows` makes new
+trials the old way. (2) `SignalBuffer` (`app/hub.py`) keeps its window in typed arrays (18 bytes a sample against ~136): `since`, `history`, `last`, `maxlen`, `.samples` (a read-only deque-like view) answer as before, a
+buffer has no `len()` (use `.count`) so an empty one stays true. (3) Tests that read a recorded trial by SQL read it through `samples.count / rows / clear`.
 ## 2026-12-05 — a following chart is drawn when it has moved a pixel, with its data, from the pixels of its plot (shared `ui/js/190-scrub.js`: install with the next payload)
 
 Nothing to do but install the payload. `smoothTick` set every following chart's window on each animation frame (60 a second) and `redraw` drew again for each data frame; a trace is drawn on whole pixels, so the window is set (`smoothSet`) when it
@@ -56,6 +64,25 @@ first link's signals alone, no longer counting the keys that start `@<id>:`. A p
 The owner's target (10 ms now, 1 ms later, about 300 signals; `tools/acq_bench.py`, docs/ACQUISITION-RATES.md). Nothing for the phone to do: the S7 driver, the timer call (Windows only; off Windows `app/wintimer.py` does
 nothing) and the sessions run on the PC. What the phone can see: two new keys in the configuration payload, `s7_sessions` on the app (default 2) and on each saved connection (`0` = the app's), which an older page ignores;
 `State._s7_sessions` and the new driver arguments are internal. A signal key without the `@` prefix now skips the pattern in `app/signalkey.py` (same answers, `tests/vectors/signalkey.json` unchanged).
+
+## 2026-12-05 — folders for a chart's signals; the Live list draws them (shared `ui/` and `app/`: install with the next payload)
+
+The owner: "allow lower down the hierarchy for example within charts or axess" - folders for the SIGNALS of a chart, and of one shared Y axis of it, in the Engineering
+look's Project tree. The classic look's Live list - the phone's and the tablet's too, they share it - draws them:
+
+- Kept with the chart: `panes[n].sig_tree` = `{ v: 1, folders: [{ id, name, open, parent, axis }], of: { <node id>: <folder id> } }`, written by `PUT /api/pane` (the body has a
+  new field `sig_tree`; `savePane` sends it with every write - a client that writes `/api/pane` on its own must send it back, the route keeps only what it is sent) and read
+  from `panes` (the `init` frame and the `panes` frames). `app/sig_tree.py` checks it: short ids, one-line names, 500 folders and 20000 signals at most, a signal that is not
+  in the chart is left out. It only groups and folds: the order of the chart's signals and the Y axis of each are not changed by a folder (a folder under the chart - `axis`
+  null - holds signals alone on their axes, one under a shared axis - `axis` that axis's id, `axisGroupsOf` - the signals on it; the page decides where a folder stands: where
+  its first signal stands).
+- A signal set carries it: a chart in `charts` may have `sig_tree`, and the file has `"sig_folders": true` (format version stays 1). A build before drops both; a set from before
+  says nothing and its load leaves the project's folders (those of the signals still in the chart). The answer to loading says "its signals in their folders".
+- In a chart's tile of the Live list a heading button before a folder's first signal: its name, how many signals, a caret - a tap folds it, the project's fold (`open`), so on
+  every device; a folded folder's signals have no rows. The signals are a step in for each folder (10 px on the desktop, `--ph-3` on a phone and a tablet), one more under a
+  shared axis's row; a heading is a finger high on touch (`--ph-tap`) and ends at the tile's edge (`tools/phone_check.py`, state `list-sigfolders`). `js/070`
+  `listSigFolderHead` and `renderSignalList` (`sfListPlan`), `js/106-sig-folders.js` (new, pure), `css/040`, `css/130`. With no folder in a chart nothing changes. The folders are
+  made, moved and deleted in the Engineering tree only: the phone shows and folds them.
 
 ## 2026-12-05 — the Signals table's views come back as they were left (shared `ui/js/120-sigtable.js`, `ui/js/130-tree.js`, `ui/js/105-engineering.js`: install with the next payload)
 
