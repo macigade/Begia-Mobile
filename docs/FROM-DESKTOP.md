@@ -30,7 +30,19 @@ has several rows or groups (the server writes it: send "signal"; an older build 
 (places in `now`), `stop_join`, `stop_conditions`, `stop_now`, `stop_now_of`. In the page: the rows of `#trig-conds` and `#trig-stopconds` are the same markup (`.trig-cond`, its
 joiner `.trig-cond-join`), `#trig-join` and its words are gone, the comparison's list shows signs for a number or a BOOL and words for a string (the values sent are the six ops and
 "contains" as `==` with `part`, as before). Nothing else for the phone to do but install the payload: the Setup card is the same markup and takes the same classes. The
-Engineering look's rules for the rows are in `css/140-late.css` (the grid's own, css/115, still has the "and" / "or" it drew between rows: BEGIA-Windows to move them).
+Engineering look's rules for the rows are in the grid's own, `css/115` (each row has its own AND / OR select there; the "and" / "or" the grid drew between rows is gone).
+
+## 2026-12-05 — an array's elements stand under one parent in the Signals table and the Analysis palette (shared `ui/js/120-sigtable.js`, `ui/js/130-tree.js`, `ui/js/220-analysis-chart.js`, `ui/js/210-analysis.js`, `ui/js/105-engineering.js`, `ui/css/100-ui-pass.css`, `ui/css/080-modules.css`: install with the next payload)
+
+The owner's later list (L8, "group arrays": one parent per array). The folders an add of a whole array makes (`Valves[1]` ... `Valves[50]`, the server's `element_folder`) are drawn under ONE
+header row, `Valves`, shut until opened: a `tr.sig-group.sig-arr` with a fold, one tick (every signal of its elements, one `PATCH /api/signals/bulk`) and a count, with no `data-group`, and
+`sigTableGrip` leaves `.sig-arr` out of its drop targets (a drop on a `sig-group` is where a signal goes). Two or more elements of an array gather (`sigArrayPlan`, `sigRunArrays`; a folder of the
+array's own name, a single element and every other folder keep the old flat look); each element stays a folder - its name, fold and signals - as a `tr.sig-group.in-array` labelled with its index
+(`[3]`; the whole name in its tooltip; typed over with another index it stays in the array, with anything else it is a folder of that name). Nothing is stored or sent: a signal's `group` is still
+`Valves[3]`, the parent's fold is the page's own (`sig_arrays_opened`, localStorage). The Analysis / Review palette draws the same plan over its folder headings (js/220 `buildPalette`: `.an-pal-arr`, and
+`.an-pal-elem` for an element, whose fold is the folder's own `sigGroupFolded`; the parent's tick asks first past a hundred, `palSetBranch`); a trial's `groupsOf()` carries `folders: true` for it. The
+Engineering look's Project tree (js/105 `engTreeArrays`, the model only) gathers a block's signals by the array in their names - the phone has no such tree. Nothing else for the phone to do but install
+the payload: its Signals page and its Analyse list are the same table and palette, and css/120's and css/130's `:has(input[type="checkbox"])` touch rows hold for the new headings.
 
 ## 2026-12-05 — the chart's right-click / long-press menu has "Its axes list…" (shared `ui/js/055-ctxmenu.js`: install with the next payload)
 
