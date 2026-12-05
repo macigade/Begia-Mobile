@@ -26,6 +26,17 @@ W7 of the owner's later list: a standing way back to a chart's axes list. `paneM
 `openChartAxes(paneNo)` (js/180: List chosen first where another way is, the list opened) - after the Y axes items and before "Axes shown…", for a chart that draws numbers. Nothing else
 changes; the item is in the long-press menu of a phone's chart as well.
 
+## 2026-12-05 — AI conversations archived with a trial, and the AI's comments in the Ctrl+Shift box (shared `ui/` and `app/`: new `js/118-aiarchive.js`, `js/114`, `js/170`, `js/220`, `js/240`, `css/140-late.css`, `index.html`; four new routes: install with the next payload)
+
+The owner's later list (L6). New on the server: `app/recording/ai_archive.py` keeps `<trials>\ai\<sha256>.json` beside a trial (a layer by the hash of the trial
+file, like marks and calculated signals: never in the trial, a delete takes it, a backup carries it as `<name>.db.ai.json`) and `POST /api/assistant/archive`
+{id, file} (the only thing that keeps anything: the Archive button), `GET /api/assistant/archive?file=&whole=0|1`, `GET /api/assistant/archive/{id}?file=` and
+`DELETE /api/assistant/archive/{id}?file=`. All four are behind the assistant beta's gate: the beta open, on this PC (loopback, Windows) - a phone gets the
+gate's refusal, and the page shows nothing of it. `js/118` is the AI panel's bar (Archive, Archived (n), the list and a conversation read over the live one) and
+the "The AI, about here" part of the Ctrl+Shift box (js/170 `outsideTooltipPlugin` gained the option `extra(u, idx)`, used only by js/220 `anChartBuild`, drawn only
+with Ctrl+Shift held; a click on one of its comments goes through `aiAboutClick`). Nothing in a phone's flows changes. If the phone ever gets the AI panel: the box's
+part reads stored text only and must never ask for an answer to be drawn.
+
 ## 2026-12-05 — the Line choice has a fourth state, "Each signal's own", and overrides each signal's own Between samples (shared `ui/`: `js/070`, `js/100`, `js/110`, `index.html`: install with the next payload)
 
 The owner's later list (W3). `drawMode` (js/100, kept as `draw_mode`) is `"own"` (new, the start state), `"linear"`, `"stepped"` or `"smooth"`; Options' `#draw-sel`
@@ -35,6 +46,16 @@ the signal, as before. `pathOf` and `drawnAsLine` go through it; `pathFor` (js/1
 read the global through `pathFor(false)` must ask `drawHowOf` instead. A `draw_mode` of `"linear"` kept on a device before this build, with no `draw_mode_v2` flag, reads as
 `"own"` once (Linear was the start state before; it did not override). The phone's Options carries the same row; nothing else to do on the phone's side.
 
+## 2026-12-05 — derivative(x) is the slope between x's last two changes (shared `app/calc.py`, `ui/js/075-calc.js`, `ui/js/076-calc-ui.js`, `tests/vectors/calc.json`: install with the next payload)
+
+The owner's later list (L5): a stepped base gave a one-step spike at each change and 0 between. `derivative(x)` = the slope between the last two CHANGES of x (a
+step where x differs from the step before; the first step of a run of good steps is the first of them), held until the next change, 0 while nothing has changed
+and once x has held longer than 3 x the interval between its last two changes; a gap gives itself, the step after it the gap before it, and the next step starts
+the base again; a base that changes at every step gives (x[i] - x[i-1]) / dt as before. `calcHistoryMs` (js/075) and `history_ms` (app/calc.py) now say "from the start
+of the data" for a derivative as for an integral (the offset of a step is gone), and Live's tail carries its two changes on as it carries an integral's total
+(`carry.at`, js/075). `tests/vectors/calc.json` has five new cases: if the phone ever has an evaluator of its own, it must run them. Nothing else for the phone to do
+but install the payload.
+
 ## 2026-12-05 — the Trial name box has BEGIA's own list of earlier names, and the browser's is off (shared `ui/`: `index.html`, new `js/231-name-suggest.js`, `css/140-late.css`: install with the next payload)
 
 The owner: the list under the trial name "does not fit the theme" - it was the browser's own autofill list. `#trial-name` has `autocomplete="off"` now and the
@@ -42,6 +63,15 @@ page draws a list of its own as its menus are drawn (`.ctx-menu`): the names the
 what is typed), under the box - or above it where there is more room above, which a phone's trial bar at the foot of the screen will use. Down/Up/Enter/Esc
 and a tap work; a name taken fires an `input` event on the box as typed text would, so the next trial's file name (js/230) follows. Nothing to do on the
 phone's side; the box and its list are the page's.
+
+## 2026-12-05 — a click on an axis or a chart's header greys out the other signals in a trial's Panes and in Combined (shared `ui/`: new `js/246-axis-focus.js`, `js/170`, `js/220`, `js/240`, `index.html`: install with the next payload; a mouse or a pen only)
+
+The owner's later list (L9). `axisPickPlugin` (js/170) takes a plain left click on a Y axis's column of a chart that asks for it (`opts.axisFocus` of `anChartBuild`:
+a trial's Panes charts and Combined/Analyse) and calls `axisFocusPick(u, key)` (js/246); a click on a Panes chart's header (its `.ph-chart` title or the empty line)
+calls `axisFocusChart(id)`. The look is the series' `alpha`/`width` - `holdTraces` for the picked axis's chart (as Live's picked signals), the new `dimTraces(u, true)` for the other
+charts - repainted by `axisFocusPaint()` after any chart of the view is built again; Esc, the same click again, another trial or the viewer closing let go. A finger on an
+axis keeps panning and zooming it (no click is made of a touch there): nothing for the phone to do but install; if it wants the same on touch, `axisFocusPick` is the one
+call. `axisNamePlugin(namesOf, focus)` takes the click's hint (a mouse only: `(pointer: fine)`).
 
 ## 2026-12-05 — a chart header's readouts are fitted without taking the "+N" out and making it again (shared `ui/js/180-panes.js`: install with the next payload)
 
