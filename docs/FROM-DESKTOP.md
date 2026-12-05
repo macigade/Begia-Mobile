@@ -20,6 +20,30 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-05 — the Line choice has a fourth state, "Each signal's own", and overrides each signal's own Between samples (shared `ui/`: `js/070`, `js/100`, `js/110`, `index.html`: install with the next payload)
+
+The owner's later list (W3). `drawMode` (js/100, kept as `draw_mode`) is `"own"` (new, the start state), `"linear"`, `"stepped"` or `"smooth"`; Options' `#draw-sel`
+has the new first option, "Each signal's own", and its words (`OPT_LINE_WORDS`). New `drawHowOf(sig)` (js/070) says how a trace is drawn - `"steps"`, `"line"` or
+`"smooth"`: under Linear, Stepped and Smooth every number is drawn so whatever its own `between` says; a BOOL, a string and a parameter keep their own; `"own"` leaves it to
+the signal, as before. `pathOf` and `drawnAsLine` go through it; `pathFor` (js/100) is just the two shapes now (the choice between them moved out of it), so a caller that
+read the global through `pathFor(false)` must ask `drawHowOf` instead. A `draw_mode` of `"linear"` kept on a device before this build, with no `draw_mode_v2` flag, reads as
+`"own"` once (Linear was the start state before; it did not override). The phone's Options carries the same row; nothing else to do on the phone's side.
+
+## 2026-12-05 — the Trial name box has BEGIA's own list of earlier names, and the browser's is off (shared `ui/`: `index.html`, new `js/231-name-suggest.js`, `css/140-late.css`: install with the next payload)
+
+The owner: the list under the trial name "does not fit the theme" - it was the browser's own autofill list. `#trial-name` has `autocomplete="off"` now and the
+page draws a list of its own as its menus are drawn (`.ctx-menu`): the names the Trials list holds (`lastTrials`, newest first, each once, the ones that hold
+what is typed), under the box - or above it where there is more room above, which a phone's trial bar at the foot of the screen will use. Down/Up/Enter/Esc
+and a tap work; a name taken fires an `input` event on the box as typed text would, so the next trial's file name (js/230) follows. Nothing to do on the
+phone's side; the box and its list are the page's.
+
+## 2026-12-05 — a chart header's readouts are fitted without taking the "+N" out and making it again (shared `ui/js/180-panes.js`: install with the next payload)
+
+`engFitStrip` (the Engineering look's headers and the tablet's) measured the readouts with the "+N" button in the strip, so it took the old one out and made a
+new one at every fit - two changes of the page a fit, about three a second over a chart's readouts. It now measures the readouts first, makes a "+N" only
+when something is cut, keeps the one that is there across fits, and leaves a strip alone while it is not drawn (a ResizeObserver fits it when it is shown).
+What you see is the same; a phone's own header is not this function. Nothing to do on the phone's side.
+
 ## 2026-12-05 — the Live list's drawer holds its shape on a phone and a tablet (shared `ui/`: install with the next payload)
 
 tools/phone_check.py opens the drawer now (state "drawer"). Fixed in css/130-tablet.css: a tablet's tile header has the phone's shape (`.pt-head
