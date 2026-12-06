@@ -20,6 +20,11 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-06 — the trigger frame has `links_down` (shared `app/state.py` trigger_payload, `app/recording/trigger.py`, `ui/js/060-setup.js`: install with the next payload)
+
+Additive: the trigger frame (`type: "trigger"`) has `links_down` - the connection ids of the PLCs a condition reads that are down; `link_down` is unchanged (true when any is). Ignore it with one PLC. With several PLCs on air the trigger's marks in a trial
+say which PLC ("link lost, PLC B - ...") and `POST /api/trigger/arm` can answer 409 "PLC B is not connected - connect it or take its conditions out". `ui/js/060-setup.js`'s two cards say which PLC's link is down (`links_down` + `plcName` from `ui/js/017-plcs.js`).
+
 ## 2026-12-06 — every signal row says its PLC: `conn` and `plc` (shared `app/routes/common.py` `_signals_payload`, `app/routes/signals.py`, `ui/js/017-plcs.js`, `ui/js/040-picker.js`: install with the next payload)
 
 Additive: each row of the signal list (the init frame's `signals`, and wherever `_signals_payload` is sent) has `conn` - its connection's id, the first PLC's too - and `plc` - the connection's name; both `""` for the fast
