@@ -20,12 +20,6 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
-## 2026-12-06 — every signal row says its PLC: `conn` and `plc` (shared `app/routes/common.py` `_signals_payload`, `app/routes/signals.py`, `ui/js/017-plcs.js`, `ui/js/040-picker.js`: install with the next payload)
-
-Additive: each row of the signal list (the init frame's `signals`, and wherever `_signals_payload` is sent) has `conn` - its connection's id, the first PLC's too - and `plc` - the connection's name; both `""` for the fast
-channel's (`udp:`) and a calculated signal's (`calc:`). Ignore them with one PLC. `GET /api/browse`, `GET /api/search` and `POST /api/signals` take an optional `conn` (none = the first PLC); a new page script
-`ui/js/017-plcs.js` (loaded after `016-sigkey.js`) has `plcLinks/plcCount/plcSeveral/plcName/plcUp/signalLabel`. Nothing changes for one PLC.
-
 ## 2026-12-06 — a trial of several PLCs: `meta.plcs`, `link.conn`, events that name the PLC, a gap per PLC in the CSV (shared `app/recording/store.py`, `export_csv.py`, `export_dat.py`, `live_export.py`, `app/routes/recording.py`, `app/push.py`: install with the next payload)
 
 Nothing on screen yet, and the phone joins no second PLC: it only has to read what it is given. A trial recorded with several PLCs on air has `meta.plcs` (a JSON list: `key`, `id`, `name`, `endpoint`, `driver`, `state`, `time`,
@@ -33,6 +27,12 @@ Nothing on screen yet, and the phone joins no second PLC: it only has to read wh
 new last column `conn` (the PLC's key, `""` for the first): **read it by its column names** (`SELECT t_ms, up FROM link` still works), and `meta.link_record` is still `1`. A trial's events say which PLC when there are several
 ("link lost, PLC B (reason)", "link restored, PLC B"); with one PLC they are the words they always were - do not parse them, the link table is the record. `meta.time_base` may be `plc:<id>` (every row moved by that PLC's offset).
 A CSV has one `# gap:` line per outage and, for several PLCs, names the PLC; a cell is blank only inside its own PLC's outages. `PUT /api/trial/clock` takes `plc:<id>`. Nothing else changed for one PLC.
+
+## 2026-12-06 — the Engineering look with several PLCs (desktop only: `ui/js/105-engineering.js`, `ui/css/115-engineering.css`)
+
+Nothing for the phone or the tablet: this is the Engineering look's status bar, Project tree, Info card and Connection menu, which the phone does not wear. What it reads, so the phone's session can do the same: the status frame's `links`
+(`key`, `id`, `name`, `primary`, `protocol`, `state`, `error`, `endpoint`, `achieved_rate_ms`) for each PLC on air; a signal's PLC by its connection's id (`conn`, until the server says it by its key, js/016 - never by parsing a key); `POST
+/api/connections/join` and `/leave` with `{name}` for Connect and Disconnect of one PLC. The words for the phone's own chips and lamps are the same: "PLC B, reconnecting to OPC UA 10.0.0.2:4840", "5 PLCs connected, 1 reconnecting".
 
 ## 2026-12-05 — the stop's rate measurement is counted while recording (shared `app/recording/store.py`, `app/recording/samples.py`, `app/recording/blocks.py`: install with the next payload)
 
