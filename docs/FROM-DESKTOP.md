@@ -20,6 +20,11 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-06 — a trial of several PLCs: `# plc:` lines and `PLC name: name` labels in the CSV (shared `app/recording/export_csv.py`, `live_export.py`: install with the next payload)
+
+Only the CSV the desktop makes (a trial's, and Live's): a trial with `meta.plcs` has one `# plc: <name> | key= | endpoint= | driver= | time= | offset_ms= | pretrigger_actual_s=` line each in its preamble, and a signal whose name another
+signal of the file shares on another PLC is labelled `PLC B: name` in the header and the `# signal:` lines (`export_csv.signal_labels`, `plc_lines`). A trial of one PLC is unchanged.
+
 ## 2026-12-06 — the trigger frame has `links_down` (shared `app/state.py` trigger_payload, `app/recording/trigger.py`, `ui/js/060-setup.js`: install with the next payload)
 
 Additive: the trigger frame (`type: "trigger"`) has `links_down` - the connection ids of the PLCs a condition reads that are down; `link_down` is unchanged (true when any is). Ignore it with one PLC. With several PLCs on air the trigger's marks in a trial
