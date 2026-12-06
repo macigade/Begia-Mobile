@@ -20,6 +20,12 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-05 — the stop's rate measurement is counted while recording (shared `app/recording/store.py`, `app/recording/samples.py`, `app/recording/blocks.py`: install with the next payload)
+
+Nothing on screen. What the phone has to know: a trial's `signals.actual_rate_ms` is still the median of every gap between a signal's readings, written at the stop - but it is taken from a count of the gaps that the recorder
+keeps while it writes the rows (`store._GapCount`, `Recorder._rate_of`; counted once a flush has landed), so the stop of an hour's trial takes seconds, not four minutes. The figure is the same as reading every row of the
+file (`tests/py/test_stop_rate.py` holds it to that in both layouts); `store._median_gap(con, sid)` still does exactly that - it is the fallback for a signal the recorder could not count (a seed row put in late, more than 1024
+different gaps) and the reference. `samples.gap_counts(con, sid)` is the seam's new reader ({gap in ms: how many}; in blocks a count of the steps the blocks keep). Whatever records a trial through `Recorder` gets it.
 ## 2026-12-05 — a folder's and a chart's header in the Signals table select their signals, and are renamed by a second click or F2 (shared `ui/js/119-rename-click.js` new, `ui/js/120-sigtable.js`, `ui/js/130-tree.js`, `ui/js/260-trials.js`, `ui/css/118-signals.css`, `ui/index.html`: install with the next payload)
 
 Visible on the phone: a **tap** on a folder's or a chart's header in the Signals table now selects the signals in it (as a tap on a tree-mode block row did), and the header reads as selected; a tap on a folder's NAME still opens it for
