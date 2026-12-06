@@ -20,6 +20,20 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-06 — every signal row says its PLC: `conn` and `plc` (shared `app/routes/common.py` `_signals_payload`, `app/routes/signals.py`, `ui/js/017-plcs.js`, `ui/js/040-picker.js`: install with the next payload)
+
+Additive: each row of the signal list (the init frame's `signals`, and wherever `_signals_payload` is sent) has `conn` - its connection's id, the first PLC's too - and `plc` - the connection's name; both `""` for the fast
+channel's (`udp:`) and a calculated signal's (`calc:`). Ignore them with one PLC. `GET /api/browse`, `GET /api/search` and `POST /api/signals` take an optional `conn` (none = the first PLC); a new page script
+`ui/js/017-plcs.js` (loaded after `016-sigkey.js`) has `plcLinks/plcCount/plcSeveral/plcName/plcUp/signalLabel`. Nothing changes for one PLC.
+
+## 2026-12-06 — a trial of several PLCs: `meta.plcs`, `link.conn`, events that name the PLC, a gap per PLC in the CSV (shared `app/recording/store.py`, `export_csv.py`, `export_dat.py`, `live_export.py`, `app/routes/recording.py`, `app/push.py`: install with the next payload)
+
+Nothing on screen yet, and the phone joins no second PLC: it only has to read what it is given. A trial recorded with several PLCs on air has `meta.plcs` (a JSON list: `key`, `id`, `name`, `endpoint`, `driver`, `state`, `time`,
+`offset_ms`, `pretrigger_actual_s`) and `meta.plc_offsets`; a trial without them is one PLC, as every file before. Its signals' `node_id` carry `@<id>:` in front for every PLC but the first (`signalkey`). The `link` table has a
+new last column `conn` (the PLC's key, `""` for the first): **read it by its column names** (`SELECT t_ms, up FROM link` still works), and `meta.link_record` is still `1`. A trial's events say which PLC when there are several
+("link lost, PLC B (reason)", "link restored, PLC B"); with one PLC they are the words they always were - do not parse them, the link table is the record. `meta.time_base` may be `plc:<id>` (every row moved by that PLC's offset).
+A CSV has one `# gap:` line per outage and, for several PLCs, names the PLC; a cell is blank only inside its own PLC's outages. `PUT /api/trial/clock` takes `plc:<id>`. Nothing else changed for one PLC.
+
 ## 2026-12-05 — the stop's rate measurement is counted while recording (shared `app/recording/store.py`, `app/recording/samples.py`, `app/recording/blocks.py`: install with the next payload)
 
 Nothing on screen. What the phone has to know: a trial's `signals.actual_rate_ms` is still the median of every gap between a signal's readings, written at the stop - but it is taken from a count of the gaps that the recorder
