@@ -49,6 +49,11 @@ new last column `conn` (the PLC's key, `""` for the first): **read it by its col
 ("link lost, PLC B (reason)", "link restored, PLC B"); with one PLC they are the words they always were - do not parse them, the link table is the record. `meta.time_base` may be `plc:<id>` (every row moved by that PLC's offset).
 A CSV has one `# gap:` line per outage and, for several PLCs, names the PLC; a cell is blank only inside its own PLC's outages. `PUT /api/trial/clock` takes `plc:<id>`. Nothing else changed for one PLC.
 
+## 2026-12-06 — the Engineering look's signal table says which PLC each signal is from (desktop only: `ui/js/105-engineering.js`, `ui/css/115-engineering.css`)
+
+Nothing for the phone or the tablet. The rule it uses is the shared one (`ui/js/017-plcs.js` `signalLabel`: the name, or "PLC B: name" only where another signal of the list has the same name on another PLC); the Engineering look computes it once
+for the whole list (`engClashNames`, `engSigLabel`) and a test holds the two to each other - a phone list of many signals can do the same.
+
 ## 2026-12-06 — the Engineering look with several PLCs (desktop only: `ui/js/105-engineering.js`, `ui/css/115-engineering.css`)
 
 Nothing for the phone or the tablet: this is the Engineering look's status bar, Project tree, Info card and Connection menu, which the phone does not wear. What it reads, so the phone's session can do the same: the status frame's `links`
