@@ -20,6 +20,12 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-06 — every signal row says its PLC: `conn` and `plc` (shared `app/routes/common.py` `_signals_payload`, `app/routes/signals.py`, `ui/js/017-plcs.js`, `ui/js/040-picker.js`: install with the next payload)
+
+Additive: each row of the signal list (the init frame's `signals`, and wherever `_signals_payload` is sent) has `conn` - its connection's id, the first PLC's too - and `plc` - the connection's name; both `""` for the fast
+channel's (`udp:`) and a calculated signal's (`calc:`). Ignore them with one PLC. `GET /api/browse`, `GET /api/search` and `POST /api/signals` take an optional `conn` (none = the first PLC); a new page script
+`ui/js/017-plcs.js` (loaded after `016-sigkey.js`) has `plcLinks/plcCount/plcSeveral/plcName/plcUp/signalLabel`. Nothing changes for one PLC.
+
 ## 2026-12-06 — a trial of several PLCs: `meta.plcs`, `link.conn`, events that name the PLC, a gap per PLC in the CSV (shared `app/recording/store.py`, `export_csv.py`, `export_dat.py`, `live_export.py`, `app/routes/recording.py`, `app/push.py`: install with the next payload)
 
 Nothing on screen yet, and the phone joins no second PLC: it only has to read what it is given. A trial recorded with several PLCs on air has `meta.plcs` (a JSON list: `key`, `id`, `name`, `endpoint`, `driver`, `state`, `time`,
