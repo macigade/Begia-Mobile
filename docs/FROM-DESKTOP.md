@@ -20,6 +20,12 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-05 — a folder's and a chart's header in the Signals table select their signals, and are renamed by a second click or F2 (shared `ui/js/119-rename-click.js` new, `ui/js/120-sigtable.js`, `ui/js/130-tree.js`, `ui/js/260-trials.js`, `ui/css/118-signals.css`, `ui/index.html`: install with the next payload)
+
+Visible on the phone: a **tap** on a folder's or a chart's header in the Signals table now selects the signals in it (as a tap on a tree-mode block row did), and the header reads as selected; a tap on a folder's NAME still opens it for
+typing at once, as it did (a finger has no slow second click); a chart's name is renamed from its menu, as before - a double tap no longer does. The slow second click and F2 are the PC's. Nothing else on the phone changes. A new script,
+`js/119-rename-click.js` (its identifiers begin `rnc`), loads before `js/120`: the phone's payload must carry it, and the page's script list in `index.html` names it.
+
 ## 2026-12-05 — a new trial's samples are in `blocks`, one module reads them, the RAM rings are typed arrays (shared `app/hub.py`, `app/recording/samples.py`, `app/recording/blocks.py`, `app/recording/store.py`, `app/recording/opened.py`, the readers in `app/recording/`: install with the next payload)
 
 Nothing changes on screen. What the phone has to know: (1) a trial recorded by this build has a `blocks` table (a row per signal per flush: stamps as steps, deflated; values float32 when exact; flags only where bad; a header of
@@ -28,6 +34,13 @@ reads a trial's samples - the viewer, the exports, the AI's range, the calculate
 totals, range_stats, bounds, ...), never the table; `store.SCHEMA` is unchanged text (the rows layout), `samples.schema()` swaps in the blocks for a new trial, `opened.check` accepts either. `BEGIA_TRIAL_LAYOUT=rows` makes new
 trials the old way. (2) `SignalBuffer` (`app/hub.py`) keeps its window in typed arrays (18 bytes a sample against ~136): `since`, `history`, `last`, `maxlen`, `.samples` (a read-only deque-like view) answer as before, a
 buffer has no `len()` (use `.count`) so an empty one stays true. (3) Tests that read a recorded trial by SQL read it through `samples.count / rows / clear`.
+
+## 2026-12-05 — a chart that follows the clock is drawn at most every three times what a draw of it costs (shared `ui/js/190-scrub.js`, `ui/js/180-panes.js`, `ui/js/020-api.js`: install with the next payload)
+
+Nothing to do but install the payload; no frame, endpoint or key changes. A heavy chart - dozens of dense traces on a device that paints in software, which a phone or a tablet may well be - is drawn at most every three times its own
+draw's cost (about 5 a second for 30 traces), by a data frame's redraw with its data; a light chart as before. The budget measures the page's frames (`budgetFrame`, `budgetDrew`, js/190) and never holds a hand on a chart (`handBusy`:
+pointerdown, pointermove, the wheel), a changed window or a chart that does not follow. A page of your own that draws a live chart every animation frame should wait the same way.
+
 ## 2026-12-05 — a following chart is drawn when it has moved a pixel, with its data, from the pixels of its plot (shared `ui/js/190-scrub.js`: install with the next payload)
 
 Nothing to do but install the payload. `smoothTick` set every following chart's window on each animation frame (60 a second) and `redraw` drew again for each data frame; a trace is drawn on whole pixels, so the window is set (`smoothSet`) when it
