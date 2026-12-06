@@ -20,11 +20,6 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
-## 2026-12-06 — a trial of several PLCs: `# plc:` lines and `PLC name: name` labels in the CSV (shared `app/recording/export_csv.py`, `live_export.py`: install with the next payload)
-
-Only the CSV the desktop makes (a trial's, and Live's): a trial with `meta.plcs` has one `# plc: <name> | key= | endpoint= | driver= | time= | offset_ms= | pretrigger_actual_s=` line each in its preamble, and a signal whose name another
-signal of the file shares on another PLC is labelled `PLC B: name` in the header and the `# signal:` lines (`export_csv.signal_labels`, `plc_lines`). A trial of one PLC is unchanged.
-
 ## 2026-12-06 — the trigger frame has `links_down` (shared `app/state.py` trigger_payload, `app/recording/trigger.py`, `ui/js/060-setup.js`: install with the next payload)
 
 Additive: the trigger frame (`type: "trigger"`) has `links_down` - the connection ids of the PLCs a condition reads that are down; `link_down` is unchanged (true when any is). Ignore it with one PLC. With several PLCs on air the trigger's marks in a trial
@@ -43,6 +38,11 @@ Nothing on screen yet, and the phone joins no second PLC: it only has to read wh
 new last column `conn` (the PLC's key, `""` for the first): **read it by its column names** (`SELECT t_ms, up FROM link` still works), and `meta.link_record` is still `1`. A trial's events say which PLC when there are several
 ("link lost, PLC B (reason)", "link restored, PLC B"); with one PLC they are the words they always were - do not parse them, the link table is the record. `meta.time_base` may be `plc:<id>` (every row moved by that PLC's offset).
 A CSV has one `# gap:` line per outage and, for several PLCs, names the PLC; a cell is blank only inside its own PLC's outages. `PUT /api/trial/clock` takes `plc:<id>`. Nothing else changed for one PLC.
+
+## 2026-12-06 — the Engineering look's signal table says which PLC each signal is from (desktop only: `ui/js/105-engineering.js`, `ui/css/115-engineering.css`)
+
+Nothing for the phone or the tablet. The rule it uses is the shared one (`ui/js/017-plcs.js` `signalLabel`: the name, or "PLC B: name" only where another signal of the list has the same name on another PLC); the Engineering look computes it once
+for the whole list (`engClashNames`, `engSigLabel`) and a test holds the two to each other - a phone list of many signals can do the same.
 
 ## 2026-12-06 — the Engineering look with several PLCs (desktop only: `ui/js/105-engineering.js`, `ui/css/115-engineering.css`)
 
