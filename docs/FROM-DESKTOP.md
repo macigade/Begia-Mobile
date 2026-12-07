@@ -20,6 +20,11 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-07 — a signal set of several PLCs is format 2; the project file may be format 2 (shared `app/signalset_file.py`, `app/project.py`, `app/routes/signals.py`: install with the next payload)
+
+A `.signalSet` made from a list with signals of several PLCs has `"v": 2`, a `links` list and portable keys `#<n>:<id>` (see `signalset_file.portable_key`); this build reads format 1 and 2, an older one refuses 2 in its own words. A set of one PLC is
+format 1 as ever. The project file's `v` is 2 while a connection beside the first has `on_air` true. Nothing to do for a phone with one PLC.
+
 ## 2026-12-07 — the calculated signal's editor suggests, hints and groups (shared `ui/js/076-calc-ui.js`, new `ui/js/077-calc-suggest.js` loaded after it, `ui/css/140-late.css`: install with the next payload)
 
 The editor the phone uses too: under the Formula box a list of the signals and functions that fit the word at the caret (`calcWordAt`, `calcSuggest`; taken with a tap, or Enter/Tab on a keyboard), a hint after "unexpected ." or "unknown name" for a
