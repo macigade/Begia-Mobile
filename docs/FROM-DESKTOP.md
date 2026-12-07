@@ -20,6 +20,12 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-07 — a chart's Live chip and a signal's reading are by their own PLCs; the Connection card says each PLC; a new route, POST /api/connections/reconnect (shared `ui/js/017-plcs.js`, `030-status.js`, `070-signals.js`, `150-sidebar.js`, `140-connections.js`, `app/routes/connections.py`: install with the next payload)
+
+With `status.links` of more than one entry the page no longer reads a chart's state from `status.state` (the worst of the PLCs): `paneFeed(sigs)` gives a chart "Live", "No data" or "No data: PLC C" from the PLCs its signals are read from (`signal.conn`, a calculated signal's
+inputs'), `plcSigUp(sig)` says whether a signal's PLC is connected, and a reading shows a dash only when its own PLC is down; `body.link-down` is set only when no PLC is up. `POST /api/connections/reconnect {name}` starts the driver of a PLC held up beside the first over on its
+address and login (409 for the first PLC, which is `POST /api/connect`, and for a PLC that is not on air; allowed while a trial records). The Connection card draws a block for each PLC, with its own Reconnect and Disconnect (`POST /api/connections/leave`). One PLC: nothing changes.
+
 ## 2026-12-07 — the Setup list, the top bar chip and the no-live-data strip say every PLC on air (shared `ui/js/030-status.js`, `070-signals.js`, `140-connections.js`: install with the next payload)
 
 With `status.links` of more than one entry: the chip's text is "N PLCs: names" (a phone "N PLCs"; the PLC that is down, named, when one is); `linkBanner` names the PLC that is down; a Setup row of a connection with `on_air` true has the dot
