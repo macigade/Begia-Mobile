@@ -20,6 +20,11 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-07 — the Setup list, the top bar chip and the no-live-data strip say every PLC on air (shared `ui/js/030-status.js`, `070-signals.js`, `140-connections.js`: install with the next payload)
+
+With `status.links` of more than one entry: the chip's text is "N PLCs: names" (a phone "N PLCs"; the PLC that is down, named, when one is); `linkBanner` names the PLC that is down; a Setup row of a connection with `on_air` true has the dot
+of its own link, and its menu offers Connect too (`POST /api/connections/join`) and Disconnect (`/leave`). One PLC: unchanged.
+
 ## 2026-12-07 — the ways in to a calculated signal: a "Calculated signal…" button in the Signals toolbar and the picker, a CALCULATED kind, a double-click for the editor (shared `ui/index.html`, `ui/js/040-picker.js`, `055-ctxmenu.js`, `120-sigtable.js`, `130-tree.js`, `137-sigpage.js`, `077-calc-suggest.js`: install with the next payload)
 
 The pages the phone uses too: `#btn-sig-calc` in the Signals toolbar and `#pk-calc` in the picker's head open the editor (`openCalcEditor(null, calcNewPane())`); the kinds row has `data-kind="calc"` (CALCULATED); the table's filter and the editor's list also
