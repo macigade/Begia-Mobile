@@ -20,6 +20,10 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-07 — a Live chart of several traces is drawn on one time grid and the charts share a draw budget (shared `ui/js/190-scrub.js`: install with the next payload)
+
+The owner's page of nine charts (38 to 4 traces, 245 signals read every 10 ms) made 187 MB a second of garbage and kept a core busy: `thinForPixels` made an array per column, and a chart's traces, each thinned on its own times, made `uPlot.join` a table of every trace by the union of all times. Changed in the shared file: `thinForPixels` allocates nothing per column; `thinToGrid` / `displaySeries(..., grid)` / `liveSeries(..., grid)` thin the traces of a chart of more than one onto the chart's own grid (`redraw` passes `true`; Analyse and a chart of one trace are as they were); `budgetCellsGap` / `budgetGapFor` share `BUDGET_CELLS_PER_S` cells a second between the charts that follow the clock (a chart's `u._cells` is set where `redraw` hands uPlot its data); `gcNudge` (from `budgetDrew`) makes and lets go a buffer every `GC_NUDGE_CELLS` cells drawn. Nothing for the phone to do: no route, no payload, nothing on screen but that a phone showing many charts of many traces draws the heavy ones less often and uses less of its CPU and memory. `tools/page_memory_check.py --scenario live --plan` counts it on a PC.
+
 ## 2026-12-07 — a section per PLC in the Signals table and the sidebar list, several PLCs on air (shared `ui/js/017-plcs.js` plcSections, `120-sigtable.js` plcHeaderRow / plcSideHead, `130-tree.js`, `070-signals.js` buildSignalList, `ui/css/118-signals.css`: install with the next payload)
 
 With `status.links` of more than one entry the Signals table and the sidebar list draw a header for each PLC (the first first; `signal.conn` is the PLC's connection id) and the signals of that PLC under it; `plcSections(rows, all, links)` is the pure part, null with one PLC. The sidebar's list is
