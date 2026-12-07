@@ -20,6 +20,11 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-07 — a signal's PLC as a tag on its row in the Signals table and the sidebar list, several PLCs on air (shared `ui/js/017-plcs.js` plcTagOf, `120-sigtable.js`, `070-signals.js`, `ui/css/118-signals.css`: install with the next payload)
+
+With `status.links` of more than one entry, a row of the Signals table and of the sidebar list shows its signal's PLC (`signal.plc`, its connection `signal.conn`) as a small tag: `plcTagOf(sig)` (class `pk-tag plc-row-tag`, `data-hue` by the PLC's place among those on air, the picker's hues now defined for
+`[data-hue]` anywhere). Nothing for a signal with no `plc`, nor with one PLC. A phone list that draws its own rows can read `signal.plc` and `signal.conn` the same way.
+
 ## 2026-12-07 — a chart's Live chip and a signal's reading are by their own PLCs; the Connection card says each PLC; a new route, POST /api/connections/reconnect (shared `ui/js/017-plcs.js`, `030-status.js`, `070-signals.js`, `150-sidebar.js`, `140-connections.js`, `app/routes/connections.py`: install with the next payload)
 
 With `status.links` of more than one entry the page no longer reads a chart's state from `status.state` (the worst of the PLCs): `paneFeed(sigs)` gives a chart "Live", "No data" or "No data: PLC C" from the PLCs its signals are read from (`signal.conn`, a calculated signal's
