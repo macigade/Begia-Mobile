@@ -20,6 +20,11 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-07 — a signal set of several PLCs is format 2; the project file may be format 2 (shared `app/signalset_file.py`, `app/project.py`, `app/routes/signals.py`: install with the next payload)
+
+A `.signalSet` made from a list with signals of several PLCs has `"v": 2`, a `links` list and portable keys `#<n>:<id>` (see `signalset_file.portable_key`); this build reads format 1 and 2, an older one refuses 2 in its own words. A set of one PLC is
+format 1 as ever. The project file's `v` is 2 while a connection beside the first has `on_air` true. Nothing to do for a phone with one PLC.
+
 ## 2026-12-06 — the Trial card's "Time from" lists each PLC's clock with several PLCs on air (shared `ui/js/060-setup.js` paintTrialClockPlcs: install with the next payload)
 
 With one PLC the select is what it was. With several (`status.links` has more than one) the page adds an entry `plc:<connection id>` for every PLC beside the first and names the first's; choosing one sends `PUT /api/trial/clock {clock: "plc:<id>"}`
