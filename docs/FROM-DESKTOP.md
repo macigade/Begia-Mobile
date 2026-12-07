@@ -20,6 +20,11 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-07 — the ways in to a calculated signal: a "Calculated signal…" button in the Signals toolbar and the picker, a CALCULATED kind, a double-click for the editor (shared `ui/index.html`, `ui/js/040-picker.js`, `055-ctxmenu.js`, `120-sigtable.js`, `130-tree.js`, `137-sigpage.js`, `077-calc-suggest.js`: install with the next payload)
+
+The pages the phone uses too: `#btn-sig-calc` in the Signals toolbar and `#pk-calc` in the picker's head open the editor (`openCalcEditor(null, calcNewPane())`); the kinds row has `data-kind="calc"` (CALCULATED); the table's filter and the editor's list also
+find a calculated signal by the signals in its formula; a calculated signal's row opens its editor on a double-click. A chart's menu says "Add a calculated signal to this chart…". Nothing to do for a phone that loads `index.html`; a toolbar of its own should keep room for one more button.
+
 ## 2026-12-07 — a second per-signal flag, `seen`: read and drawn without being recorded (shared `app/config.py`, `app/routes/signals.py`, `ui/js/070-signals.js`, `ui/js/180-panes.js`: install with the next payload)
 
 A signal row has `seen` (false when absent) beside `active`. A signal is read and given live values when `active` OR `seen`; recording, a trial's columns and "Records N of M" still look at `active` alone. `PATCH /api/signals` (one signal) and the bulk
