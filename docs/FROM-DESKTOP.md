@@ -20,6 +20,11 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-07 — a second per-signal flag, `seen`: read and drawn without being recorded (shared `app/config.py`, `app/routes/signals.py`, `ui/js/070-signals.js`, `ui/js/180-panes.js`: install with the next payload)
+
+A signal row has `seen` (false when absent) beside `active`. A signal is read and given live values when `active` OR `seen`; recording, a trial's columns and "Records N of M" still look at `active` alone. `PATCH /api/signals` (one signal) and the bulk
+patch take `seen` like `active`. A phone that draws every signal it is given needs nothing; one that hides a signal when `active` is false should draw it when `seen` is true.
+
 ## 2026-12-07 — a signal set of several PLCs is format 2; the project file may be format 2 (shared `app/signalset_file.py`, `app/project.py`, `app/routes/signals.py`: install with the next payload)
 
 A `.signalSet` made from a list with signals of several PLCs has `"v": 2`, a `links` list and portable keys `#<n>:<id>` (see `signalset_file.portable_key`); this build reads format 1 and 2, an older one refuses 2 in its own words. A set of one PLC is
