@@ -20,6 +20,11 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-07 — a section per PLC in the Signals table and the sidebar list, several PLCs on air (shared `ui/js/017-plcs.js` plcSections, `120-sigtable.js` plcHeaderRow / plcSideHead, `130-tree.js`, `070-signals.js` buildSignalList, `ui/css/118-signals.css`: install with the next payload)
+
+With `status.links` of more than one entry the Signals table and the sidebar list draw a header for each PLC (the first first; `signal.conn` is the PLC's connection id) and the signals of that PLC under it; `plcSections(rows, all, links)` is the pure part, null with one PLC. The sidebar's list is
+built once for each section by `buildSignalList(into)` with `signals` set to the PLC's signals for the build. Fold state is kept in `localStorage.sig_plc_folded`. A phone that draws its own list can group by `signal.conn` the same way.
+
 ## 2026-12-07 — a signal's PLC as a tag on its row in the Signals table and the sidebar list, several PLCs on air (shared `ui/js/017-plcs.js` plcTagOf, `120-sigtable.js`, `070-signals.js`, `ui/css/118-signals.css`: install with the next payload)
 
 With `status.links` of more than one entry, a row of the Signals table and of the sidebar list shows its signal's PLC (`signal.plc`, its connection `signal.conn`) as a small tag: `plcTagOf(sig)` (class `pk-tag plc-row-tag`, `data-hue` by the PLC's place among those on air, the picker's hues now defined for
