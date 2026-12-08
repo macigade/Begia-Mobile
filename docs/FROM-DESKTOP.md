@@ -20,6 +20,10 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-08 — a reading is written into the text node it has (shared `ui/js/010-core.js` setNodeText, `070-signals.js` paintReading, `170-plugins.js` axis tags, `190-scrub.js`, `105-engineering.js` paintEngTable: install with the next payload)
+
+The owner's nine-chart page made and dropped about 6,000 DOM nodes a second: a reading painted with `el.textContent = text` makes a Text node and drops the old one at every change. `setNodeText(el, text)` (js/010) writes into the one text node an element has (the value of a node is no new node), writes nothing when the text is the same, and falls back to `textContent` for an element with more than its text node. paintReading, the axis tags, the strings' readings in a chart's header and the Engineering table's value cells use it: 6,010 nodes a second became 5, one core 74 % to 62 % on the simulated page. A phone that paints readings of its own should do the same. Nothing in a route or a payload.
+
 ## 2026-12-08 — the trigger's signal is typed or chosen from a tree (shared `ui/js/078-sigchoose.js`, `060-setup.js`, `ui/css/040-sidebar.css`, `ui/index.html`: install with the next payload)
 
 The owner's bug report 10: a condition's signal (the start trigger's and the stop's rows, `#trig-signal` / `#trig-stopsignal`) was a flat `<select>`. The select is still there and still HOLDS the choice - `condEls(row).sig.value`, its `change` event and `fillSignalSelect` are as they were - but `sigChooseWire(select)` puts a box in front of it (`.sigch-in`: type a name, suggestions by `sigChooseFind`) and a button (`.sigch-treebtn`) that opens the signals as a tree (`sigChooseTree`, one fixed popup `#sigch-pop`, a node per PLC with several on air); the select is hidden by `.sigch > select { display: none !important; }`. A phone that has its own trigger screen: keep the select, or offer the same two ways. Nothing in a route or a payload changed.
