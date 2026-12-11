@@ -20,6 +20,10 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-11 — the /ws init frame is made off the main loop (server only: `app/hub.py` page_backfill, `app/routes/ws.py` _backfill_bulk / _backfill_join)
+
+Nothing on the wire changes: the `init` frame carries the same keys and the same `backfill` points (the value in force first, then the thinned history), made from the signals' buffers in a worker thread; the live frames that follow start exactly after it (the samples that came in while it was made are in it). What a phone may notice: the socket is accepted, and then the init frame takes a little longer to start (the work now happens before the page joins the live stream, not while it holds the loop), up to a few hundred ms for 300 signals - a page must not time out on an init frame that is slower than the accept. A joining phone no longer stalls BEGIA's PLC reads.
+
 ## 2026-12-11 — A/B markers and their table in Live, a Live button and the time axis in Analyse (new shared `ui/js/186-live-ab.js` after `185-steps.js`; `ui/js/220-analysis-chart.js`, `170-plugins.js`, `180-panes.js`, `ui/css/140-late.css`, `ui/index.html`)
 
 Nothing server side. The payload's script list must carry `js/186-live-ab.js` right after `185-steps.js`; the page needs the `#live-ab` section (bar and `#live-ab-table`) between `#time-ruler` and `#scrub`, and the rules at the end of `css/140-late.css`. Live has one A/B pair for all its charts (click = A, shift+click = B, or press A / B then tap; a finger drags a marker through `installTouchGestures` opts `markerAt` / `markerMove` / `onTap` that `liveABTouchOpts()` passes to `wheelZoomPlugin` in js/180); marking pauses the follow (`setPanesLive(charts, false)`). The table is `abTableHtml(o)` (js/220), now ONE builder for Analyse's table and Live's. Analyse with Live data: a Live button in its bar (`analysis.liveBtn`, presses `#btn-live`) and `liveTimeAxis` (js/170) in place of the pinned strip (`showRuler(false)`). On the phone the A/B bar is always there, the table once marked, and Analyse's Live button shows only while held (css/120 `.pane-live.on` rule).
