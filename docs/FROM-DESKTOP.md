@@ -20,6 +20,18 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-11 — the AI's one-at-a-time guard lets go (server `app/assistant/conversation.py`, `app/routes/assistant.py`; `ui/js/114-assistant.js`)
+
+`POST /api/assistant/cancel` now answers `{cancelled, was}` - `was` what was being written ("An answer", "A Live comment", "A Live question", "" when nothing held the guard) - ends a request from ANY page, lets go of a guard a finished request left behind, and returns once the request has ended. The 409 `busy_here` words name what is written. An answer that never finishes ends after 20 minutes with `kind: "timeout"`. The page's refusal draws **Stop it and ask again** (calls cancel, then asks); a phone's page needs js/114 current.
+
+## 2026-12-11 — a shared axis speaks for the members drawn on it (shared `ui/js/170-plugins.js` traceDrawn / axisDrawnLead, `180-panes.js`, `220-analysis-chart.js`)
+
+Nothing server side. A Y axis' colour is now a function read at every draw (uPlot's `stroke(u, i)`): the first member of its scale that is drawn - not hidden and, while the chart holds traces (`u._held`), one of the held ones - else the first shown, else the leader. The value tags skip a trace that is not drawn, and `axisNamePlugin`'s names callback takes the chart as a second argument (`namesOf(key, u)`) so it can name the drawn members only. A phone's page needs the three files current.
+
+## 2026-12-11 — the REC chip says the history the recording got (shared `ui/js/015-timefmt.js` recPreText, `230-trial.js`; the Engineering look's `105-engineering.js`)
+
+While a trial records, the chip and the trial bar (the phone's `tb-elapsed` too) read "Recording 01:33 (00:30 history)": the clock counts from the trigger as before; the parenthesis is the history the recording really got, from `pretrigger_actual_s` in the active trial the server sends (the `recording` of the `init`/status frames and of `POST /api/trial/start`; seconds as a number). Do: if the phone draws its own REC chip, show it the same way - nothing in parenthesis when the field is missing, 0 or under half a second; whole seconds, mm:ss.
+
 ## 2026-12-11 — the /ws init frame is made off the main loop (server only: `app/hub.py` page_backfill, `app/routes/ws.py` _backfill_bulk / _backfill_join)
 
 Nothing on the wire changes: the `init` frame carries the same keys and the same `backfill` points (the value in force first, then the thinned history), made from the signals' buffers in a worker thread; the live frames that follow start exactly after it (the samples that came in while it was made are in it). What a phone may notice: the socket is accepted, and then the init frame takes a little longer to start (the work now happens before the page joins the live stream, not while it holds the loop), up to a few hundred ms for 300 signals - a page must not time out on an init frame that is slower than the accept. A joining phone no longer stalls BEGIA's PLC reads.
