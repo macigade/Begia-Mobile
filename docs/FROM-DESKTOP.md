@@ -20,9 +20,25 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-11 — A/B markers and their table in Live, a Live button and the time axis in Analyse (new shared `ui/js/186-live-ab.js` after `185-steps.js`; `ui/js/220-analysis-chart.js`, `170-plugins.js`, `180-panes.js`, `ui/css/140-late.css`, `ui/index.html`)
+
+Nothing server side. The payload's script list must carry `js/186-live-ab.js` right after `185-steps.js`; the page needs the `#live-ab` section (bar and `#live-ab-table`) between `#time-ruler` and `#scrub`, and the rules at the end of `css/140-late.css`. Live has one A/B pair for all its charts (click = A, shift+click = B, or press A / B then tap; a finger drags a marker through `installTouchGestures` opts `markerAt` / `markerMove` / `onTap` that `liveABTouchOpts()` passes to `wheelZoomPlugin` in js/180); marking pauses the follow (`setPanesLive(charts, false)`). The table is `abTableHtml(o)` (js/220), now ONE builder for Analyse's table and Live's. Analyse with Live data: a Live button in its bar (`analysis.liveBtn`, presses `#btn-live`) and `liveTimeAxis` (js/170) in place of the pinned strip (`showRuler(false)`). On the phone the A/B bar is always there, the table once marked, and Analyse's Live button shows only while held (css/120 `.pane-live.on` rule).
+
+## 2026-12-11 — the Signals panel in Analyse: "Collapse all" / "Expand all" in words (shared `ui/js/220-analysis-chart.js` palFoldPaint and the head's title, `ui/css/118-signals.css`)
+
+Nothing server side. The panel's head title is now "Signals" (the sentence is its tooltip) and the fold button holds `<span class="tf-words">` beside the icon; `css/118-signals.css` shows the words only under `:root[data-device="desktop"]`, so the phone's page keeps the icon alone - it needs the new rules at the end of that sheet's `.an-pal-head button.treefold` block and nothing else.
+
+## 2026-12-11 — a formula's [Name] on Save: shown name, else stored name (server only: `app/signalnames.py` name_lookup, `app/routes/calc.py`, `app/recording/trial_calc.py`)
+
+Nothing client side. POST /api/calc and a trial's formula routes now resolve each `[Name]` as the page's check does: the name a signal is shown by (the PLC variable name, without the picker's Static / Input sections), else its stored name. Before, only the stored name matched, so a name the page accepted could be refused with 422 "no signal is called [...]". A phone's editor needs no change.
+
 ## 2026-12-10 — several trigger sets: the screens of the Start trigger card (new `ui/js/061-trigsets.js` after `060-setup.js`, `ui/css/149-trigsets.css` (also in `ui/boot.html`), hooks in `060-setup.js`, `020-api.js`, `index.html`)
 
 Nothing server side (part A's routes and frame are what this uses). The payload's script list must carry `js/061-trigsets.js` right after `060-setup.js`, and the stylesheet `css/149-trigsets.css`. The card now edits ONE set (`trigSelId`, kept in `localStorage` as `trig_set_sel`): the init frame's `trigger_sets` fills it (`trigSetsInit`), every trigger frame's `sets[i].cfg` keeps each set's rule (`trigSetsTake`), the form PUTs to `/api/trigger-sets/{id}` (the first set's old `PUT /api/trigger` while the project has one set), `btn-arm` arms or disarms the set in the card by `/api/trigger-sets/{id}/arm|disarm`; `setTrigger(frame)` reads the chosen set's frame over the top-level fields (`trigSetView`) and the header's `#armed-chip` says `trigSetsChipWord` ("Armed, 2 sets"). New markup in the card: `#trig-sets` (hidden below two sets) with `#trig-sets-all` and `#trig-set-list`, and `#trig-set-add` beside `#btn-arm`. The pure model (`trigSetsOf`, `trigSetSelected`, `trigSetView`, `trigSetsChipWord`, `trigSetRuleWords`, `trigSetsRows`, `trigSetMenu`, `trigSetOrderAfter`, `trigSetPath`, `trigSetPutPath`) is what BEGIA-Windows draws the Engineering band from. On the phone the rows are 44 px and the rule wraps (`:root[data-layout="phone"] .trig-set-*`).
+
+## 2026-12-11 — derivative(x, seconds) (shared `app/calc.py`, `ui/js/075-calc.js`, `076-calc-ui.js`, `tests/vectors/calc.json`)
+
+Nothing server side to call: a calculated signal's formula may now be `derivative(x, seconds)` (arity 1 or 2; `FUNCTIONS` / `CALC_FUNCTIONS`), evaluated by `app/calc.py` `_Eval.slope` and the page's `calcSlope` - the same bits (run the shared vectors, 4 parse and 5 eval cases were added). A phone that evaluates calculated signals must carry the new `calcSlope`, the arity, `CALC_WHY.fewReadings` ("too few good readings in the window"), `calcHistoryMs` reading `[window, false]` for the windowed form (nothing from the start of the data) and the help rows of `CALC_FN_HELP`. Plain `derivative(x)` is unchanged. An older build given a formula with a window answers "derivative() takes 1 value" for that signal and nothing else is affected.
 
 ## 2026-12-10 — easier first steps: the door's ticks, the Next line, the saved message, Arm's tooltip (shared `ui/js/091-welcome.js`, `090-doors.js`, `020-api.js`, `060-setup.js`, `ui/css/070-doors.css`, `140-late.css`)
 
