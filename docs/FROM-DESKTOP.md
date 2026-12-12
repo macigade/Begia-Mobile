@@ -20,6 +20,34 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-11 — an opened trial's Export… dialog and a picture of what is shown (shared `ui/js/248-export-choice.js`, `ui/js/249-trial-picture.js`, `ui/css/146-export-choice.css`; server `app/recording/export_csv.py` Choice, `export_dat.py`, `app/routes/exports.py`)
+
+`POST /api/export/trial` (the job the phone's export popup already uses) takes `format` ("csv" | "dat"), `ids` (the signals' node_ids; omitted = all), `t0_ms` / `t1_ms` (the trial's own epoch ms; omitted = the whole trial): the file is the whole export's rows and columns for that choice, named `_part`. `GET /api/trials/<f>/export.csv|dat` take `ids` (comma-separated), `t0_ms`, `t1_ms` too. New: `POST /api/export/picture {file, png}` keeps a PNG beside the exports and answers `{name, url}`; `GET /api/export/picture/<name>` serves it. A phone's trial bar gets Export… with the picker; it needs js/248, 249, css/146 and js/263 current.
+
+## 2026-12-12 — less memory in the server (server only: `app/hub.py`, `app/routes/ws.py`, `app/routes/trials.py`; nothing on the wire changes)
+
+The rings the init frame's backfill and the live stream are made from hold 9 bytes a sample instead of 17 with every value and stamp as before; a page's init frame is not kept while it stays connected; `GET /api/trials/<f>/data` answers with the same bytes made without a second copy. No page or phone change (docs/RAM-SERVER.md).
+
+## 2026-12-12 — a long trial's open is read faster by the server (server only: `app/recording/trial_read.py`, `viewer.py`; the payload of `GET /api/trials/<f>/data` is equal to the last bit)
+
+Nothing on the wire or in the pages changes. A phone opening a long trial waits for the server's read, which is about four times shorter (docs/TRIAL-OPEN-SPEED.md).
+
+## 2026-12-11 — Analyse's signal menu offers Between samples (shared `ui/js/220-analysis-chart.js`, `ui/js/240-viewer.js`; no server change)
+
+A trace's right-click (or a hold) in Analyse now has Between samples: Line | Steps after Line, Live's own row. For a Live signal it patches the signal's `between` (as Live's menu does); for a trial's signal it is kept in this browser's `trial_between:<file>` (or the signal's own `between` while it is in the list). Analyse already drew through the shared `pathOf`/`drawHowOf`; a phone's page needs 220 and 240 current.
+
+## 2026-12-11 — calculated signals recorded as channels of a trial (new `app/calcstream.py`, `app/recording/calc_rec.py`; `store.py`, `viewer.py`, `calc_trial.py`; the Rec tick in `ui/js/120-sigtable.js`, `070-signals.js`)
+
+A calculated signal has a Rec tick of its own: `record` on its signal row (`PATCH /api/signals {node_id, record}`, calculated signals only; locked while a trial records like `active`; in the signals payload). A trial that records one stores it as an ordinary row of its `signals` table (node_id `calc:N`, rate_ms its step, pane/grp as its chart) with its samples (a gap = good 0 / no value), and a new table `calcs(signal_id, formula, inputs JSON, step_ms, between_readings, warm_ms)` created only then. WHAT AN OLDER READER SEES: one more signal and its samples - nothing breaks; it lacks the formula. THE TRIAL PAYLOAD (`GET /api/trials/<file>`): such a signal is in `signals` like any recorded one, plus `calc_recorded: {formula (the editor's text), step_ms, between, warm_ms}`; the project's calculated signal of the same node id is NOT worked out again for that trial (no `src: "calc"` twin). A phone that draws every signal of the list needs nothing; to mark it ƒx, read `calc_recorded`. Calculated signals of trials recorded before are still worked out at view time, as ever.
+
+## 2026-12-12 — the page builds the Signals page's table and the Live list only while they are shown (shared `ui/js/130-tree.js` renderSigTable, `070-signals.js` renderSignalList, `140-connections.js` setModule)
+
+No wire change. `renderSigTable()` while the Signals page is hidden only marks it stale (`sigTableStale`); `setModule("signals")` draws it. `renderSignalList()` while `#signal-list` has no box (the Engineering look) marks `sigListStale`; a ResizeObserver draws it when it appears (a phone's drawer, the layout switched). If the phone's page reads those rows while hidden, it finds them empty until shown.
+
+## 2026-12-12 — easier first minutes: words changed in shared pages (`ui/index.html`, `ui/js/040-picker.js`, `030-status.js`, `070-signals.js`, `180-panes.js`, `175-timelink.js`, `055-ctxmenu.js`; new `ui/js/269-firstcard.js`)
+
+No wire change. Words, so a phone or tablet reads them the same: a chart's default name is "Chart N" (was "Pane N"; a name the user typed is theirs and stays); the add-signals dialog's line, the signal list read ("245 signals found") and the search box are in plain words; the phone's "charts on the screen". New: a small first-steps card (guide offered once per PC - `localStorage.guide_offered` - and the first project's name as a row, not a dialog). If the phone has its own texts for these, use the same words (docs/STANDARD-TEXTS.md, "Changed (2026-12-12, easier first minutes)").
+
 ## 2026-12-11 — the AI's one-at-a-time guard lets go (server `app/assistant/conversation.py`, `app/routes/assistant.py`; `ui/js/114-assistant.js`)
 
 `POST /api/assistant/cancel` now answers `{cancelled, was}` - `was` what was being written ("An answer", "A Live comment", "A Live question", "" when nothing held the guard) - ends a request from ANY page, lets go of a guard a finished request left behind, and returns once the request has ended. The 409 `busy_here` words name what is written. An answer that never finishes ends after 20 minutes with `kind: "timeout"`. The page's refusal draws **Stop it and ask again** (calls cancel, then asks); a phone's page needs js/114 current.
