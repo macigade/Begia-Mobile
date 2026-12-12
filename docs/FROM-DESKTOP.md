@@ -20,6 +20,30 @@ as the change. Entries say what to *do*, not just what happened.
 
 
 
+
+
+---
+
+## 2026-12-12 — the Numbers button of an open trial is gone (shared `ui/index.html` #viewer-bar, `ui/js/243-trial-head.js`, `240-viewer.js`, css 060; no server change)
+
+The trial's bar has no Numbers button (#vb-numbers) and a pane's header has no table of its signals' min, max and average under it. Nothing else of the trial view changes: a chip's figures are still its hover / tap, the A/B table and the report are as they were. A phone with its own copy of the bar: take the button and the table out. The `trial_numbers` setting an earlier build kept in the browser is removed at load and read by nothing.
+---
+
+## 2026-12-12 — a trial chart's own Picture and CSV (shared `ui/js/252-chart-tools.js`, `220-analysis-chart.js` toolbar; no server change)
+
+The Combined chart toolbar (a trial's and Live's Analyse) has a Line menu - Each signal's own / Linear / Stepped / Smooth - that sets Options' Line (`#draw-sel`, localStorage `draw_mode`); a trial's chart also has Picture (Save / Copy) and CSV (of this view, between A and B) beside Reset zoom. CSV is `POST /api/export/trial` as Export… sends it: `ids` (the node ids of the signals drawn - omitted when all), `t0_ms`/`t1_ms` (the time shown, or A to B), `format` "csv", `grid_ms`, `sep`, `decimal`; the job's `done` is the rows written. A phone with its own chart toolbar: the same two entries.
+
+---
+
+## 2026-12-12 — Line / Steps on a trial signal in Combined redraws only Combined (shared `ui/js/240-viewer.js`, `220-analysis-chart.js`, `241-trial-marks.js`; no server change)
+
+A signal's Line / Steps choice from the Analyse list's menu of an open trial no longer draws the Panes' column over the Combined chart (`redrawTrialInPlace` takes the view that is shown). A toast says when Options' Line (Linear / Stepped / Smooth for every trace) overrides the choice. The notes a trial writes as it starts ("N signals at these rates ask for …", "started with N MB free …") are no longer drawn as lines with words on a trial's charts (they stay in the file and the Marks list). A phone with its own copy of the trial view: the same two changes.
+
+---
+
+## 2026-12-12 — opening a trial: one bar over every step (shared `ui/js/245-trialopen.js`, `240-viewer.js`; server `app/recording/viewer.py`, `app/routes/trials.py` - the progress route says sealing / preparing)
+
+The opening box's bar counts every step - Reading the trial file, Checking the seal, Preparing the answer, Receiving the trial, Unpacking the answer, Drawing the charts - and is never at 100 % before the charts show. The trial-progress route (`GET /api/trial-progress/<key>`) answers one more `stage` (`reading` | `sealing` | `preparing`) with the signals read; a client that does not know it ignores it. A phone with its own opening box: the same steps, the same words; the learned speeds are kept in `localStorage` `topen_rates`.
 ---
 
 ## 2026-12-12 — the open trial cleaned; a new trial keeps Per unit's shared axes (shared `ui/index.html` #viewer-bar, `ui/js/244-trial-bar.js`, `ui/js/220-analysis-chart.js`, `221-pal-hierarchy.js`, `170-plugins.js`, css 050/080; server `app/config.py` trial_axis_links)
@@ -1242,7 +1266,7 @@ select/deselect axes". Shared code, so the phone's charts get it:
 ## 2026-11-29 — the phone's page, the misses of the first pass (shared `ui/`: css/120, js/220, js/260; install with the next payload)
 
 - css/120: `.mod-caret` (Live's ▾) out of the 44 px rules - the tab is the
-  target (js/266 opens the menu on a second tap); `#chip-conn .sc-label`
+  target (js/252 opens the menu on a second tap); `#chip-conn .sc-label`
   never shrinks, `#conn-text` gives way; on Live and in an open trial
   (portrait) the chip is its lamp; Trials' filter row wraps rather than its
   button; `.ov-theme-now .nm` on one line.
@@ -1992,7 +2016,7 @@ select/deselect axes". Shared code, so the phone's charts get it:
 
 ## 2026-11-11 — the DB view's 16-bit rows in 4-20 mA and percent (shared `ui/`; install with the next payload)
 
-- ui/js/266-dbview.js: a 16-bit row (js/070 MA_TYPES) has the views dec, hex,
+- ui/js/252-dbview.js: a 16-bit row (js/070 MA_TYPES) has the views dec, hex,
   bin, ma, pct, pctc (localStorage "dbv_base", per row); its value reads as
   Live's anText plus the unit ("10.451 mA"). The row menu's "Show as" is
   "Shown as" now, with "Rows beside it shown as" next to it.
@@ -3000,7 +3024,7 @@ select/deselect axes". Shared code, so the phone's charts get it:
 
 ## 2026-11-03 — the DB view's bases; the space bar holds Live (shared `ui/`; install with the next payload)
 
-- js/266 View a DB: a whole number's base per row (Dec/Hex/Bin, localStorage `dbv_base`), by a click on the
+- js/252 View a DB: a whole number's base per row (Dec/Hex/Bin, localStorage `dbv_base`), by a click on the
   value or its menu's Show as.
 - js/080: the space bar presses LIVE (hold / resume) instead of the trial button.
 - **To do on the phone:** nothing, unless a boot test presses space to start a trial.
@@ -4043,7 +4067,7 @@ select/deselect axes". Shared code, so the phone's charts get it:
   then only across two columns or more. `redraw()` passes `cols` =
   max(200, pane width).
 - `chartsShown()` (#chart-scroll not hidden): `redraw()` and the smooth
-  slide skip the charts while a page is over them; js/266 `livePage("graph")`
+  slide skip the charts while a page is over them; js/252 `livePage("graph")`
   calls `redrawSoon()`. `redrawSoon` waits max(80 ms, 3 x the last
   redraw's cost).
 - Why: Chrome closed the laptop's page, out of memory, with 80 signals at
@@ -4827,7 +4851,7 @@ what `#btn-add-pane` does; Fold all / Unfold all are `#btn-tiles-fold` /
 
 `onCtxMenu` (js/055, a long press under a finger) on: Add signals' rows
 (`pickRowMenu`, bound in js/055), Setup's saved connections (`connMenu`,
-js/140), Compare DBs rows (`dbcRowMenu`, js/265), View a DB rows (js/266),
+js/140), Compare DBs rows (`dbcRowMenu`, js/265), View a DB rows (js/252),
 the Strings readouts in Live (js/185). The menu now listens to its keys as
 it opens. Nothing for the shell to do.
 
@@ -5451,7 +5475,7 @@ expandable or dropdown in other views". The Live `.mod` holds an arrow
 (`#live-caret`); `#live-subs` (`.mod-sub`, data-sub graph / dbcompare /
 dbview) follows it in `#modules`: under Live in the rail, absolutely placed
 below Live in the top bar and ABOVE it in `#phone-tabs` (liveMenu in
-`js/266-dbview.js`); Live tapped while active opens it too.
+`js/252-dbview.js`); Live tapped while active opens it too.
 `#btn-dbcompare` and `#btn-dbview` are gone from the Signals toolbar.
 Checked on the PC tabs, the rail and at 375 px in the phone's bottom bar.
 
@@ -5462,7 +5486,7 @@ Checked on the PC tabs, the rail and at 375 px in the phone's bottom bar.
 The owner: "i want to view a DB as i do in TIA ... which signals have
 changed since a given moment (which i can later restart)". `#btn-dbview`
 in the Signals toolbar opens `#dbv-overlay` (Compare DBs' frame and block
-list, `js/266-dbview.js`, `css/158-dbview.css`, also linked in boot.html);
+list, `js/252-dbview.js`, `css/158-dbview.css`, also linked in boot.html);
 it polls `GET /api/dbview?db=&proto=` (app/routes/dbcompare.py; the member
 list kept 60 s, values read each time) about once a second, slower when a
 read is slow. Changed rows `.dbv-changed`, changed in the last read
