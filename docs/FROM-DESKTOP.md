@@ -19,6 +19,12 @@ bug that would reproduce on the phone — an entry goes here in the same commit
 as the change. Entries say what to *do*, not just what happened.
 
 
+
+---
+
+## 2026-12-12 — the open trial cleaned; a new trial keeps Per unit's shared axes (shared `ui/index.html` #viewer-bar, `ui/js/244-trial-bar.js`, `ui/js/220-analysis-chart.js`, `221-pal-hierarchy.js`, `170-plugins.js`, css 050/080; server `app/config.py` trial_axis_links)
+
+THE PHONE: the trial's card is as it was (one line, the chevron); the bar's markup is new - the name and its facts in `.vb-lead`, the actions in `.vb-group`s (View, AI, Output) and a Details popover for the sha256 - and every id is kept (#vb-marks, #vb-calc, #vb-numbers, #vb-ai, #vb-ai-report, #vb-report, #vb-export, #vb-close, #vb-overlay, #vb-sub). A phone with its own copy of the bar: the groups wrap inside the card. THE SERVER: `app/config.py trial_axis_links` - what the recorder writes into a NEW trial's `axis_links` - now also holds the shares a chart's Y axes mode makes (Per unit, and Selected, which draws as Per unit while nothing is picked: one axis for each unit and one for all with none, except a signal with no unit whose chart's `axis_groups[id].own` is set); the payload's `axis_links` is as before (pairs of signal ids), only more often there. A trial recorded before is read exactly as it was.
 ---
 
 ## 2026-12-12 — signals with no unit: one axis, or an axis each (shared `ui/js/070-signals.js`, `055-ctxmenu.js`; server `app/routes/bodies.py` AxisGroupBody, `app/signalset_file.py`)
@@ -35,6 +41,11 @@ The trigger's rows (`signal` / `more[].signal`, the stop's `stop_signal` / `stop
 
 `GET /api/trials/<f>/stats?t0_ms&t1_ms&ids=` is unchanged and now answered about twice as fast (same numbers to the last bit); the page asks it for the signals of the table that have no figures yet - a signal ticked after the markers were placed used to keep a dash for lowest / highest / mean - and says "…" while they are on their way. A phone with its own A/B table: ask for the signals shown that you have no figures for, merge the answers, drop an answer for a pair the markers have left.
 ---
+
+
+## 2026-12-12 — a quiet nudge to put a unit on a signal (shared `ui/js/261-unitnudge.js`, `ui/css/140-late.css`; small edits in `ui/js/040-picker.js`, `120-sigtable.js`, `130-tree.js`, `105-engineering.js`, `ui/index.html`; no server change)
+
+The signal's `unit` is optional and stays so; nothing is written until the user picks or types. A signal with no unit (an analog one - not a digital, a string, a BYTE/WORD kind, an INT named step/state/status/mode/count..., nor a calculated one, whose unit is in its formula editor) says "+ unit" in its Unit box and opens a small pick list on entering it (a suggestion from the name - Level_pct, Pressure_bar, Temp_C -, the units the project uses, common ones); `PATCH /api/signals` (`/bulk` for several picked) as ever. After an add the message counts the new signals that have none and offers "Set units…" (one list, a suggestion beside each). `NO UNIT n` filters the table (kind `nounit`). "Needs no unit" is kept in the browser's localStorage (`unit_none`), not in the project. The phone and tablet use the same table and chips (touch-sized); the phone repo needs nothing but to keep the script (`261-unitnudge.js`) loaded.
 
 ## 2026-12-11 — an opened trial's Export… dialog and a picture of what is shown (shared `ui/js/248-export-choice.js`, `ui/js/249-trial-picture.js`, `ui/css/146-export-choice.css`; server `app/recording/export_csv.py` Choice, `export_dat.py`, `app/routes/exports.py`)
 
