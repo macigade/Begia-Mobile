@@ -21,7 +21,19 @@ as the change. Entries say what to *do*, not just what happened.
 
 
 
+---
 
+## 2026-12-12 — Copy to… in an open trial's bar (shared `ui/index.html` #vb-copy, `ui/js/262-backup.js`; no server change)
+
+The Output group of an open trial's bar has a Copy to… button (`#vb-copy`, beside Report… and Export…): the trials list's own copy (`copyTrialsTo`, `POST /api/trials/backup`) for the open trial - its sealed `.db` with its seal, label and exports, to the backup folder or another. It is hidden unless the backup is supported (`GET /api/backup` says `supported`: a PC, not a phone), so a phone's card does not show it.
+
+
+
+---
+
+## 2026-12-12 — the OPC UA library is loaded when first needed (server only: `app/lazyimport.py`, `app/drivers/opcua.py`, `app/sim/plant.py`)
+
+No page or API change. The server's process is 16-20 MB smaller until an OPC UA connection or the simulator starts; the first of those takes ~0.25 s longer, once. Nothing on a phone reads it.
 ---
 
 ## 2026-12-12 — the Numbers button of an open trial is gone (shared `ui/index.html` #viewer-bar, `ui/js/243-trial-head.js`, `240-viewer.js`, css 060; no server change)
