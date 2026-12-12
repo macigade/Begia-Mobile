@@ -18,6 +18,22 @@ can see — an endpoint, a payload, a shared file under `ui/` or `app/`, or a
 bug that would reproduce on the phone — an entry goes here in the same commit
 as the change. Entries say what to *do*, not just what happened.
 
+
+---
+
+## 2026-12-12 — signals with no unit: one axis, or an axis each (shared `ui/js/070-signals.js`, `055-ctxmenu.js`; server `app/routes/bodies.py` AxisGroupBody, `app/signalset_file.py`)
+
+`PUT /api/pane` `axis_groups[<a signal's node id>]` may hold `{ "own": true }`: a signal with no unit given an axis of its own in the chart's Per unit mode (Per unit draws every signal with no unit on one "no unit" axis, as it did; nothing said = that). Kept only while true, beside `off` for a signal alone; carried by signal sets (`charts[...].axis_groups`). An older build ignores the key and draws the one axis. The phone's chart menu and signal menu get the lines through the shared files (Own axis, Share the no-unit axis, No-unit signals: one axis / an axis each) - nothing to do unless the phone has its own copy of the axis rules (`axisLeaders` in `070-signals.js`: a no-unit signal whose id has `own` in its chart's `axis_groups` leads itself in Per unit).
+---
+
+## 2026-12-12 — a calculated signal can be a trigger signal (server: `app/recording/trigger.py`, `calc_rec.py`, `app/routes/recording.py`; no new field, no new endpoint)
+
+The trigger's rows (`signal` / `more[].signal`, the stop's `stop_signal` / `stop_more[].signal`) may hold a calculated signal's node id (`calc:N`) - the Trigger card's signal box listed them already, and a rule on one never fired; now the server works it out from the rings (whether or not its `record` tick is on) and judges it as any signal: a gap (no reading, a bad one, a window not full) is `null` in the trigger frame's `now` / `now_stop` and fires nothing. `PUT /api/trigger` and `POST /api/trigger/arm` answer 422 with `the trigger signal reads X, which is not read (not recorded, not seen) - it can never fire: record or show it, or choose another` for a calculated signal over inputs that are neither recorded nor seen (the phone shows the 422 text as it shows any). The trial it starts has a longer pre-trigger than set by the calculated signal's age (about 0.3 s): `pretrigger_s` in its meta is what it was asked, `pretrigger_actual_s` what it got. Nothing to do on the phone unless its own trigger form hides `calc:` ids - then show them.
+
+
+## 2026-12-12 — Analyse's A/B table of a trial asks for every signal's figures (shared `ui/js/220-analysis-chart.js`, `210-analysis.js`; server `app/recording/blocks.py` range_stats)
+
+`GET /api/trials/<f>/stats?t0_ms&t1_ms&ids=` is unchanged and now answered about twice as fast (same numbers to the last bit); the page asks it for the signals of the table that have no figures yet - a signal ticked after the markers were placed used to keep a dash for lowest / highest / mean - and says "…" while they are on their way. A phone with its own A/B table: ask for the signals shown that you have no figures for, merge the answers, drop an answer for a pair the markers have left.
 ---
 
 ## 2026-12-11 — an opened trial's Export… dialog and a picture of what is shown (shared `ui/js/248-export-choice.js`, `ui/js/249-trial-picture.js`, `ui/css/146-export-choice.css`; server `app/recording/export_csv.py` Choice, `export_dat.py`, `app/routes/exports.py`)
