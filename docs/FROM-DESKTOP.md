@@ -21,6 +21,24 @@ as the change. Entries say what to *do*, not just what happened.
 
 
 
+
+
+
+---
+
+## 2026-12-13 — a quicker read of signals in tiny blocks, and tools/trial_shape.py (server and tool only)
+
+No route, field or page change. `trial_read.decode` fetches a signal's blocks at once and decodes them by columns; the payload is the same to the last bit.
+---
+
+## 2026-12-13 — the fast read covers on-change signals (server only: `app/recording/trial_read.py`, `app/recording/viewer.py`)
+
+No route, field or page change: the same payload, to the last bit, made sooner for a trial whose signals have bad readings, readings with no number, two readings in a millisecond or short blocks.
+---
+
+## 2026-12-13 — the opening's count is honest (server only: `app/recording/viewer.py`, `app/recording/trial_read.py`)
+
+`GET /api/trial-progress/<key>` counts a signal as read when its figures and series are made, not when the quick read gave up on it (the plain read of those signals follows and now counts too). No route, field or page change; a phone's opening box just moves as it should.
 ---
 
 ## 2026-12-12 — Copy to… in an open trial's bar (shared `ui/index.html` #vb-copy, `ui/js/262-backup.js`; no server change)
