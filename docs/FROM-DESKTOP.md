@@ -25,6 +25,12 @@ as the change. Entries say what to *do*, not just what happened.
 
 
 
+
+---
+
+## 2026-12-13 — the I/O check on a chosen PLC (several PLCs; server and page: `app/routes/iocheck.py`, `ioinputs.py`, `pnid.py`, `common.py`, `app/state.py`, `app/links.py`, `ui/js/282-288`)
+
+The Check and Inputs tabs show a PLC chooser (`#ioc-plc`, `#ioi-plc`) only when two or more PLCs are on air. New: `POST /api/iocheck/link {conn}` (the PLC the tabs are on; 409 while a check runs), and the inputs/areas/search/precheck/start payloads carry `link` and `connection` (the PLC's name); a route that takes a PLC away while a check runs on it answers 409 in words. With one PLC the payloads and the screen are as before. A phone with its own Check tab: the same chooser, hidden with one PLC, and the PLC's name on the Inputs tab.
 ---
 
 ## 2026-12-13 — the fast read makes fewer passes (server only: `app/recording/trial_read.py`)
