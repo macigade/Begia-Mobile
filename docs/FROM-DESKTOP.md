@@ -24,6 +24,12 @@ as the change. Entries say what to *do*, not just what happened.
 
 
 
+
+---
+
+## 2026-12-13 — the fast read makes fewer passes (server only: `app/recording/trial_read.py`)
+
+No route, field or page change. A signal whose min or max is a minus zero now says 0.0 in `stats`, as it always did on the plain path.
 ---
 
 ## 2026-12-13 — a quicker read of signals in tiny blocks, and tools/trial_shape.py (server and tool only)
