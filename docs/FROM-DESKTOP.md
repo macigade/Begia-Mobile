@@ -26,6 +26,12 @@ as the change. Entries say what to *do*, not just what happened.
 
 
 
+
+---
+
+## 2026-12-15 — the welcome door can try a PLC again (shared `ui/js/090-doors.js`, `091-welcome.js`; no server change)
+
+Step 2 of the door ("Connect to the PLCs"): a ticked PLC that does not answer keeps Connect on and has its own **Try again** (`welcomeDialPlan(rows, sim, only)`, `welcomeDialHow`: connect / join / reconnect over `/api/connections/*`, all existing routes). The line under the rows no longer says "Nothing is ticked" when PLCs are ticked; a PLC that comes up by itself turns connected on its row and the door closes when every ticked PLC is on air. The phone's and the tablet's door is the same page.
 ---
 
 ## 2026-12-13 — the I/O check on a chosen PLC (several PLCs; server and page: `app/routes/iocheck.py`, `ioinputs.py`, `pnid.py`, `common.py`, `app/state.py`, `app/links.py`, `ui/js/282-288`)
