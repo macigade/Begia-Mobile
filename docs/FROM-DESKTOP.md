@@ -27,7 +27,17 @@ as the change. Entries say what to *do*, not just what happened.
 
 
 
+
 ---
+
+## 2026-12-16 — A and B and their table under a trial's Panes (shared `ui/js/255-panes-ab.js`, `220-analysis-chart.js`, `240-viewer.js`; no server change)
+
+A trial's Panes have A and B (click = A, shift+click = B, or the bar's A / B then a tap on a chart; a finger drags a marker line) and, once marked, Live's A/B table under the charts (`#panes-ab`, `abTableHtml`; the figures from the existing `GET /api/trials/<file>/stats`). The phone and the tablet get the bar. The signal list beside Panes (js/254) is off there by default; the plots are as wide as the room it leaves (`chartsInset`, js/080).
+---
+
+## 2026-12-14 — the signal list beside a trial's Panes (shared `ui/js/254-panes-list.js`, `240-viewer.js`, css/060; no server change)
+
+Panes can show a signal list (`.panes-list`, the View group's `#vb-list` button) - the trial's charts as groups, a tick per signal (hidden signals kept in `localStorage` `trial_hidden:<file>`, keys `i:<id>`), "n of N shown", All / Analog / Digital, a filter, Shown only. It is on by default only where `data-device` is `desktop`; a phone and a tablet get it off until the button is pressed. A signal's menu in a chart's header has Hide in chart / Show in chart.
 
 ## 2026-12-15 — the welcome door can try a PLC again (shared `ui/js/090-doors.js`, `091-welcome.js`; no server change)
 
