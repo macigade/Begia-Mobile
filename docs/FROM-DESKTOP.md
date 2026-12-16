@@ -36,6 +36,12 @@ The lowest and highest between A and B take in the value the signal holds at A (
 
 ---
 
+## 2026-12-16 — a white Picture in every look, "Changed since sealed", report names (shared js/249, 250, 251; no server change)
+
+`xpCompose` (the Picture) prints white with `#1b2630` ink in every look unless the theme is kept; a trial whose `seal_ok` is false gets "Changed since sealed - this file is not as it was recorded" as the second header line. The report's (and the AI report's) file name for a file opened from outside is the trial's name (`trialFileStem`, js/250), not its `~<token>.db`.
+
+---
+
 ## 2026-12-16 — A and B and their table under a trial's Panes (shared `ui/js/255-panes-ab.js`, `220-analysis-chart.js`, `240-viewer.js`; no server change)
 
 A trial's Panes have A and B (click = A, shift+click = B, or the bar's A / B then a tap on a chart; a finger drags a marker line) and, once marked, Live's A/B table under the charts (`#panes-ab`, `abTableHtml`; the figures from the existing `GET /api/trials/<file>/stats`). The phone and the tablet get the bar. The signal list beside Panes (js/254) is off there by default; the plots are as wide as the room it leaves (`chartsInset`, js/080).
