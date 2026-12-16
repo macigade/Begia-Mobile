@@ -30,6 +30,12 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-16 — the A/B figures count the value held at A (shared `ui/js/220-analysis-chart.js`, `180-panes.js`; server `app/recording/samples.py`, `blocks.py`, `calc_trial.py`, `app/assistant/analysis.py`)
+
+The lowest and highest between A and B take in the value the signal holds at A (the reading before A, stamped with A's time); with no reading between A and B they are that held value, not a dash; Live's mean is by time (as a trial's was). The phone's A/B table (the same builder) shows the new figures; `GET /api/trials/<f>/stats` now returns `min`/`max`/`avg` for a window with no reading in it (before: `null`, `t_min_ms`/`t_max_ms` null). A trial chart's time ticks carry the decimals of the zoom (28.041s).
+
+---
+
 ## 2026-12-16 — A and B and their table under a trial's Panes (shared `ui/js/255-panes-ab.js`, `220-analysis-chart.js`, `240-viewer.js`; no server change)
 
 A trial's Panes have A and B (click = A, shift+click = B, or the bar's A / B then a tap on a chart; a finger drags a marker line) and, once marked, Live's A/B table under the charts (`#panes-ab`, `abTableHtml`; the figures from the existing `GET /api/trials/<file>/stats`). The phone and the tablet get the bar. The signal list beside Panes (js/254) is off there by default; the plots are as wide as the room it leaves (`chartsInset`, js/080).
