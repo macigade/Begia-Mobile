@@ -36,6 +36,12 @@ The lowest and highest between A and B take in the value the signal holds at A (
 
 ---
 
+## 2026-12-16 — four small things in a trial's view (shared `ui/js/015-timefmt.js` countNoun, `170-plugins.js`, `240-viewer.js`; no server change)
+
+Counts say "1 event" / "1 signal" (`countNoun(n, one, many)`, js/015); a time axis leaves out a label that would touch the one before it (`timesInPlotLabels`); a trial that lands clears `yEase` and `yZoom` (`openTrial`), so a trial opened over another one draws its own Y range at once; the marks' words are in rows 16 px apart on a plate of the chart's background (`eventNames`). The phone's trial view has all four.
+
+---
+
 ## 2026-12-16 — a white Picture in every look, "Changed since sealed", report names (shared js/249, 250, 251; no server change)
 
 `xpCompose` (the Picture) prints white with `#1b2630` ink in every look unless the theme is kept; a trial whose `seal_ok` is false gets "Changed since sealed - this file is not as it was recorded" as the second header line. The report's (and the AI report's) file name for a file opened from outside is the trial's name (`trialFileStem`, js/250), not its `~<token>.db`.
