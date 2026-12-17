@@ -30,6 +30,12 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-16 — Start and Stop answer at once and say what they are doing (shared `ui/js/010-core.js`, `015-timefmt.js`, `020-api.js`, `230-trial.js`, `260-trials.js`, css `050-trials.css`; server `app/recording/store.py`, `app/routes/recording.py`, `app/push.py`, `app/state.py`, `app/routes/ws.py`, `app/routes/trials.py`)
+
+The `recording` frame (and the `init` frame's `recording_progress`) carries `progress`: `{kind: "start"|"stop", phase, pct, elapsed_s, pre_s}` or null - start phases `preparing`, `writing` (pct), `finishing`; stop phases `ending`, `measuring`, `folding`, `sealing` (pct). While a Start runs there is no `active` trial yet: the frame has `active: null` and `progress.kind == "start"`; the page keeps `recProgress` (js/010) and paints the words (`recProgressWords`, js/015; `paintRecProgress`, js/230): the Start button reads "Starting…" and is off, the trial bar's pill says "Starting… (42 %)" and its file line "Starting… writing the last 5 min (42 %)". Stop: "Stopping…" and "sealing the trial (60 %)". `POST /api/trial/start` now answers when the trial is running (the history is written in a worker thread) and a second Start meanwhile answers 409 "a trial is already starting". A new `after_stop` frame ({file, step: "export"|"backup", state: "running"|"done"|"failed"|"waiting", why}) and `after` on `GET /api/trials` rows put "Exporting CSV…" / "Copying to the backup…" / "CSV export failed" on the trial's row (`trialLateWords`, js/260). The phone needs nothing but the new files: the pill and the file line of its trial bar are the ones above, and its row shows the late-step words after the seal.
+
+---
+
 ## 2026-12-16 — the A/B figures count the value held at A (shared `ui/js/220-analysis-chart.js`, `180-panes.js`; server `app/recording/samples.py`, `blocks.py`, `calc_trial.py`, `app/assistant/analysis.py`)
 
 The lowest and highest between A and B take in the value the signal holds at A (the reading before A, stamped with A's time); with no reading between A and B they are that held value, not a dash; Live's mean is by time (as a trial's was). The phone's A/B table (the same builder) shows the new figures; `GET /api/trials/<f>/stats` now returns `min`/`max`/`avg` for a window with no reading in it (before: `null`, `t_min_ms`/`t_max_ms` null). A trial chart's time ticks carry the decimals of the zoom (28.041s).
