@@ -30,6 +30,12 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-17 — a BEGIA with no licence takes one from the Licence Manager on the network (shared `ui/index.html` lic-net + licdev-net, `ui/js/090-doors.js`, `095-licence.js`; server `app/gates.py`, `app/routes/access.py`, `app/config.py` licence.network)
+
+A PC (not shared, with or without a licence) answers the Licence Manager's `GET` and `POST /api/licence` and nothing else of itself; a stranger gets a shorter `GET` answer (no `holder`, `name`, `id`, `clock_note`, `grace_days`, `start_allowed`) and ten refused licences from one address wait a minute (`429`). The phone is not reached this way - its service listens on the phone only - so nothing changes for the app: its licence screen shows the new line for a PC only (`lic-net` is hidden unless the device is a PC; `licdev-net` is `ov-desktop`), `licenceInfo.network` is a new key of the licence brief, and the licence brief's `holder`/`name`/`id` keys still come to the phone's own page in full. A phone app draws its own licence screen and needs nothing.
+
+---
+
 ## 2026-12-17 — find a chart, and a tighter phone (shared `ui/js/253-chartfind.js` new, `180-panes.js`, `170-plugins.js`; css `140-late.css` (end), `120-phone.css`; no server change)
 
 On a phone or a tablet in Live and in a trial's Panes (from four charts on) `#chart-find` (a fixed button in the chart column's bottom corner) opens `#chart-find-sheet`: a box and the charts that match (`chartFindRows`: name, "#n", the names of the signals in it, js/025 words). A pick scrolls to the chart, unfolds it, and adds `.find-flash` for 1.6 s. The phone draws a window of `chartMaxPanes()` charts from `panesFrom` (was always from the first): a pick of an undrawn chart sets it; `.charts-above` / `.charts-more` carry the buttons that move it. `chartFindLive` (js/180) holds every chart the page may draw. Tighter, phone layout only: `.live-ab-hint` and `.pane-head .pane-count` are not shown, a header shows two readouts and `.ph-restbtn` (+N) (`phoneCapReadouts`), the chart header's buttons and the A/B buttons are `--ph-tap-s` (40 px; the blanket 44 px rule leaves them out), `PHONE_MIN_PLOT` 106 -> 80 and `PHONE_PLOT_FLOOR` 140 -> 96 (two charts to a 375 x 812 screen). tools/phone_check.py knows the 40 px of those controls, a plot of 78 px, and has two new states, find-chart and find-chart-typed. A phone app draws its own: take the search rule (all words, any order, over name, "#n" and signal names) and the window-of-twelve behaviour.
