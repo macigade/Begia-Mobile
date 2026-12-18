@@ -30,6 +30,12 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-18 — a folder's tick in a trial's Analyse list is one click (shared `ui/js/220-analysis-chart.js`; no server change)
+
+`palSetBranch` (the tick of a folder, a chart, an array's parent in the Analyse list) now takes a `back` callback, and `palBranchTick` / `palTickClick` / `palStale` keep a click made while the page was busy from undoing the one before. The question past 100 signals changed words (Put all N signals of 'X' on the chart? Drawing many signals can be slow.). Nothing to do on the phone unless it copies `220` - then take the whole file; the tick handlers must stay `palBranchTick(...)` / `palTickClick(tick)`.
+
+---
+
 ## 2026-12-17 — a signal set names how its PLCs are reached, and a project asks about the PLCs it does not have (shared `ui/js/070-signals.js`, `105-engineering.js` engSetAdd; server `app/setplcs.py` new, `app/signalset_file.py`, `app/signalset_parts.py`, `app/routes/signals.py`, `app/routes/bodies.py`)
 
 The set file's `links[i]` (format 2) carries `conn`: {protocol, host, port, rack, slot}; a set of one PLC (format 1) carries `connection` {..., name}; never a login or a password; an older reader ignores both. `POST /api/signalsets/load` and `/add` take `plcs` {"<place of the PLC in the set>": "add" | "skip" | "use:<a PLC of this project>"} and answer 409 `{need_plcs: true, ask: [{i, name, address, signals, can_add}], mine: [{name, address, on_screen}], matched: [...]}` while a PLC of the set is known to none of the project's; their answers carry `plcs` (what became of each PLC, in words) and `kept` (rows kept with a connection that is not on screen) and, for a Replace that put nothing on the charts, `unchanged: true`. `POST /api/signalsets/import` answers `plcs` [{name, signals, here}]. A phone that loads or adds a set sends the same calls: it needs the question (`setPlcsCall`, `askSetPlcs`) and the box (`setPlcsReport`) of js/070, which it has with the shared files; no phone-only change.
