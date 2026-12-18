@@ -30,6 +30,16 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-17 — a signal set names how its PLCs are reached, and a project asks about the PLCs it does not have (shared `ui/js/070-signals.js`, `105-engineering.js` engSetAdd; server `app/setplcs.py` new, `app/signalset_file.py`, `app/signalset_parts.py`, `app/routes/signals.py`, `app/routes/bodies.py`)
+
+The set file's `links[i]` (format 2) carries `conn`: {protocol, host, port, rack, slot}; a set of one PLC (format 1) carries `connection` {..., name}; never a login or a password; an older reader ignores both. `POST /api/signalsets/load` and `/add` take `plcs` {"<place of the PLC in the set>": "add" | "skip" | "use:<a PLC of this project>"} and answer 409 `{need_plcs: true, ask: [{i, name, address, signals, can_add}], mine: [{name, address, on_screen}], matched: [...]}` while a PLC of the set is known to none of the project's; their answers carry `plcs` (what became of each PLC, in words) and `kept` (rows kept with a connection that is not on screen) and, for a Replace that put nothing on the charts, `unchanged: true`. `POST /api/signalsets/import` answers `plcs` [{name, signals, here}]. A phone that loads or adds a set sends the same calls: it needs the question (`setPlcsCall`, `askSetPlcs`) and the box (`setPlcsReport`) of js/070, which it has with the shared files; no phone-only change.
+
+## 2026-12-18 — a chart row has its own symbol, and its number is small beside it (shared `ui/js/026-chartrow.js` new, `220-analysis-chart.js`, `070-signals.js`, `120-sigtable.js`, `253-chartfind.js`; css `140-late.css` (end); no server change)
+
+`chartRowMark(n)` makes `<span class="ch-mark"><span class="ch-sym"></span><span class="ch-no">n</span></span>`; `chartRowFill(el, n, name)` the mark then `<span class="ch-nm">`; `chartRowSplit("#11 Name")` -> {num, name}. A trial's Analyse list (a chart branch), Live's chart tile head (the mark before the name; an unnamed chart's placeholder is "Chart"), the Signals page's chart rows and the find-a-chart rows use it. A phone app that draws its own lists: the symbol is a mask in the row's ink (a framed trace of 16 x 16: a rectangle x1.5 y2.5 13 x 11 and the line 3.8,10.8 6.4,7.2 8.8,9.4 12.4,5, stroke 1.4), the number 0.8 of the text size, muted, tight beside it, then the name.
+
+---
+
 ## 2026-12-17 — a BEGIA with no licence takes one from the Licence Manager on the network (shared `ui/index.html` lic-net + licdev-net, `ui/js/090-doors.js`, `095-licence.js`; server `app/gates.py`, `app/routes/access.py`, `app/config.py` licence.network)
 
 A PC (not shared, with or without a licence) answers the Licence Manager's `GET` and `POST /api/licence` and nothing else of itself; a stranger gets a shorter `GET` answer (no `holder`, `name`, `id`, `clock_note`, `grace_days`, `start_allowed`) and ten refused licences from one address wait a minute (`429`). The phone is not reached this way - its service listens on the phone only - so nothing changes for the app: its licence screen shows the new line for a PC only (`lic-net` is hidden unless the device is a PC; `licdev-net` is `ov-desktop`), `licenceInfo.network` is a new key of the licence brief, and the licence brief's `holder`/`name`/`id` keys still come to the phone's own page in full. A phone app draws its own licence screen and needs nothing.
