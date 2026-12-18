@@ -30,6 +30,16 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-18 — Live has one time axis (shared `ui/js/180-panes.js` buildRuler / buildTimeCaption / paintTimeCaption / syncRuler, css `140-late.css` end; no server change)
+
+In Live the strip under the charts (`#time-ruler`, a second uPlot) is gone: `buildRuler(true)` in Live now makes a text line (`.time-caption` > `.tc-time`) written from the last chart's own x scale; `syncRuler(min, max)` ignores the ends it is handed there. Analyse and trials build the ruler as before (hidden). A phone copy that reads `time-ruler` for Live: the same line, nothing else to do.
+
+## 2026-12-18 — the corner under Trials: one control height, one-line hints, Load/Save that wait (shared `ui/index.html` (CSV/Grid rows + Config profiles card), `ui/js/070-signals.js` paintProfileButtons, css `140-late.css` end; no server change)
+
+The rows and the profiles card carry `side-fine`; `#btn-profile-load` starts disabled until `#profile-sel` has a value, `#btn-profile-save` until `#profile-name` has text (`paintProfileButtons`, called by `refreshProfiles`). The "everything" chip and the bottom paragraph are gone (their words are tooltips). A phone hides these cards unless Advanced is on, as before - nothing to do unless it copies the markup.
+
+---
+
 ## 2026-12-18 — a folder's tick in a trial's Analyse list is one click (shared `ui/js/220-analysis-chart.js`; no server change)
 
 `palSetBranch` (the tick of a folder, a chart, an array's parent in the Analyse list) now takes a `back` callback, and `palBranchTick` / `palTickClick` / `palStale` keep a click made while the page was busy from undoing the one before. The question past 100 signals changed words (Put all N signals of 'X' on the chart? Drawing many signals can be slow.). Nothing to do on the phone unless it copies `220` - then take the whole file; the tick handlers must stay `palBranchTick(...)` / `palTickClick(tick)`.
