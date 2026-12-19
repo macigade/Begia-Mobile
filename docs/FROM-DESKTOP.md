@@ -30,6 +30,10 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-19 — a seconds box has a unit, s or min: History, Stop after, or after (shared `ui/index.html`, `ui/js/060-setup.js`, `230-trial.js`, css `040-sidebar.css`; no server change)
+
+The owner's bug 11 ("allow me to input stop time in minutes or seconds"). The trigger card's three seconds boxes - History (`#trig-pre`), Stop after (`#trig-duration`) and "or after" (`#trig-maxdur`) - and the command bar's History (`#pretrigger`) have a small `s | min` select beside the number (`<box>-unit`). The number is in the unit shown; **everything stored, sent and read back is still seconds** (`pretrigger_s`, `duration_s` in the trigger's config and `POST /api/trial/start`) - the server and the trial files are unchanged. A value of whole minutes is shown as minutes when the card is filled again (120 s -> `2 min`), 90 s stays `90 s`. The sentence under the card follows (`keeping 5 s of history ... for 2 min`), through `lengthText` (js/015). The unit is locked with its box while a trial records. **On the phone:** the trigger card (Setup / Record) has the same selects, in the card's own style; the phone's trial bar hides the History box and still sends its default in seconds, as before. A phone app that draws its own trigger form sends seconds as it always did - nothing to change.
+
 ## 2026-12-18 — Live has one time axis (shared `ui/js/180-panes.js` buildRuler / buildTimeCaption / paintTimeCaption / syncRuler, css `140-late.css` end; no server change)
 
 In Live the strip under the charts (`#time-ruler`, a second uPlot) is gone: `buildRuler(true)` in Live now makes a text line (`.time-caption` > `.tc-time`) written from the last chart's own x scale; `syncRuler(min, max)` ignores the ends it is handed there. Analyse and trials build the ruler as before (hidden). A phone copy that reads `time-ruler` for Live: the same line, nothing else to do.
