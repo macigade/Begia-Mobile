@@ -30,6 +30,27 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-19 — Engineering-look design picks; two shared effects (`ui/js/070-signals.js` linkBanner, `app/main.py` first-run connection)
+
+Almost all of this is the desktop Engineering look (js/101-105, css/115) and does not reach a phone. Two things do:
+
+- **The link strip** (`linkBanner`, js/070): when nothing ever arrived (`lastAt` 0) it no longer says "The traces are what arrived before." - "No live data: not connected." A phone copy that pins the sentence must follow; the strip also gets a `.never` class (js/030) that only the Engineering look styles.
+- **A new install holds no placeholder PLC.** `app/main.py` carried the endpoint every new install starts with (`FACTORY_ENDPOINT`, opc.tcp://192.168.0.1:4840, no login) into the connections list as a PLC named "192.168.0.1". It no longer does: the list is empty until a PLC is added. An endpoint the user typed, or one with a login, is carried as before. A phone that reads `connections` on a first run gets an empty list.
+
+The context menu (`js/055-ctxmenu.js`) gains an item kind `{ label, sub: [items], search }` (a list beside its row); only the Engineering look's menus use it, every other menu is flat as before.
+
+---
+
+## 2026-12-19 — shorter words on every screen but the Engineering look's (shared `ui/index.html`, `ui/js/*` strings; no server change)
+
+About 60 hints, notes, questions and tooltips are shorter (docs/STANDARD-TEXTS.md "Changed 2026-12-19, texts brief" has each Before - After). Nothing of structure changed: the same elements, ids and controls; some notes now carry the detail as a `title`. A phone copy that pins any of these sentences (the licence door, the phone card's laptop messages, the Options notes) takes the new words.
+
+## 2026-12-19 — a phone's Live: two charts at most, one-line readouts, the left panel's chart tap (shared `ui/js/170-plugins.js` PHONE_PANES / phonePerPage, `070-signals.js` sigTile, `180-panes.js` pane-name, css `120-phone.css` end; no server change)
+
+`PHONE_PANES` is `["2", "1"]` (`phonePanesOf` reads an older "fit"/3/4 as "2"); `phonePageCount(items, budget, overhead, most)` takes the most charts (2 on a phone; lane strips are not charts). A chart's name input on a phone is read-only and visible (`.pane-name.named`); a tap on a tile's name/number in the phone's left panel calls `setDrawer(false)` and `chartFindGo(pane)`. The phone's left panel (`070-signals.js` sigTile, `phoneTilesStart`, `chartHintBind` / `chartHintShow`) lists charts as folded rows (a chart is folded the first time a phone sees it; kept after), a long press shows `#chart-hint` and the lift removes it; `#live-ab-time` in the A/B bar carries the window's clock on a phone (`#time-ruler` is hidden there). The phone's own app copy: take `120-phone.css`'s last blocks whole.
+
+---
+
 ## 2026-12-19 — a seconds box has a unit, s or min: History, Stop after, or after (shared `ui/index.html`, `ui/js/060-setup.js`, `230-trial.js`, css `040-sidebar.css`; no server change)
 
 The owner's bug 11 ("allow me to input stop time in minutes or seconds"). The trigger card's three seconds boxes - History (`#trig-pre`), Stop after (`#trig-duration`) and "or after" (`#trig-maxdur`) - and the command bar's History (`#pretrigger`) have a small `s | min` select beside the number (`<box>-unit`). The number is in the unit shown; **everything stored, sent and read back is still seconds** (`pretrigger_s`, `duration_s` in the trigger's config and `POST /api/trial/start`) - the server and the trial files are unchanged. A value of whole minutes is shown as minutes when the card is filled again (120 s -> `2 min`), 90 s stays `90 s`. The sentence under the card follows (`keeping 5 s of history ... for 2 min`), through `lengthText` (js/015). The unit is locked with its box while a trial records. **On the phone:** the trigger card (Setup / Record) has the same selects, in the card's own style; the phone's trial bar hides the History box and still sends its default in seconds, as before. A phone app that draws its own trigger form sends seconds as it always did - nothing to change.
