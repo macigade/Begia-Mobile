@@ -30,13 +30,6 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
-## 2026-12-23 — value-tag-1: a value tag says the value at the chart's right edge (shared `ui/js/170, 180, 190, 220`; no server change, no layout change)
-
-A phone that takes the shared scripts as they are has nothing to do. For code of its own that draws charts:
-
-- **`axisTagPlugin(sigs, colourOf, readingAt)`** (js/170): with nothing pointed at, a tag says the last value at or before `u.scales.x.max`, never the last one in the data - a held chart is given readings past its window. Pass **`edgeReading`** (js/190) as `readingAt` for a chart of Live's readings; leave it out for a trial, whose points come thinned.
-- **`heldMore(u, sigs, norm, traces)`** (js/190): `traces` are the signals that have a tag, so that a held chart is drawn when only a tag's value changes.
-
 ## 2026-12-23 — page-speed-1: the page draws what is seen and what changed (shared `ui/js/070, 140, 170, 180, 190, 210, 220`; no server change, no layout change)
 
 A phone that takes the shared scripts as they are has nothing to do. For code of its own that touches the charts:
@@ -47,6 +40,23 @@ A phone that takes the shared scripts as they are has nothing to do. For code of
 - **A held chart is drawn when what it shows changes**: `heldDataChanged(u, data, more)` (js/170) goes by the values as well as the times. `more` is what the chart paints besides its traces: `heldMore` (js/190) gives the marks, the strings' words and a normalised trace's span. A plugin that paints something else on a held chart adds it there, or asks for its own `u.redraw(false)`.
 - **Live Analyse is on the shared time grid** with more than one signal. A time in `u.data[0]` may be a slot of the grid and not a reading's own: `gridReadingAt(t, v, x, analysis.u._grid)` gives the reading's time.
 - **All rates at once**: `PATCH /api/signals/bulk {node_ids, rate_ms}` in place of one request a signal; UDP signals left out.
+
+## 2026-12-23 — a file that does not open for a moment is not an empty one (server `app/access/auth.py`, `app/config.py`, `app/iocheck/project.py`, `app/routes/licbox.py`, `netshare.py`, `ioproject.py`, `project.py`, `app/signalset_file.py`; no shared `ui/` file, no layout change)
+
+- **A 503 here means "ask again"**: nothing was written, and `detail` is the sentence to show. New at:
+  - `PUT /api/licence/box/licences/{code}`: the licence the box holds for the device does not open, so it is not known which is newer. Keep the licence and send it again later; it is not a refusal (that stays the 409).
+  - `POST /api/share/set`: who takes the set could not be written down, and the set is not in the answer.
+  - `POST /api/ioproject/open` and `/delete`: the project's files do not open; nothing was opened or deleted.
+  - opening a project (`why` is "held") and taking one off the list: this PC's list of projects does not open.
+- **Signed in stays signed in.** When the server could not read its list of sign-ins, a token it does not know gets the usual 401 until the list opens, and is good again after that. Do not throw the token away at the first 401: ask once more after a few seconds, then ask for the password.
+- **A signal set's answer is always valid JSON**: a number that is none (NaN, an infinity) is left out, in a list it is null.
+
+## 2026-12-23 — a trial holds what happened, and less time on the event loop (server `app/config.py`, `app/main.py` SavedFirst, `app/state.py`, `app/links.py`, `app/recording/*`, `app/routes/connections.py`; no shared `ui/` file, no layout change)
+
+- **An answer comes once its save is on the disk.** `save_config` asked by a request writes its files on one thread, in order, and the answer waits for them; when one fails, the answer is a 500 with the reason in `detail`, as before. In a phone's payload: under pydantic 1 the signal rows are copied the old way (`links._copy`), everything else is the same code. Code of the shell that reads `config.json`, `pc.json` or the project file itself after a save calls `config.saved()` first.
+- **Refused while a trial starts**, not only while it records: the same 409s with the same words.
+- **A page that falls behind has its socket closed** (code 1013) instead of being left without frames: connect again, as after any lost socket.
+- **Text frames** carry every text that changed since the last one, each with its own time; two close together no longer lose one.
 
 ## 2026-12-23 — page-truth-1: A and B from every sample, freshness by the signal's own PLC (`ui/js/017, 030, 040, 070, 076, 120, 130, 170, 210, 220, 240, 247, 255, 260`, `app/recording/viewer.py`)
 
