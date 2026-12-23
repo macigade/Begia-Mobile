@@ -30,11 +30,17 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-23 — reconnect-address-1: Reconnect of a PLC whose address was edited (server `app/state.py`, `app/routes/connections.py`, `app/routes/common.py`; no shared `ui/` file, no layout change)
+
+- **`POST /api/connections/reconnect`** at another address or protocol than the link is on: 409 "stop the trial before changing the connection" while a trial records or starts, 409 "stop the I/O check before changing the connection" while the check reads that PLC. Show `detail`. Otherwise the `signals` frame with `plc_changed` comes first (the entry below), `conn` the PLC's id. At the same address nothing changed, also in a trial.
+- **`POST /api/connect`** with the address and the user the first PLC is on (`plc_endpoint`, `username` of the status) and no password is its Reconnect: when it is a saved PLC (`active_connection`), the server dials it as it is saved now and it keeps its name. Send what was sent before. At an edited address `plc_changed` comes, `conn` "".
+- **`POST /api/connections/leave`** of the first PLC, when the next one's address was edited: two such frames, `{"conn": "<id>", "was": ""}` and then `{"conn": "", "was": "<id>"}`. Taken in order they need no code of their own.
+
 ## 2026-12-23 — value-tag-1: a value tag says the value at the chart's right edge (shared `ui/js/170, 180, 190, 220`; no server change, no layout change)
 
 A phone that takes the shared scripts as they are has nothing to do. For code of its own that draws charts:
 
-- **`axisTagPlugin(sigs, colourOf, readingAt)`** (js/170): with nothing pointed at, a tag says the last value at or before `u.scales.x.max`, never the last one in the data - a held chart is given readings past its window. Pass **`edgeReading`** (js/190) as `readingAt` for a chart of Live's readings; leave it out for a trial, whose points come thinned. It is called with the right and the left edge: a signal that has been bad since before the left edge has no value to say.
+- **`axisTagPlugin(sigs, colourOf, readingAt)`** (js/170): with nothing pointed at, a tag says the last value at or before `u.scales.x.max`, never the last one in the data - a held chart is given readings past its window. Pass **`edgeReading`** (js/190) as `readingAt` for a chart of Live's readings; leave it out for a trial, whose points come thinned. It is called with the right and the left edge: a signal that has been bad since before the left edge has no value to say. On a chart that follows (no `u._heldKey`), a reading past the Y axis - which goes a part of the way at each draw - gives way to the last value drawn.
 - **`heldMore(u, sigs, norm, traces)`** (js/190): `traces` are the signals that have a tag, so that a held chart is drawn when only a tag's value changes.
 
 ## 2026-12-23 — older-curve-1: the `signals` frame says when another PLC is behind a connection (shared `ui/js/020-api.js`; server `app/state.py`, `app/routes/connections.py`, `app/routes/ws.py`)
