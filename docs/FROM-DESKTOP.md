@@ -30,6 +30,21 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-23 — value-tag-1: a value tag says the value at the chart's right edge (shared `ui/js/170, 180, 190, 220`; no server change, no layout change)
+
+A phone that takes the shared scripts as they are has nothing to do. For code of its own that draws charts:
+
+- **`axisTagPlugin(sigs, colourOf, readingAt)`** (js/170): with nothing pointed at, a tag says the last value at or before `u.scales.x.max`, never the last one in the data - a held chart is given readings past its window. Pass **`edgeReading`** (js/190) as `readingAt` for a chart of Live's readings; leave it out for a trial, whose points come thinned. It is called with the right and the left edge: a signal that has been bad since before the left edge has no value to say.
+- **`heldMore(u, sigs, norm, traces)`** (js/190): `traces` are the signals that have a tag, so that a held chart is drawn when only a tag's value changes.
+
+## 2026-12-23 — older-curve-1: the `signals` frame says when another PLC is behind a connection (shared `ui/js/020-api.js`; server `app/state.py`, `app/routes/connections.py`, `app/routes/ws.py`)
+
+A phone that takes the shared scripts as they are has nothing to do. Code of its own that keeps readings by signal id has:
+
+- **`{"type": "signals", ..., "plc_changed": {"conn": "", "was": ""}}`**. `conn` is the connection that has another PLC now: "" the first, else the id in the keys (`@id:...`). Drop every reading, string and string history held under that connection's keys BEFORE taking the list, and what was calculated from them. Not `udp:` keys. The frame comes before the new PLC's first reading.
+- **`was`** not empty: the PLC with that id takes the place, and its keys lose their `@id:`. Move what is held under `@was:X` to `X`.
+- A `signals` frame without `plc_changed` is the same PLC: keep what is held.
+
 ## 2026-12-23 — page-speed-1: the page draws what is seen and what changed (shared `ui/js/070, 140, 170, 180, 190, 210, 220`; no server change, no layout change)
 
 A phone that takes the shared scripts as they are has nothing to do. For code of its own that touches the charts:
