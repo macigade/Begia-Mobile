@@ -30,6 +30,16 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-23 — page-speed-1: the page draws what is seen and what changed (shared `ui/js/070, 140, 170, 180, 190, 210, 220`; no server change, no layout change)
+
+A phone that takes the shared scripts as they are has nothing to do. For code of its own that touches the charts:
+
+- **A chart out of view is not drawn** (`c.off`, js/190 `watchCharts`, an IntersectionObserver on `#charts`). Its `u.scales.x`, data and canvas can be old: read the window with **`chartX(c)`**, and call **`chartCatchUp(c)`** before taking its picture, its data or holding it.
+- **`redraw(auto, only)`**: `only` is a Set of charts to draw and nothing else. A page that was visible and is hidden (`pageAway()`) draws nothing until `visibilitychange`; a WebView that never reports itself visible draws as before.
+- **`updateAnalysis(auto)`**: `auto` for a data frame, which the draw budget may hold back; without it, it draws at once. Nothing is painted by a resize to the same size any more: new data needs `u.redraw(false)` or `setScale`.
+- **Live Analyse is on the shared time grid** with more than one signal. A time in `u.data[0]` may be a slot of the grid and not a reading's own: `gridReadingAt(t, v, x, analysis.u._grid)` gives the reading's time.
+- **All rates at once**: `PATCH /api/signals/bulk {node_ids, rate_ms}` in place of one request a signal; UDP signals left out.
+
 ## 2026-12-23 — page-truth-1: A and B from every sample, freshness by the signal's own PLC (`ui/js/017, 030, 040, 070, 076, 120, 130, 170, 210, 220, 240, 247, 255, 260`, `app/recording/viewer.py`)
 
 What the phone sees or must follow:
