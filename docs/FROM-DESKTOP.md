@@ -30,6 +30,13 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-23 — value-tag-1: a value tag says the value at the chart's right edge (shared `ui/js/170, 180, 190, 220`; no server change, no layout change)
+
+A phone that takes the shared scripts as they are has nothing to do. For code of its own that draws charts:
+
+- **`axisTagPlugin(sigs, colourOf, readingAt)`** (js/170): with nothing pointed at, a tag says the last value at or before `u.scales.x.max`, never the last one in the data - a held chart is given readings past its window. Pass **`edgeReading`** (js/190) as `readingAt` for a chart of Live's readings; leave it out for a trial, whose points come thinned.
+- **`heldMore(u, sigs, norm, traces)`** (js/190): `traces` are the signals that have a tag, so that a held chart is drawn when only a tag's value changes.
+
 ## 2026-12-23 — page-speed-1: the page draws what is seen and what changed (shared `ui/js/070, 140, 170, 180, 190, 210, 220`; no server change, no layout change)
 
 A phone that takes the shared scripts as they are has nothing to do. For code of its own that touches the charts:
