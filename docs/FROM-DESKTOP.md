@@ -30,6 +30,18 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-23 — page-truth-1: A and B from every sample, freshness by the signal's own PLC (`ui/js/017, 030, 040, 070, 076, 120, 130, 170, 210, 220, 240, 247, 255, 260`, `app/recording/viewer.py`)
+
+What the phone sees or must follow:
+
+- **`GET /api/trials/<file>/stats`**: each signal's stats gain **`at_t0`** and **`at_t1`**, the value held at the earlier and the later end of the range, from every sample (null: none yet, or a gap). Use them for A, B, delta and rate: the drawn points are a thinned min/max copy and can be off by more than the noise. With one marker ask with `t0_ms = t1_ms`. An older server leaves them out: fall back to the drawn value. The page asks 80 ms after a marker rests and shows the drawn value until then.
+- **Freshness** (`readingAge`, js/070) goes by the signal's own link (`plcHolds(sig)`, js/017), not `status.protocol` and `status.unsubscribed`, which are the first PLC's. `plcListed("missing" | "unsubscribed")` is the union over `status.links`. A phone that reads the two top-level fields has the same fault with a second PLC.
+- **An overlaid trial's signal** is found by `node_id` first, then by a name only one signal has (`trialMate`, js/240). What is carried to the next trial (ticks, fixed ranges, shared axes) goes by `node_id` (`anCarry`, js/210), never by the trial's own signal number.
+- **Lists**: "all shown" means the rows shown. The Trials filter hides by the class `hidden`, so test that and not `style.display`.
+- **Badges**: `axisTagPlugin(sigs, colourOf)` (js/170) uses the colour function it is given.
+
+Nothing new to lay out. The rest of the job is the desktop Engineering look (js/101, js/105).
+
 ## 2026-12-19 — Engineering-look design picks; two shared effects (`ui/js/070-signals.js` linkBanner, `app/main.py` first-run connection)
 
 Almost all of this is the desktop Engineering look (js/101-105, css/115) and does not reach a phone. Two things do:
