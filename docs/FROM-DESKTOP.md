@@ -42,6 +42,34 @@ What the phone sees or must follow:
 
 Nothing new to lay out. The rest of the job is the desktop Engineering look (js/101, js/105).
 
+## 2026-12-23 — calculated signals: windows worked out from their own readings, two limits, one new refusal (shared `ui/js/075-calc.js`, `tests/vectors/calc.json`; `app/calc.py`)
+
+A phone that takes `ui/js/075-calc.js` as it is has nothing to do. A copy of its own of the evaluator must follow, and `tests/vectors/calc.json` has the cases:
+
+- **average / rms** (`calcWindow`) **and derivative(x, seconds)** (`calcSlope`, blocks of the window's length + 1): no running sum that takes off what leaves - one huge reading spoiled every value after it. The steps are cut in blocks of the window's length; a window is the last block's sum from there to its end plus this block's so far. The same bits as the server's.
+- **`calcParse` refuses** more than 50 brackets, functions, signs, nots or powers inside one another ("nested too deep (at most 50)", at the one that passes it), a tree more than 500 deep ("too many operations in a row (at most 500)"), and a function of time in a formula with no signal ("integral() needs a signal in the formula"). A saved formula of that kind loads and has no values.
+- **Adding a set** (`POST /api/signalsets/load` mode "add", `/add`, `/store`): a calculated signal whose calc:N is a different one's in the target comes in under a new calc:N. `skipped` names the target's ids - read them, and the signals frame, never the set's own ids, for where a calculated signal went. One added without the calculated signal it reads may have an input with id "" and its name: a missing input, shown as one whose signal is gone.
+- Over OPC UA `index.state` can be "partial" also when a folder could not be browsed, not only past 150,000 nodes; the search's `truncated` is true with it.
+
+## 2026-12-23 — small defects of the page (shared `ui/js/020-api.js`, `090-doors.js`, `096-update.js`, `185-steps.js`, `248-export-choice.js`, `249-trial-picture.js`, `251-aireport-doc.js`, `289-ioproject.js`, `295-pnid.js`; no server change)
+
+No new element, id or word. What a phone sees:
+
+- **The socket closes** (`ws.onclose`, js/020): each entry of `status.links` goes to "disconnected" with `status.state`. Before, only the state did, so with two or more PLCs the page went on reading as connected. The next status frame brings the links back; the I/O check's PLC trees are read again then, as they always were with one PLC.
+- **The sign-in door** (`showAuthDoor`, js/090) fills in the name, clears the message and takes the focus only when it opens or says something new - not at every refusal of the socket (6 s), which took the phone's keyboard away from the name.
+- **Download and install** (`updInstall`, js/096) is enabled again once `BegiaShell.installFromUrl` has been called, so a dismissed install question can be asked again. Nothing to change in the shell.
+- Cancel on the I/O project's two questions does nothing (js/289); a step's length is rounded before it is split into minutes (js/185).
+
+---
+
+## 2026-12-23 — safety and data-loss fixes (server `app/recording/layers.py` new, `app/routes/connections.py`, `ioproject.py`, `signals.py`, `app/push.py`; shared `ui/js/140-connections.js` cvSave, `295-pnid.js` pnSave; no layout change)
+
+- **A saved connection's password** (`POST /api/connections`): from another device than the PC itself, a changed host, port or protocol with an empty password drops the saved one; the answer has a new `note` ("the PLC's address changed: type its password again") and the page's toast adds it. A phone copy that shows its own toast should add `note` too.
+- **New refusals**, each with its sentence in `detail`: 409 for a trial's marks, calculated signals or AI conversations while their file does not open; 422 for a `ymin`/`ymax` (signal, chart) or a trigger value that is not a finite number; 400 for an I/O project handed over with an id BEGIA does not make.
+- **The `notice` frame after a stop** also comes when the last samples could not be written, or the end of the trial or its seal: same frame, new words.
+- **An I/O project's share** (`POST /api/ioproject/share`): `records` stays the body's last key. The proof before it is checked first, and a body over 512 KB before `records` is refused (413). A "give" carries at most 44 MB of records; the rest goes at the next share.
+- **P&ID**: the review is sent at once when another drawing is opened or the panel closed.
+
 ## 2026-12-19 — Engineering-look design picks; two shared effects (`ui/js/070-signals.js` linkBanner, `app/main.py` first-run connection)
 
 Almost all of this is the desktop Engineering look (js/101-105, css/115) and does not reach a phone. Two things do:
