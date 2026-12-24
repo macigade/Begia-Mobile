@@ -30,6 +30,20 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-24 — backfill-silence-1: the start-up points of `/ws` hold what a signal is held at (server: `app/hub.py`, new `app/thin.py`, `app/routes/ws.py`, the trial's readers; no shared page file, no layout change)
+
+A phone that takes the shared scripts and `app/` as they are has nothing to do; **take the new file `app/thin.py` with the others**, the hub does not start without it. Code of its own:
+
+- **`backfill` in the `init` frame** keeps its shape, `[[t_ms, value or null], ...]`, stamps rising, about as many points as before. Besides each stretch's lowest and highest it now has the last reading before a silence, good or null. Hold a point's value until the next point.
+- **Gaps**: a signal with a few has every one of them, from its first null to the first good reading after it, one null each: do not take the number of nulls for the number of bad readings. With very many gaps, not each is sent, but a null sent is a gap until the next point.
+
+## 2026-12-24 — trial-unknown-1: a lost link is a gap in a trial's charts (shared `ui/js/210, 220, 222, 240, 241, 242, 251`; no server change, no layout change)
+
+- **`js/210 trialDrawn`, `trialSeries`**: the line of a trial's signal stops at the loss and goes on at the end of each stretch of the trial's `unknown` (GET `/api/trials/<file>`, of `calc-data` for the calculated ones: `[[from_ms, to_ms or null]]` by signal id). A reading stamped inside a stretch is not drawn in it and is the value held from its end. A signal sent thinned holds at the loss, from the stretch's end and to the trial's end, by the readings the server keeps for that (nan-dash-1 below); not before a bad reading, since the point before one need not be the last reading. The page's own rule from the words of the marks (`js/241 trialOutages`) is gone: `trialUnknown`, `trialReadings` in its place.
+- **`js/240 sigStats`**: figures of 0 readings are the server's where it has any, and none otherwise.
+
+---
+
 ## 2026-12-24 — nan-dash-1: an invalid number is a gap, not dropped (server: every driver, `app/hub.py`, the trial's readers, the I/O check; shared `ui/js/010, 070, 116, 170, 190, 240, 251, 286`, `ui/splash.js`; no layout change)
 
 A phone that takes the shared scripts as they are has nothing to do. Code of its own:
