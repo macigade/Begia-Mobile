@@ -30,6 +30,39 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-23 — trial-held-ask-1: what a signal held in a zoomed window of a thinned trial (new shared `ui/js/222-window-held.js`; `ui/index.html`, `ui/js/102, 114, 170, 185, 220, 240`; no server change, no layout change)
+
+- A phone that takes the shared scripts takes the new one too: `ui/index.html` loads it after `js/221`. It calls `GET /api/trials/<file>/stats?t0_ms&t1_ms&ids`, which is there since the A/B figures.
+- **When it asks**: 200 ms after the last change of a trial chart's window, one request for all the charts of a trial that show the same window. Only for signals the server thinned (`stats[id].n` more than the points sent) without a point in the window. Not in a gap, not where the link was down, not past the trial's end. A window's answer is kept (40 windows a trial); one that failed is not asked again for that window.
+- **What it draws**: no reading in the window (`n` 0): `at_t0`, flat. A signal drawn as a line, with a point on both sides, stays as it was. Readings in it: `at_t0`, `min` and `max` at their times, `at_t1`. One drawn as a line goes through `min` and `max` alone while it has points on both sides. One in steps is drawn only where the answer says every reading (as many as `n`, the last of them `at_t1`): else a short pulse would stay on to the edge. `n_bad` over 0: as before, for the answer does not say when. `at_t0` null and no reading: a gap.
+- The points are in the chart's own table while it shows that window (`u._winAsk`; `u._winAsk.base` is the table without them) and go out when the x scale gets another. Code of its own that reads `u.data[0]` for a trial's first and last time takes `u._winAsk.base` where there is one.
+
+## 2026-12-23 — outage-truth-1: a trial's answer has `outages`, the list its exports use (server `app/recording/export_csv.py`, `viewer.py`; no page change)
+
+A phone that takes the shared scripts as they are has nothing to do. Code of its own that reads `GET /api/trials/<file>` can use:
+
+- **`outages`: `[[lost_ms, back_ms, mark_ms, conn]]`**, in time order, the times as `started_ms` and the events are. `back_ms`: the reading that shows the connection was back; `mark_ms`: when BEGIA noted "link restored", later by up to a few seconds. In an outage that lasts to the end of the trial `mark_ms` is `null`, and `back_ms` too where no reading came after it. `conn`: "" the first PLC, else the id in the keys (`@id:...`). No outage: no key. It is worked out from the file as it is read, so an older trial has it too.
+- **`unknown`: `{"<signal id>": [[from_ms, to_ms], ...]}`**, the keys those of `series`: when a signal is not known because of a lost link, `from_ms <= t < to_ms`; `to_ms` `null`: to the end of the trial. Only signals that have any. It is where the signal's cells of the CSV are empty - strings, the fast channel and calculated signals included -, so a page needs no rule of its own. Do not draw a line across it. `GET /api/trials/<file>/calc-data` has it for the calculated signals it answers with.
+
+## 2026-12-23 — trial-truth-1: a trial's answer has `link_log`, and each series ends with the last reading (server `app/recording/store.py`, `viewer.py`, `trial_read.py`; no page change)
+
+A phone that takes the shared scripts as they are has nothing to do. Code of its own that reads `GET /api/trials/<file>` can use:
+
+- **`link_log`: `[[t_ms, up, conn]]`**, in time order: 1 the connection to that PLC was up, 0 down; `conn` "" the first PLC, else the id in the keys (`@id:...`). In a trial recorded from now on the first row of each recorded PLC is at the trial's first moment (the pre-trigger's start), up or down. An older trial has only the changes during it. Without a single row the key is missing: nothing is known, which is not the same as "it was up". The times are the trial's own, as `started_ms` and the events are.
+- **`series[id]`** ends with the signal's last reading (`null` where the PLC marked it bad), so it can be one point longer than before. It can have the time of the point before it.
+
+## 2026-12-23 — trial-axis-1: a trial's Y axes, a signal that only holds its value, a blank time label (shared `ui/js/015, 170, 220, 240, 241`; no server change, no layout change)
+
+- **A trial's Y range arrives** (`js/170 settledRange`, `settleStop`; used in `js/220 anChartBuild`, so Combined and Panes): a range went 28 % of the way at each draw, and a trial's chart is drawn once for a change. It is now drawn on, a frame at a time, until every range is the one of what it shows: at most 0.3 s, and stopped when the chart is taken away. The way is kept on the chart (`u._settle`), not in `yEase`, which is Live's alone now. A phone that draws a trial with code of its own: the same, or the true range at once. Never one eased step alone.
+- **A trial's line is drawn where its value was held** (`js/210 trialDrawn`, in `trialSource().series` and `valueAt`): the drawn points are the readings and some made ones. A value holds up to a bad reading and, after the last reading, up to `stopped_ms`; a trial without it (recording, or cut short) has no such end line. Neither goes past the moment the link was lost. The outages are read from BEGIA's own marks (`js/241 trialOutages`: `marks` with `own` false, "link lost (why)" / "link restored", with several PLCs "link lost, <PLC> (why)" / "link restored, <PLC>" for the signals of that PLC; none for the fast channel). A signal the server sent thinned (`stats.n` more than its points) gets no held line: its last point need not be its last reading. The made points have no dot (`madeAt`, `js/170 pointsOfReadings`).
+- **A gap goes on to the signal's own next point** (`js/170 joinGaps`: after `uPlot.join`, the rows from a null up to that signal's next point are null too, for a trial's charts). With several signals in a chart uPlot ended it at the next row of any of them.
+- **The Y range takes in what a signal holds in the window** (`js/170 heldInWindow`, `drawnInWindow`): beside the points there, the level a line in steps comes in with, or, drawn as a line, where it crosses the window's two edges. With no point in the window it was 0 to 1, and a step's first level was off the plot.
+- `js/015 rulerLabels`: a tick given as null has the label null (it was read as 1970, `:00`).
+
+## 2026-12-23 — held-window-1: a held Analyse made again keeps its window (shared `ui/js/220`; no server change, no layout change)
+
+A phone that takes the shared scripts as they are has nothing to do. Code of its own that makes a held chart of Live's readings again: take the window on screen from the chart before it goes, and give it to the new one before it is first drawn (`anHeldKeep`, `updateAnalysis`). A new uPlot has no window. The last one up to the newest reading is only for a chart that was never drawn. A zoomed trial in Combined is the same: its zoom goes to the new chart, its strings' strip and the ruler. Not zoomed, it is made again whole. **Reset zoom is `buildAnalysisChart(true)`**, the one call that lets the window go. (A trial's Y ranges: see trial-axis-1 above.)
+
 ## 2026-12-23 — reconnect-address-1: Reconnect of a PLC whose address was edited (server `app/state.py`, `app/routes/connections.py`, `app/routes/common.py`; no shared `ui/` file, no layout change)
 
 - **`POST /api/connections/reconnect`** at another address or protocol than the link is on: 409 "stop the trial before changing the connection" while a trial records or starts, 409 "stop the I/O check before changing the connection" while the check reads that PLC. Show `detail`. Otherwise the `signals` frame with `plc_changed` comes first (the entry below), `conn` the PLC's id. At the same address nothing changed, also in a trial.
