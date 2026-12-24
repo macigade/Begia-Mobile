@@ -30,6 +30,19 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-24 — nan-dash-1: an invalid number is a gap, not dropped (server: every driver, `app/hub.py`, the trial's readers, the I/O check; shared `ui/js/010, 070, 116, 170, 190, 240, 251, 286`, `ui/splash.js`; no layout change)
+
+A phone that takes the shared scripts as they are has nothing to do. Code of its own:
+
+- **Live**: a reading that is no number (NaN, infinite) comes as `[t_ms, null]`, as one the PLC marked bad always did. It was not sent before. Draw a gap and show a dash for the value, never the last good one and never 0.
+- **`GET /api/trials/<file>`**: `null` in `series` for such a reading, `stats` counts it in `n_bad` and ends the value before it there, so `avg` can differ from before for a trial that holds any. **`/stats`**: `at_t0` / `at_t1` are `null` where the signal was in a gap then.
+- **A series sent thinned** (`stats[id].n` more than its points) now also has, besides each bucket's lowest and highest: the first good reading after a gap and the last row of a bucket with a gap; the last reading before a silence longer than the trial's length over the number of buckets; the last reading before each stretch of `unknown`, and the one in force at its end, at its own time (it can lie inside the stretch). So it can have more points than before, and more than `max_points` in a signal with many gaps.
+- **The I/O check**: a row can have `gap: true` while its input reads no number: show a dash under Now. `last` keeps the last number read, for the comparison after. The key is missing otherwise. A row is sent again when it changes, and that is not an event: do not announce it. The watch's `GET /api/watch` has `value` "" for the row that moved last while it reads no number: show a dash.
+- **The value tag at a chart's right edge** (`js/190 edgeGap`, `js/170 axisTagPlugin`): "—" at the height of the last value while the newest reading is null.
+- **A CSV or live export opened on the phone**: the comment lines read "marked bad or with no number" (they were "marked bad").
+
+---
+
 ## 2026-12-24 — live-last-reading-1: a live signal that goes quiet is held at the value last read (shared `ui/js/170, 180, 190, 220`; no server change, no layout change)
 
 - **`js/190 thinForPixels`, `thinToGrid`**: a pixel column with no reading in the column after it (on the grid also the newest one) keeps its last reading beside its lowest, highest and first gap. On the grid it stands at 11/12 of the column; `js/220 gridReadingAt` finds it back. A signal that goes on being read has no point more.
