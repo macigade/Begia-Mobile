@@ -30,6 +30,11 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-24 — live-last-reading-1: a live signal that goes quiet is held at the value last read (shared `ui/js/170, 180, 190, 220`; no server change, no layout change)
+
+- **`js/190 thinForPixels`, `thinToGrid`**: a pixel column with no reading in the column after it (on the grid also the newest one) keeps its last reading beside its lowest, highest and first gap. On the grid it stands at 11/12 of the column; `js/220 gridReadingAt` finds it back. A signal that goes on being read has no point more.
+- **`js/170 pointsOfLive(sig)`** instead of `pointsFor()` for the traces of a live chart: with Points on, dots only where the store has a reading. A chart of Live has its grid in `u._grid`, as Analyse on Live had.
+
 ## 2026-12-24 — page-boot-1: nothing of the page runs before its last script is in (new shared `ui/js/005-page-gate.js`, the first script; `ui/index.html`, `ui/js/090, 100, 190, 270`; no server change)
 
 A phone that takes the shared page as it is has nothing to do; `ui/boot.html` is as it was, `ui/splash.js` (the boot page plays it too) listens for the page being seen on the window now. To know:
