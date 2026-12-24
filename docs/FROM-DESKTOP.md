@@ -30,6 +30,22 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-24 — page-boot-1: nothing of the page runs before its last script is in (new shared `ui/js/005-page-gate.js`, the first script; `ui/index.html`, `ui/js/090, 100, 190, 270`; no server change)
+
+A phone that takes the shared page as it is has nothing to do; `ui/boot.html` is as it was, `ui/splash.js` (the boot page plays it too) listens for the page being seen on the window now. To know:
+
+- Until the page's DOMContentLoaded a tap, a key and a scroll do nothing, timers and answers wait, and the socket is not open yet. A shell that calls page functions itself while the page loads is not held back: call them after `onPageFinished`, as before.
+- The welcome waits for the server's first status frame, 5 s at most, before it shows the door or goes: on a slow device the door came up although BEGIA was connected.
+- A script of the phone's own in `index.html` goes after `js/005-page-gate.js`; what it starts at load that later scripts must be there for: `pageWhen(fn)`.
+
+---
+
+## 2026-12-24 — live-join-1: a bad value in a live chart is a gap to that signal's next good reading (shared `ui/js/170, 190, 220`; no server change, no layout change)
+
+- **`js/170 joinGaps` is Live's join too** (`js/190 redraw`, `js/220 updateAnalysis` and `anChartBuild`): after `uPlot.join` the rows from a null up to that signal's next own point are null. uPlot ends a gap at the next row of the table, and with several signals that is another signal's. Only the columns of signals with a null among their own points are walked, as Live joins at every draw.
+- **`js/190 holdToGap`** (in `liveSeries` and `js/220 updateAnalysis`): before a null a point 1 ms earlier with the value held, where the reading before it is more than a pixel away; an overflow of an mA signal counts as a gap too. uPlot blanks from the reading before the null on. As `js/210 trialDrawn` does for a trial. A series without a null comes back as it is.
+- Code of its own that reads a live chart's joined table finds null (not undefined) at the other signals' rows inside a gap.
+
 ## 2026-12-23 — trial-held-ask-1: what a signal held in a zoomed window of a thinned trial (new shared `ui/js/222-window-held.js`; `ui/index.html`, `ui/js/102, 114, 170, 185, 220, 240`; no server change, no layout change)
 
 - A phone that takes the shared scripts takes the new one too: `ui/index.html` loads it after `js/221`. It calls `GET /api/trials/<file>/stats?t0_ms&t1_ms&ids`, which is there since the A/B figures.
@@ -43,6 +59,7 @@ A phone that takes the shared scripts as they are has nothing to do. Code of its
 
 - **`outages`: `[[lost_ms, back_ms, mark_ms, conn]]`**, in time order, the times as `started_ms` and the events are. `back_ms`: the reading that shows the connection was back; `mark_ms`: when BEGIA noted "link restored", later by up to a few seconds. In an outage that lasts to the end of the trial `mark_ms` is `null`, and `back_ms` too where no reading came after it. `conn`: "" the first PLC, else the id in the keys (`@id:...`). No outage: no key. It is worked out from the file as it is read, so an older trial has it too.
 - **`unknown`: `{"<signal id>": [[from_ms, to_ms], ...]}`**, the keys those of `series`: when a signal is not known because of a lost link, `from_ms <= t < to_ms`; `to_ms` `null`: to the end of the trial. Only signals that have any. It is where the signal's cells of the CSV are empty - strings, the fast channel and calculated signals included -, so a page needs no rule of its own. Do not draw a line across it. `GET /api/trials/<file>/calc-data` has it for the calculated signals it answers with.
+- **The figures leave those stretches out too** (2026-12-24): `GET /api/trials/<file>/stats` and the trial's `stats` count nothing of them - not in `avg`, `min`, `max`, `n` or `n_bad` -, and `at_t0` / `at_t1` are `null` where that end lies in one. A window inside one has `n` 0 and `null` for all; one that begins in one can have `at_t0` `null`, `n` 0 and still a `min`, `max` and `avg`: what the signal holds once it is known again. A trial without a lost link answers as before.
 
 ## 2026-12-23 — trial-truth-1: a trial's answer has `link_log`, and each series ends with the last reading (server `app/recording/store.py`, `viewer.py`, `trial_read.py`; no page change)
 
