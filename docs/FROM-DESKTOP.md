@@ -30,6 +30,14 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-26 — calc-input-unseen-1 (server: `app/state.py`, `app/hub.py`, `app/links.py`, `app/push.py`, `app/recording/calc_rec.py`, `trigger.py`, `app/routes/signals.py`, `common.py`, `recording.py`; no page file, no layout change, no new word)
+
+A phone that takes `app/` as it is has nothing to do. No route is new or gone, no payload has a new field. What a client of its own can see:
+- `PATCH /api/signals` with `seen: false` answers as before and the signal is `seen: false` for every page. It still has readings while a running trial's calculated signal or an armed trigger needs it, and none from then on. A client that draws by `active` or `seen` shows nothing of it.
+- an armed trigger is not disarmed any more because a signal of its rule was hidden. With Recorded switched off it is, as before.
+- a recorded calculated signal whose input was not read when the trial began has no values from the time that input was last read until it is shown again (they were the last value ever read, good).
+The phone's and the classic look have no control that sets `seen`; only the Engineering look's tree does.
+
 ## 2026-12-26 — tls-finds-1 (server: `app/net/tls.py`, `app/access/auth.py`, `pageshare.py`, `state.py`; no page file, no layout change, no new word)
 
 A phone that takes `app/` as it is has nothing to do. No route is new or gone. What a client of its own can see:
