@@ -30,6 +30,20 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-26 — tls-finds-1 (server: `app/net/tls.py`, `app/access/auth.py`, `pageshare.py`, `state.py`; no page file, no layout change, no new word)
+
+A phone that takes `app/` as it is has nothing to do. No route is new or gone. What a client of its own can see:
+- a PC whose name has a letter outside plain ASCII answers on HTTPS now. Its certificate names it in the A-label form (`xn--...`), beside its addresses. Reach it by an address or by that form. The authority is made as before; a phone that trusts one goes on trusting it.
+- where the authority's key did not belong to its certificate (a cut in the middle of making it), the authority is made anew when a server certificate has to be signed: the phone is asked to trust the new one, as after the key was deleted.
+- `devices` in the sharing's payload (this PC only) lists only sessions that are good now.
+
+## 2026-12-26 — calc-window-1 (server: `app/calcstream.py`, new `app/calclong.py`, `app/hub.py`, `app/recording/calc_rec.py`, `store.py`, `trigger.py`, `app/routes/recording.py`; no page file, no layout change, no new word)
+
+A phone that takes `app/` as it is takes the new file `app/calclong.py` with it; nothing else to do. No route is new or gone, no field changed. What a client of its own can see:
+- a trial that records a calculated signal over a long window starts at once; that signal's rows from before the start are in the file with one of the first flushes, not in the answer to the start. They are all there after the stop. A stop waits for them two minutes at most: is the look-back not at its end by then (only a formula without an end), the calculated signals of that trial have no rows in the file, as one that could not be worked out while recording.
+- POST `/api/trigger/arm` for a trigger on such a signal answers when its value is there, as before, but the other requests are answered meanwhile. After a PLC comes back its mark beside the condition is empty until then.
+- `app/calc.py` and the page's `js/075-calc.js` are untouched: a formula means what it meant.
+
 ## 2026-12-26 — beside-sim-1 (server: `app/routes/connections.py`, `app/state.py`, `links.py`, `push.py`, `app/drivers/opcua.py`, `app/drivers/s7plus/driver.py`; no page file, no layout change, no new word)
 
 A phone that takes `app/` as it is has nothing to do. No route is new or gone. What a client of its own can see:
