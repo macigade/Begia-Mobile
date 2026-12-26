@@ -30,6 +30,53 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-25 — several-plcs-finds-1: each PLC keeps its own signals (server: `app/config.py`, `links.py`, `state.py`, `app/routes/common.py`, `connections.py`, `signals.py`; no page file, no layout change)
+
+A phone that takes `app/` as it is has nothing to do. No route is new or gone. What a client of its own can see:
+- POST `/api/connections/connect`: when the PLC names a signal set, `signal_set` (`set`, `loaded`, `why`) comes as before; the list on screen is that set's or empty, never the PLC's before it. A new `why`: "it was made on another PLC".
+- POST `/api/connections/join` can be followed by a `trigger` and a `panes` message: conditions and chart settings that waited for this PLC are back.
+- The `signals` message comes once more when the index of a PLC beside the first is done.
+- `config.json` has one new key, `beside` ({} when nothing waits). A project whose lists were mixed up is put right when it is read (`config.rows_to_their_plc`).
+
+## 2026-12-25 — gain-resubscribe-1: a changed gain or offset takes effect at once (server: `app/state.py`, `app/hub.py`, `app/routes/signals.py`, `app/routes/iocheck.py`, `app/routes/ws.py`, both PLC drivers; no page file, no layout change)
+
+- After PATCH `/api/signals` or `/api/signals/bulk` with a `gain` or `offset`, the signal's last value comes once more in a `data` message, one millisecond later, with the new gain. The curve a page has drawn before stays as it was until the page is loaded again.
+- A reading whose number cannot be worked back (it came while the gain was 0) is a gap: `null` in a `data` message, as every other gap.
+
+## 2026-12-25 — opcua-text-1: a text that is not UTF-8 (server: `app/hub.py`, new `app/plaintext.py`, `app/iocheck/rules.py`; no page file, no layout change, no new word)
+
+Nothing to do. A text signal's value can hold "�" where the PLC sent a byte that is no UTF-8. `app/plaintext.py` is a new file: it goes with `app/`.
+
+## 2026-12-25 — iocheck-estimate-1: the I/O check's read times beside slower S7 signals (server: `app/iocheck/pace.py`; shared `ui/js/280, 286`; no layout change, no new word)
+
+A phone that takes the shared scripts and `app/` as they are has nothing to do. The figures of GET `/api/iocheck/scope` (`limits`: `rows_ms`, `rows_ms_search`, `requests`, `limit`, `every_ms`, `verdict`) keep their names; beside texts and other slower signals the times are shorter and the limit can be higher than before, as the poll loop really reads; no search is asked about that was not before. **`js/280 iocStartNote(scope, search, pick)`** lost its count of rows: the page no longer works a time out of `batch`. For a small search `every_ms` and `hold_ms` can be larger than before: they said less than the real wait. A running check's `search` may carry `longest_ms`, the longest round, when `hold_ms` comes from it.
+
+## 2026-12-25 — opcua-watch-1: over OPC UA "link lost" stands where the PLC was last heard (server: `app/drivers/opcua.py`, `app/push.py`; no page file, no layout change)
+
+`app/drivers/opcua.py` keeps when the server was last heard (`heard_ms`, and `lost_ms` as the link is lost), and `app/push.py` dates the trial's "link lost" with it: up to 9 s earlier than
+before. The event reaches the page with that `t_ms`, a little in the past. The library's own watch is 4 s instead of 1 s. No route, no page file and no word changed. To do: nothing but
+taking `app/` over.
+
+## 2026-12-25 — refusal-or-link-1: over OPC UA a refused read rate is not a lost link (server: `app/drivers/opcua.py`, `app/routes/common.py`, `ioinputs.py`, `pnid.py`; no page file, no layout change)
+
+A phone that takes `app/` as it is has nothing to do. A client of its own should know:
+
+- **`unsubscribed`** in the status can now hold every signal of one rate while the state stays `connected`. It can get shorter by itself: BEGIA asks the PLC for them again, and the status is sent when they are read.
+- **Adding tags from a tag table, and a drawing's tags,** answer 409 with the PLC's reason in `detail` when the PLC refuses its list of names, or 502 with `indexing failed: ...` when the link fails without a word of the PLC's. It was a 500 without a reason.
+- **A block the PLC refuses to list:** GET `/api/dbview`, GET `/api/dbcompare` and POST `/api/signals/preset` answer 409 with the PLC's reason, not 404 "holds no member" or every member as missing. An add with `expand` names the reason in `skipped`.
+
+## 2026-12-25 — opcua-faults-1: a folder the OPC UA server refuses is no longer an empty one (server: `app/drivers/opcua.py`, `app/search_match.py`, `app/routes/ioinputs.py`; no page file, no layout change)
+
+A phone that takes `app/` as it is has nothing to do. A client of its own should know:
+
+- **GET `/api/browse`** of a folder the PLC refuses answers 409 with the PLC's reason in `detail`, not 200 with an empty list. Show the reason. A lost link answers as before.
+- **The search index** says `partial` when a folder, or a single variable, stayed refused; `failed` when the top could not be read. The next search builds it again.
+- **A name with a sign outside ASCII** (°, –) is found when it is typed exactly, over S7 too.
+
+## 2026-12-25 — add-signals-rate-1: the read time in the question before many S7 signals are added is the driver's own count (server: `app/routes/signals.py`, `app/drivers/s7plus/driver.py`; no page file, no layout change)
+
+A phone that takes `app/` as it is has nothing to do. The 422 of POST `/api/signals/bulk` and of the pasted list keeps its shape and its words; only the numbers in `detail` are other ones: the tags a read holds and how often each signal would be read. Do not work them out on the page from the number of signals.
+
 ## 2026-12-24 — backfill-silence-1: the start-up points of `/ws` hold what a signal is held at (server: `app/hub.py`, new `app/thin.py`, `app/routes/ws.py`, the trial's readers; no shared page file, no layout change)
 
 A phone that takes the shared scripts and `app/` as they are has nothing to do; **take the new file `app/thin.py` with the others**, the hub does not start without it. Code of its own:
