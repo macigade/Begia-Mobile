@@ -30,6 +30,29 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-26 — beside-sim-1 (server: `app/routes/connections.py`, `app/state.py`, `links.py`, `push.py`, `app/drivers/opcua.py`, `app/drivers/s7plus/driver.py`; no page file, no layout change, no new word)
+
+A phone that takes `app/` as it is has nothing to do. No route is new or gone. What a client of its own can see:
+- after POST `/api/sim/start` with several PLCs on air, the conditions and chart settings on the signals of the PLCs beside the first wait in `beside` and are back after `/api/connections/join`; POST `/api/connect` with the simulator's own address leaves `beside` as it is.
+- a `status` frame comes also when only `error` (or a link's `error` in `links`) changed, with `state` still "reconnecting": take the reason from the last frame.
+- the `event` "link lost, <PLC> (<reason>)" has the reason of the loss also when a Reconnect followed at once.
+
+## 2026-12-26 — trigger-text-finds-1 (server: `app/hub.py`, `app/recording/trigger.py`; no page file, no layout change, no new word)
+
+A phone that takes `app/` as it is has nothing to do. What a client of its own can see: a text signal taken off the list is no longer in `texts` of the first frame; the `event` marks of a lost link and of a trial the trigger starts are the sentences there were, now the right one of them.
+
+## 2026-12-26 — several-plcs-finds-3 (server: `app/config.py`, `state.py`, `app/routes/connections.py`; no page file, no layout change)
+
+A phone that takes `app/` as it is has nothing to do. No route is new or gone. What a client of its own can see:
+- POST `/api/welcome/connect`, `/api/connections/connect`, and `/api/connections` with `connect`, for the PLC that is the first already: conditions and chart settings on the signals of the PLCs beside it wait in `beside` and are back after `/api/connections/join`, with its `trigger` and `panes` messages.
+- DELETE `/api/connections`: what waits in `beside` for that PLC goes with it.
+
+## 2026-12-26 — last-error-1 and several-plcs-finds-2 (server: `app/drivers/opcua.py`, `app/drivers/s7plus/driver.py`; `app/state.py`, `config.py`, `links.py`; no page file, no layout change)
+
+A phone that takes `app/` as it is has nothing to do. No route is new or gone. What a client of its own can see:
+- `status`: `error`, and `error` of each entry of `links`, is empty once that PLC is connected and after a Disconnect. It kept the last reason for good. The `error` of the frame itself is still the first PLC's, whichever one `state` is about: with several PLCs read the entry's own.
+- Disconnect and POST `/api/connect` with the same address: conditions and chart settings on the signals of the PLCs beside the first are back with them.
+
 ## 2026-12-25 — several-plcs-finds-1: each PLC keeps its own signals (server: `app/config.py`, `links.py`, `state.py`, `app/routes/common.py`, `connections.py`, `signals.py`; no page file, no layout change)
 
 A phone that takes `app/` as it is has nothing to do. No route is new or gone. What a client of its own can see:
