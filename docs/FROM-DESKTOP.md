@@ -30,6 +30,25 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-27 — iocheck-pace-members-1 (server: `app/iocheck/pace.py`; no page file, no layout change, no new word)
+
+A phone that takes `app/` as it is has nothing to do. No route is new or gone, no field changed; three figures are smaller where the S7 PLC takes 64 signals in one request:
+- GET `/api/iocheck/scope`: `limits[...].limit`, `limits[...].items_per_request` and `pace.items_per_request` go by 32 DB members a request, as they are read, not by 64. The start row's "up to ..." is about half of what it was there.
+- the refusal of POST `/api/iocheck/start` names the same smaller number. Which searches are refused has not changed.
+
+## 2026-12-27 — delete-under-check-1 (server: `app/routes/connections.py`)
+
+A phone that takes `app/` as it is has nothing to do.
+- `DELETE /api/connections` answers 409 with `stop the I/O check before changing the connection` for the connection of the PLC a running I/O check is on, the first PLC's too. Every other connection is deleted as before. A client of its own shows `detail`, as it does for the other refusals of this route.
+
+## 2026-12-27 — iocheck-tags-by-name-1 (server: `app/routes/ioinputs.py`)
+
+A phone that takes `app/` as it is has nothing to do. No route is new or gone, no payload has a new field.
+- `POST /api/iocheck/import` (a tag table) and the import of a drawing's tags over OPC UA find a tag among the PLC's inputs and outputs only, by its whole name. A data block's member of the same name is not put on the list any more: such a tag is in `skipped` with `not in this PLC's OPC UA`, as before for one that is nowhere. A tag with a point in its name is found.
+- A server without the SIMATIC folders is asked as before. S7 connections are not touched.
+
+---
+
 ## 2026-12-26 — calc-input-unseen-1 (server: `app/state.py`, `app/hub.py`, `app/links.py`, `app/push.py`, `app/recording/calc_rec.py`, `trigger.py`, `app/routes/signals.py`, `common.py`, `recording.py`; no page file, no layout change, no new word)
 
 A phone that takes `app/` as it is has nothing to do. No route is new or gone, no payload has a new field. What a client of its own can see:
