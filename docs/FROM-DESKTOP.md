@@ -30,6 +30,23 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-27 — calc-input-check-1 (server: `app/state.py`, `app/links.py`, `app/push.py`, `app/drivers/opcua.py`, `app/routes/iocheck.py`)
+
+A phone that takes `app/` as it is has nothing to do. No route is new or gone, no payload has a new field.
+- A hidden input of a recorded calculated signal that a running I/O check has is read with the signal's own gain and offset from the trial's start to its end (`State.hold`). The check goes on with the PLC's number.
+
+## 2026-12-27 — io-project-finds-1 (server: `app/routes/ioproject.py`, `app/routes/ioinputs.py`)
+
+A phone that takes `app/` as it is has nothing to do. No route is new or gone, no payload has a new field.
+- `GET /api/ioproject/report.csv`, `.xlsx` and `.pdf`: the `Content-Disposition` header has a plain `filename` and the real one in `filename*` (RFC 5987), as a trial's CSV has. A client that takes the name from the header reads `filename*` first.
+- `POST /api/ioproject/checks/{cid}/run` with `replace`: a refusal (409, 404) leaves the I/O check's list as it was. So does an answer with `added: 0`: the PLC let none of the signals be read.
+
+## 2026-12-27 — two-answers-1 (server: `app/recording/watch.py`, `app/iocheck/taglist.py`)
+
+A phone that takes `app/` as it is has nothing to do. Two answers that were 500 are not any more:
+- `GET /api/watch` and `GET /api/hosting` while an I/O check's file cannot be written: `iocheck.summary` holds the counts, whole numbers only, as before. The words of why are in the check's own frame (`unsaved`), not here.
+- `POST /api/iocheck/import` with a file that cannot be read answers 422, the reason in `detail`: `this is not a tag table BEGIA can read (...)`.
+
 ## 2026-12-27 — iocheck-pace-members-1 (server: `app/iocheck/pace.py`; no page file, no layout change, no new word)
 
 A phone that takes `app/` as it is has nothing to do. No route is new or gone, no field changed; three figures are smaller where the S7 PLC takes 64 signals in one request:
