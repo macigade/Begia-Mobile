@@ -30,6 +30,18 @@ as the change. Entries say what to *do*, not just what happened.
 
 ---
 
+## 2026-12-29 — io-project-finds-2 (`ui/js/289-ioproject.js`; server: `app/iocheck/project.py`, `plcbox.py`, `sharing.py`, `app/main.py`)
+
+- `POST /api/ioproject/checks/{cid}/run` answers `added: 0`: the page says how many were not found and stays on the project. It opened the Check tab, whose list is the one of before.
+- Any request that changes an I/O project answers 500 with `the project file could not be written: ...` in `detail` where the disk refuses it, and the project does not have the change.
+
+## 2026-12-29 — check-raw-rules-1 (`ui/js/280-iocheck-words.js`, `ui/js/286-iocheck-check.js`; server: `app/iocheck/`)
+
+- An analog row of the I/O check that was a signal with a gain or an offset at the check's start has them beside it in the check's frames: `scale: [gain, offset]` (also on such a DB member). None: the row is as the PLC has it.
+- `baseline`, `last` and the value in `edges` stay in what the row shows. Whether it is disconnected (`edges[..][2]`) is judged by the PLC's word, worked back with `scale`: `iocPlcWord(it, v)` in the shared page file. A page of your own that compares a row's number with 32512 or -4864 has to do the same.
+- The check's CSV has the page's words under Note for a row with `blind`: "moved while the link was down - do it again", or "moved blind since" where it has events too.
+- No new word, no layout change.
+
 ## 2026-12-27 — calc-input-check-1 (server: `app/state.py`, `app/links.py`, `app/push.py`, `app/drivers/opcua.py`, `app/routes/iocheck.py`)
 
 A phone that takes `app/` as it is has nothing to do. No route is new or gone, no payload has a new field.
